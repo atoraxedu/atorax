@@ -43,40 +43,32 @@ if (!cached) {
  * 3 = disconnecting
  */
 async function connectDB() {
-  // ========================================
-  // DEFENSIVE GUARD #2: Mongoose Connection State Check
-  // ========================================
-  // CRITICAL: Check if Mongoose already has an active connection
-  // This prevents duplicate connections even if global cache is cleared
+  // Check if Mongoose already has an active connection
   if (mongoose.connection.readyState === 1) {
-    console.log('♻️  Reusing existing MongoDB connection (readyState: 1 - connected)');
     cached.conn = mongoose;
     return cached.conn;
   }
 
-  // ========================================
-  // DEFENSIVE GUARD #3: Connection In Progress Check
-  // ========================================
+  // If not connected, clear stale connection reference
+  cached.conn = null;
+
   // If another request is already connecting, wait for it instead of creating duplicate
   if (mongoose.connection.readyState === 2) {
     console.log('⏳ MongoDB connection in progress (readyState: 2 - connecting), waiting...');
 
-    // If we have a cached promise, wait for it
     if (cached.promise) {
       try {
         cached.conn = await cached.promise;
         return cached.conn;
       } catch (err) {
         console.error('❌ Cached connection promise failed:', err.message);
-        // Fall through to create new connection
       }
     }
 
-    // Otherwise wait for Mongoose's internal connection process
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         reject(new Error('Connection timeout: waiting for in-progress connection'));
-      }, 10000); // 10 second timeout
+      }, 10000);
 
       mongoose.connection.once('connected', () => {
         clearTimeout(timeout);
@@ -91,35 +83,18 @@ async function connectDB() {
     });
   }
 
-  // ========================================
-  // DEFENSIVE GUARD #4: Cached Connection Check
-  // ========================================
-  // If we already have a cached connection, return it
-  if (cached.conn) {
-    console.log('✅ Returning cached MongoDB connection');
-    return cached.conn;
-  }
-
-  // ========================================
-  // DEFENSIVE GUARD #5: Promise Locking
-  // ========================================
-  // If a connection promise exists, wait for it instead of creating a new one
-  // This prevents race conditions during parallel imports/requires
+  // If a connection promise exists, wait for it
   if (!cached.promise) {
-    // ✅ Serverless-optimized connection pool configuration
     const opts = {
-      bufferCommands: false,
+      bufferCommands: true, // Allow Mongoose to buffer queries until connected
 
-      // ✅ SERVERLESS FIX: Reduced pool sizes for isolated Lambda-like instances
-      maxPoolSize: 10,        // Reduced from 50 (Vercel functions process 1 request at a time)
-      minPoolSize: 0,         // CRITICAL: Changed from 10 (allow idle instances to release connections)
-      maxIdleTimeMS: 60000,   // NEW: Auto-close idle connections after 60 seconds
+      maxPoolSize: 10,
+      minPoolSize: 0,
+      maxIdleTimeMS: 60000,
 
-      // Connection timeouts
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,
 
-      // Retry behavior for transient serverless network issues
       retryWrites: true,
       retryReads: true
     };

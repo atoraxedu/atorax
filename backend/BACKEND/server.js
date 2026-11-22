@@ -1,8 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const path = require("path");
 const dotenv = require("dotenv");
-dotenv.config(); // Load env vars early
+dotenv.config({ path: path.join(__dirname, ".env") }); // Load env vars from server directory
 
 // ✅ Import Global MongoDB Connection Helper (for Vercel serverless)
 const connectDB = require("./config/db");
@@ -105,18 +106,16 @@ app.use(bodyParser.json({ verify: captureRawBody }));
 app.use(express.json({ verify: captureRawBody }));
 app.use(cookieParser());
 
-// ✅ Ensure DB connection for all requests in Vercel
-if (process.env.NODE_ENV === "production") {
-  app.use(async (req, res, next) => {
-    try {
-      await connectDB();
-      next();
-    } catch (err) {
-      console.error("DB Connection Error in middleware:", err.message);
-      res.status(500).json({ error: "Database connection failed", details: err.message });
-    }
-  });
-}
+// ✅ Ensure DB connection for all requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("DB Connection Error in middleware:", err.message);
+    res.status(500).json({ error: "Database connection failed", details: err.message });
+  }
+});
 
 // ✅ Attendance (Cumulative Timer) - Priority Registration
 const AttendanceRoute = require("./routes/Attendance");
