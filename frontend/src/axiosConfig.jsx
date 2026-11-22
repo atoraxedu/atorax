@@ -11,12 +11,13 @@ axios.interceptors.request.use(
         const advTeamToken = localStorage.getItem("advTeamToken");
         const token = localStorage.getItem("token");
 
-        // Always pass x-admin-token if available for dual-auth endpoints
-        if (adminToken) {
+        const currentPath = window.location.pathname.toLowerCase();
+        const isLoginPath = currentPath.includes("login");
+
+        // Pass x-admin-token only when authenticated and not on a public login page
+        if (adminToken && !isLoginPath) {
             config.headers["x-admin-token"] = adminToken;
         }
-
-        const currentPath = window.location.pathname.toLowerCase();
 
         // Path groups based on App.jsx routes
         const bdaPaths = ["/home", "/fullpaid", "/default", "/booked", "/onboarding", "/adduser", "/teamdetail", "/bdarevenuesheet", "/reference", "/companyleads", "/addteam", "/assigntarget", "/leaderboard"];
@@ -24,8 +25,8 @@ axios.interceptors.request.use(
         const advOpPaths = ["/advoperationdashboard", "/advfullpayment", "/advbookedpayment", "/advdefaultpayment", "/advoperationrevenuesheet"];
         const isAdminSection = currentPath.includes("admin") || currentPath.includes("create") || currentPath.startsWith("/advbooked") || currentPath.startsWith("/advfullpaid") || currentPath.startsWith("/advdefault") || currentPath.startsWith("/bookedlist") || currentPath.startsWith("/defaultlist") || currentPath.startsWith("/fullpaidlist") || currentPath.startsWith("/allteamdetail") || currentPath.startsWith("/advteamdetail");
 
-        // Only apply default tokens if no Authorization header is already set
-        if (!config.headers.Authorization) {
+        // Only apply default tokens if no Authorization header is already set (skip on login pages)
+        if (!config.headers.Authorization && !isLoginPath) {
             if (isAdminSection && adminToken) {
                 config.headers.Authorization = adminToken.startsWith("Bearer ") ? adminToken : `Bearer ${adminToken}`;
             } else if ((bdaPaths.includes(currentPath) || currentPath.includes("bda")) && bdaToken) {

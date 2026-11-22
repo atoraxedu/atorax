@@ -42,13 +42,12 @@ router.post("/otpsend", expressAsyncHandler(async (req, res) => {
     return res.status(400).json({ error: "Email is required" });
   }
   try {
-    const admin = await adminMail.findOne({ email });
+    const cleanEmail = String(email).trim().toLowerCase();
+    const admin = await adminMail.findOne({ 
+      email: new RegExp(`^${cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, "i") 
+    });
     if (!admin) {
-      return res.status(500).json({ error: "Admin email not found" });
-    }
-
-    if (email !== admin.email) { 
-      return res.status(401).json({ error: "You are not authorized as admin" });
+      return res.status(404).json({ message: "Admin email not found" });
     }
 
     const otp = crypto.randomInt(100000, 1000000);
@@ -72,10 +71,11 @@ router.post("/otpsend", expressAsyncHandler(async (req, res) => {
     admin.otp = otp;
     await Promise.all([
       admin.save(),
-      sendEmail({ email, subject: `${COMPANY_NAME} Admin Login Credentials`, message: EmailMessage }),
+      sendEmail({ email: admin.email, subject: `${COMPANY_NAME} Admin Login Credentials`, message: EmailMessage }),
     ]);
     res.status(200).json({ message: "OTP sent to your email!" });
   } catch (error) {
+    console.error("Admin otpsend error:", error);
     res.status(500).json({ message: "Failed to send OTP", error: error.message });
   }
 })
@@ -88,12 +88,15 @@ router.post("/otpverify", expressAsyncHandler(async (req, res) => {
     return res.status(400).json({ error: "Email and OTP are required" });
   }
   try {
-    const admin = await adminMail.findOne({ email });
+    const cleanEmail = String(email).trim().toLowerCase();
+    const admin = await adminMail.findOne({ 
+      email: new RegExp(`^${cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, "i") 
+    });
     if (!admin) {
       return res.status(404).json({ error: "Admin not found" });
     }
 
-    if (admin.otp !== otp) {
+    if (String(admin.otp).trim() !== String(otp).trim()) {
       return res.status(401).json({ error: "Invalid OTP" });
     }
 
@@ -122,6 +125,7 @@ router.post("/otpverify", expressAsyncHandler(async (req, res) => {
       adminName: admin.fullname || "Admin"
     });
   } catch (error) {
+    console.error("Admin otpverify error:", error);
     res.status(500).json({ message: "Failed to verify OTP", error: error.message });
   }
 })

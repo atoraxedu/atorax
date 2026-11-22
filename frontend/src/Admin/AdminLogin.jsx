@@ -45,7 +45,7 @@ const AdminLogIn = () => {
       return;
     }
     try {
-      await axios.post(`${API}/otpsend`, { email });
+      await axios.post(`${API}/otpsend`, { email: email.trim() });
       setIsOtpSent(true);
       setTimeLeft(120);
       setIsTimerActive(true);
@@ -53,7 +53,7 @@ const AdminLogIn = () => {
     }
     catch (err) {
       console.error("OTP error:", err.response?.data || err.message);
-      const msg = err.response?.data?.message || "Failed to send OTP. Try again.";
+      const msg = err.response?.data?.message || err.response?.data?.error || "Failed to send OTP. Try again.";
       toast.error(msg);
     }
   };
@@ -64,7 +64,7 @@ const AdminLogIn = () => {
       return;
     }
     try {
-      const response = await axios.post(`${API}/otpverify`, { email, otp });
+      const response = await axios.post(`${API}/otpverify`, { email: email.trim(), otp: otp.trim() });
       if(response.status === 200){
         toast.success('Login successful!!!');
         setTimeout(() => {
@@ -75,7 +75,8 @@ const AdminLogIn = () => {
         }, 1500);
       }
     } catch (err) {
-      toast.error("Failed to verify OTP or Invalid OTP");
+      const msg = err.response?.data?.error || err.response?.data?.message || "Failed to verify OTP or Invalid OTP";
+      toast.error(msg);
     }
   };
 

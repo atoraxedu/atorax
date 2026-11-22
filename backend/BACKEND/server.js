@@ -64,35 +64,56 @@ const app = express();
 app.use(requestTimeout(60000));
 
 // ✅ MIDDLEWARES
-const allowedOrigins = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(o => o.trim()) : [];
+const envOrigins = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(o => o.trim().replace(/\/$/, "")) : [];
+
+const isOriginAllowed = (origin) => {
+  if (!origin) return true; // allow server-to-server, curl, Postman, non-browser clients
+  const cleanOrigin = origin.trim().replace(/\/$/, "");
+
+  // Check explicit env origins
+  if (envOrigins.some(o => cleanOrigin === o || cleanOrigin.startsWith(o))) {
+    return true;
+  }
+
+  // Allow any localhost / 127.0.0.1 port in dev/test
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(cleanOrigin)) {
+    return true;
+  }
+
+  // Allow production domains: atorax.in, atorax.com, vercel.app
+  if (/^https:\/\/([a-zA-Z0-9-]+\.)*(atorax\.in|atorax\.com|vercel\.app)$/.test(cleanOrigin)) {
+    return true;
+  }
+
+  return false;
+};
+
+const corsHeaders = ['Content-Type', 'Authorization', 'x-admin-token', 'X-Requested-With', 'Accept', 'Origin'];
 
 // Handle preflight requests first
 app.options('*', (req, res) => {
   const origin = req.headers.origin;
-  const isAllowed = !origin || allowedOrigins.some(o => origin.startsWith(o));
-  if (isAllowed) {
-    res.header('Access-Control-Allow-Origin', origin);
+  if (isOriginAllowed(origin)) {
+    if (origin) res.header('Access-Control-Allow-Origin', origin);
     res.header('Access-Control-Allow-Credentials', 'true');
     res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
-    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.header('Access-Control-Allow-Headers', corsHeaders.join(', '));
   }
   res.sendStatus(204);
 });
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Check if origin loosely matches any allowed origin (handles trailing slashes)
-    const isAllowed = !origin || allowedOrigins.some(o => origin.startsWith(o));
-    if (isAllowed) {
+    if (isOriginAllowed(origin)) {
       callback(null, true);
     } else {
-      console.log('CORS blocked origin:', origin, 'Allowed:', allowedOrigins);
-      callback(new Error('Not allowed by CORS'));
+      console.warn('⚠️ CORS blocked origin:', origin);
+      callback(null, false);
     }
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: corsHeaders,
 }));
 
 // Middleware to parse JSON with raw body capture for webhook verification
@@ -150,6 +171,8 @@ app.use("/", User);
 app.use("/", ProfileRoute);
 // admin
 app.use("/", admin);
+app.use("/api/admin", admin);
+app.use("/admin", admin);
 const AdvLeadRoutes = require("./routes/AdvLead");
 const AdvUserRoutes = require("./routes/AdvUser");
 const AdvTeamRoutes = require("./routes/AdvTeam");
