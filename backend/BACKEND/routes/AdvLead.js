@@ -394,16 +394,25 @@ router.get("/get-outcome-counts", async (req, res) => {
         if (roleNorm === "admin") {
             // Admin sees all
         } else if (strictlyOwned === "true") {
+            const userObjId = mongoose.Types.ObjectId.isValid(userId) ? new mongoose.Types.ObjectId(userId) : null;
+            const ownershipConditions = [
+                { owner_id: userId },
+                { specialist_id: userId }
+            ];
+            if (userObjId) {
+                ownershipConditions.push({ current_owner_id: userObjId });
+            }
+            ownershipConditions.push({ current_owner_id: userId });
+
             if (roleNorm === "admin" || roleNorm.includes("manager") || roleNorm.includes("leader")) {
                 baseQuery = {
                     $or: [
-                        { owner_id: userId },
-                        { current_owner_id: userId },
+                        ...ownershipConditions,
                         { status: "fresh" }
                     ]
                 };
             } else {
-                baseQuery = { $or: [{ owner_id: userId }, { current_owner_id: userId }] };
+                baseQuery = { $or: ownershipConditions };
             }
         } else if (roleNorm.includes("manager")) {
             const teams = await AdvTeamStructure.find({ manager_id: userId });
@@ -1021,20 +1030,26 @@ router.get("/get-adv-leads", async (req, res) => {
         } else if (strictlyOwned === "true") {
             // Strictly owned + Unassigned (for fresh pool access)
             const roleNorm = (role || "").toLowerCase();
+            const userObjId = mongoose.Types.ObjectId.isValid(userId) ? new mongoose.Types.ObjectId(userId) : null;
+            const ownershipConditions = [
+                { owner_id: userId },
+                { specialist_id: userId }
+            ];
+            if (userObjId) {
+                ownershipConditions.push({ current_owner_id: userObjId });
+            }
+            ownershipConditions.push({ current_owner_id: userId });
+
             if (roleNorm === "admin" || roleNorm.includes("manager") || roleNorm.includes("leader")) {
                 baseQuery = {
                     $or: [
-                        { owner_id: userId },
-                        { current_owner_id: userId },
+                        ...ownershipConditions,
                         { status: "fresh" }
                     ]
                 };
             } else {
                 baseQuery = {
-                    $or: [
-                        { owner_id: userId },
-                        { current_owner_id: userId }
-                    ]
+                    $or: ownershipConditions
                 };
             }
         } else if (roleNorm.includes("manager")) {
@@ -1130,13 +1145,22 @@ router.get("/get-adv-leads", async (req, res) => {
         }
         
         if (stage) {
-            // Case-insensitive regex match for stage
-            andConditions.push({ stage: new RegExp(`^${stage}$`, "i") });
+            // Case-insensitive regex match for stage (safely escaped)
+            const escStage = stage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            andConditions.push({ stage: new RegExp(`^${escStage}$`, "i") });
         }
 
         if (disposition) {
-            // Exact match for disposition
-            andConditions.push({ disposition: new RegExp(`^${disposition}$`, "i") });
+            // Safely escape special regex chars (e.g. parentheses in "No Response (Multi-touch)")
+            const escDisp = disposition.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const dispRegex = new RegExp(`^${escDisp}$`, "i");
+            andConditions.push({
+                $or: [
+                    { disposition: dispRegex },
+                    { last_outcome: dispRegex },
+                    { callOutcome: dispRegex }
+                ]
+            });
         }
 
         if (outcome && !stage && !disposition) {
@@ -1675,6 +1699,16 @@ router.post("/log-call-activity", async (req, res) => {
             last_note: summary || remark,
             last_interaction_at: new Date()
         };
+
+        // Guarantee ownership so the specialist who worked on/logged this call retains full access across all stages
+        if (!lead.owner_id || !lead.current_owner_id || lead.status === "fresh" || lead.owner_id === specialistId) {
+            updateFields.owner_id = specialistId;
+            updateFields.owner_name = specialistName;
+            updateFields.specialist_id = specialistId;
+            if (mongoose.Types.ObjectId.isValid(specialistId)) {
+                updateFields.current_owner_id = new mongoose.Types.ObjectId(specialistId);
+            }
+        }
 
         if (stage !== lead.stage) {
             updateFields.stage_updated_at = new Date();

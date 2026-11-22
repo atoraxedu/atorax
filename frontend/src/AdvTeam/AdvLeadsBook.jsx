@@ -105,20 +105,29 @@ const AdvLeadsBook = () => {
     const fetchMyLeads = async (page = 1, currentStage = selectedOutcome, currentDisp = selectedDisposition, currentSource = sourceFilter, currentDate = dateFilter) => {
         setLoading(true);
         try {
-            const res = await axios.get(`${API}/api/adv-leads/get-adv-leads`, {
-                params: { 
-                    role: userDesignation, 
-                    userId, 
-                    page, 
-                    limit, 
-                    stage: currentStage,
-                    disposition: currentDisp,
-                    source: currentSource, 
-                    strictlyOwned: true, 
-                    date: currentDate,
-                    search: searchTerm // Global search parameter
+            const isStandardStage = Boolean(currentStage && STAGES_AND_DISPOSITIONS[currentStage]);
+            const params = { 
+                role: userDesignation, 
+                userId, 
+                page, 
+                limit, 
+                strictlyOwned: true, 
+                source: currentSource || undefined, 
+                date: currentDate || undefined,
+                search: searchTerm || undefined
+            };
+
+            if (isStandardStage) {
+                params.stage = currentStage;
+                if (currentDisp) {
+                    params.disposition = currentDisp;
                 }
-            });
+            } else if (currentStage) {
+                // If it is an Old CRM status like "Fresh", "Follow Up", "Interested"
+                params.outcome = currentStage;
+            }
+
+            const res = await axios.get(`${API}/api/adv-leads/get-adv-leads`, { params });
             if (res.data && res.data.leads) {
                 setLeads(res.data.leads);
                 setTotalPages(res.data.totalPages);
@@ -348,8 +357,8 @@ const AdvLeadsBook = () => {
         }
     };
 
-    const fetchHistory = async (leadId) => {
-        if (callHistory[leadId]) return;
+    const fetchHistory = async (leadId, force = false) => {
+        if (!force && callHistory[leadId]) return;
         try {
             const res = await axios.get(`${API}/api/adv-leads/lead-call-history/${leadId}`);
             setCallHistory(prev => ({ ...prev, [leadId]: res.data || [] }));
@@ -421,10 +430,34 @@ const AdvLeadsBook = () => {
             setCallStartTime(null);
             setActiveCallLeadId(null);
             setFormState(prev => ({ ...prev, [lead._id]: {} }));
-            setCallHistory(prev => { const n = { ...prev }; delete n[lead._id]; return n; });
-            fetchHistory(lead._id);
-            fetchMyLeads(currentPage);
+            
+            // Immediately re-fetch and update call history in state so the new log appears in Records
+            try {
+                const histRes = await axios.get(`${API}/api/adv-leads/lead-call-history/${lead._id}`);
+                setCallHistory(prev => ({ ...prev, [lead._id]: histRes.data || [] }));
+            } catch (err) {
+                console.error("Failed to re-fetch history", err);
+            }
+
+            // Immediately update the lead's status in local state
+            setLeads(prev => prev.map(l => {
+                if (l._id === lead._id) {
+                    return {
+                        ...l,
+                        stage: form.stage,
+                        disposition: form.disposition,
+                        last_note: form.summary || form.remark,
+                        last_interaction_at: new Date().toISOString()
+                    };
+                }
+                return l;
+            }));
+
+            // Keep this lead open so the specialist sees their updated log in Records column
+            setActiveLead(lead._id);
+
             fetchOutcomeCounts();
+            fetchMyLeads(currentPage);
         } catch (err) {
             toast.error(err.response?.data?.message || "Failed to log activity");
         } finally {
@@ -465,7 +498,7 @@ const AdvLeadsBook = () => {
 
     const styles = {
         container: {
-            padding: '40px',
+            padding: '94px 32px 40px 32px',
             marginLeft: '280px',
             background: designTokens.colors.background,
             minHeight: '100vh',
@@ -483,12 +516,14 @@ const AdvLeadsBook = () => {
             justifyContent: 'space-between',
             alignItems: 'flex-start',
             gap: '20px',
+            flexWrap: 'wrap',
         },
         headerBottom: {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '20px',
+            gap: '16px',
+            flexWrap: 'wrap',
             background: 'rgba(255, 255, 255, 0.4)',
             padding: '12px',
             borderRadius: '16px',
@@ -704,12 +739,12 @@ const AdvLeadsBook = () => {
             gap: '8px'
         }),
         actionPanel: {
-            padding: '40px',
+            padding: '32px',
             background: '#FFFFFF',
             borderTop: `1px solid ${designTokens.colors.border}`,
             display: 'grid',
-            gridTemplateColumns: 'minmax(300px, 1.2fr) minmax(400px, 2fr) minmax(300px, 1.2fr)',
-            gap: '40px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '32px',
             animation: 'fadeIn 0.5s ease'
         },
         badge: (color) => ({
@@ -909,33 +944,48 @@ const AdvLeadsBook = () => {
                 {/* Show disposition row only when a stage is CLICKED (selectedOutcome). Hover is purely visual. */}
                 {selectedOutcome && STAGES_AND_DISPOSITIONS[selectedOutcome] && (
                     <div style={{
-                        display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '24px',
-                        padding: '12px 20px', background: 'white', borderRadius: '16px',
+                        display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '24px',
+                        padding: '12px 18px', background: 'white', borderRadius: '16px',
                         border: `2px solid ${designTokens.colors.border}`, overflowX: 'auto',
                         scrollbarWidth: 'none', msOverflowStyle: 'none',
-                        transition: 'all 0.2s ease'
+                        transition: 'all 0.2s ease', flexWrap: 'wrap'
                     }} className="filter-row">
-                        <span style={{ fontSize: '12px', fontWeight: '800', color: designTokens.colors.textSecondary, textTransform: 'uppercase', marginRight: '8px', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: '12px', fontWeight: '800', color: designTokens.colors.textSecondary, textTransform: 'uppercase', marginRight: '6px', whiteSpace: 'nowrap' }}>
                             {selectedOutcome} ›
                         </span>
                         <button
                             onClick={() => { setSelectedDisposition(""); setCurrentPage(1); }}
                             style={styles.compactBtn(selectedDisposition === "", designTokens.colors.primary)}
                         >
-                            All
+                            All ({outcomeCounts[selectedOutcome] || 0})
                         </button>
-                        {STAGES_AND_DISPOSITIONS[selectedOutcome].map(disp => (
-                            <button
-                                key={disp}
-                                onClick={() => { 
-                                    setSelectedDisposition(disp); 
-                                    setCurrentPage(1); 
-                                }}
-                                style={styles.compactBtn(selectedDisposition === disp, designTokens.colors.secondary)}
-                            >
-                                {disp}
-                            </button>
-                        ))}
+                        {STAGES_AND_DISPOSITIONS[selectedOutcome].map(disp => {
+                            const count = outcomeCounts.dispositions?.[selectedOutcome]?.[disp] ?? 0;
+                            return (
+                                <button
+                                    key={disp}
+                                    onClick={() => { 
+                                        setSelectedDisposition(disp); 
+                                        setCurrentPage(1); 
+                                    }}
+                                    style={styles.compactBtn(selectedDisposition === disp, designTokens.colors.secondary)}
+                                >
+                                    <span>{disp}</span>
+                                    {count > 0 && (
+                                        <span style={{
+                                            fontSize: '10px',
+                                            fontWeight: '800',
+                                            background: selectedDisposition === disp ? 'rgba(99, 102, 241, 0.25)' : 'rgba(0, 0, 0, 0.06)',
+                                            padding: '1px 6px',
+                                            borderRadius: '8px',
+                                            marginLeft: '3px'
+                                        }}>
+                                            {count}
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
                     </div>
                 )}
 
