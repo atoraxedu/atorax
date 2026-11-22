@@ -43,13 +43,18 @@ const AdvBooked = () => {
     try {
       setLoading(true);
       const response = await axios.get(`${API}/getadvenrolls?all=true`);
-      const enrollments = response.data.data || response.data;
+      const rawData = response.data?.data || response.data;
+      const enrollments = Array.isArray(rawData) ? rawData : [];
       const filtered = enrollments.filter((item) => item.status === "booked");
       setBookedEnrollments(filtered);
       setFilteredEnrollments(filtered);
     } catch (error) {
       console.error("Error fetching booked enrollments:", error);
-      toast.error("Failed to load booked enrollments");
+      if (error.response?.status !== 404) {
+        toast.error("Failed to load booked enrollments");
+      }
+      setBookedEnrollments([]);
+      setFilteredEnrollments([]);
     } finally {
       setLoading(false);
     }

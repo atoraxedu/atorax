@@ -4,11 +4,17 @@ axios.defaults.withCredentials = true;
 
 axios.interceptors.request.use(
     (config) => {
+        const adminToken = localStorage.getItem("adminToken");
         const bdaToken = localStorage.getItem("bdaToken");
         const operationToken = localStorage.getItem("operationToken");
         const advOperationToken = localStorage.getItem("advOperationToken");
         const advTeamToken = localStorage.getItem("advTeamToken");
         const token = localStorage.getItem("token");
+
+        // Always pass x-admin-token if available for dual-auth endpoints
+        if (adminToken) {
+            config.headers["x-admin-token"] = adminToken;
+        }
 
         const currentPath = window.location.pathname.toLowerCase();
 
@@ -16,10 +22,13 @@ axios.interceptors.request.use(
         const bdaPaths = ["/home", "/fullpaid", "/default", "/booked", "/onboarding", "/adduser", "/teamdetail", "/bdarevenuesheet", "/reference", "/companyleads", "/addteam", "/assigntarget", "/leaderboard"];
         const opPaths = ["/operationdashboard", "/fullpayment", "/bookedpayment", "/defaultpayment", "/operationrevenuesheet"];
         const advOpPaths = ["/advoperationdashboard", "/advfullpayment", "/advbookedpayment", "/advdefaultpayment", "/advoperationrevenuesheet"];
+        const isAdminSection = currentPath.includes("admin") || currentPath.includes("create") || currentPath.startsWith("/advbooked") || currentPath.startsWith("/advfullpaid") || currentPath.startsWith("/advdefault") || currentPath.startsWith("/bookedlist") || currentPath.startsWith("/defaultlist") || currentPath.startsWith("/fullpaidlist") || currentPath.startsWith("/allteamdetail") || currentPath.startsWith("/advteamdetail");
 
         // Only apply default tokens if no Authorization header is already set
         if (!config.headers.Authorization) {
-            if ((bdaPaths.includes(currentPath) || currentPath.includes("bda")) && bdaToken) {
+            if (isAdminSection && adminToken) {
+                config.headers.Authorization = adminToken.startsWith("Bearer ") ? adminToken : `Bearer ${adminToken}`;
+            } else if ((bdaPaths.includes(currentPath) || currentPath.includes("bda")) && bdaToken) {
                 config.headers.Authorization = bdaToken.startsWith("Bearer ") ? bdaToken : `Bearer ${bdaToken}`;
             } else if (currentPath.includes("advteam") && advTeamToken) {
                 config.headers.Authorization = advTeamToken.startsWith("Bearer ") ? advTeamToken : `Bearer ${advTeamToken}`;
@@ -29,10 +38,10 @@ axios.interceptors.request.use(
                 config.headers.Authorization = operationToken.startsWith("Bearer ") ? operationToken : `Bearer ${operationToken}`;
             } else if (token) {
                 config.headers.Authorization = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
+            } else if (adminToken) {
+                config.headers.Authorization = adminToken.startsWith("Bearer ") ? adminToken : `Bearer ${adminToken}`;
             }
         }
-
-
 
         return config;
     },

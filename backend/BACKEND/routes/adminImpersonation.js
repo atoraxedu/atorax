@@ -23,56 +23,41 @@ router.post("/impersonate", verifyAdminCookie, async (req, res) => {
   }
 
   try {
-    let user;
+    let user = null;
     let tokenPayload = {};
+    const normalizedRole = (role || "").toUpperCase();
 
-    const normalizedRole = role.toUpperCase();
-    switch (normalizedRole) {
-      case "BDA":
-      case "MANAGER":
-      case "LEADER":
-        user = await BDA.findById(userId);
-        if (user) {
-          tokenPayload = { id: user._id, email: user.email };
-        }
-        break;
-      case "OPERATION":
-        user = await Operation.findById(userId);
-        if (user) {
-          tokenPayload = { id: user._id, email: user.email };
-        }
-        break;
-      case "ADV_OPERATION":
-        user = await AdvOperation.findById(userId);
-        if (user) {
-          tokenPayload = { id: user._id, email: user.email };
-        }
-        break;
-      case "ADV_TEAM":
-      case "ADV MANAGER":
-      case "ADV LEADER":
-      case "INSIDE SALES SPECIALIST":
-      case "INSIDE_SALES_SPECIALIST":
-      case "SR INSIDE SALES SPECIALIST":
-      case "SR_INSIDE_SALES_SPECIALIST":
-        user = await AdvTeam.findById(userId);
-        if (user) {
-          tokenPayload = { id: user._id, email: user.email };
-        }
-        break;
-      case "MARKETING":
-        user = await MarketingTeam.findById(userId);
-        if (user) {
-          tokenPayload = { id: user._id, email: user.email };
-        }
-        break;
-      default:
-        return res.status(400).json({ message: "Invalid role specified" });
+    // 1. Target candidate model based on role hint
+    if (normalizedRole === "OPERATION") {
+      user = await Operation.findById(userId);
+    } else if (normalizedRole.includes("ADV_OPERATION") || normalizedRole.includes("ADV OPERATION")) {
+      user = await AdvOperation.findById(userId);
+    } else if (normalizedRole.includes("MARKETING")) {
+      user = await MarketingTeam.findById(userId);
+    } else if (
+      normalizedRole.includes("ADV") || 
+      normalizedRole.includes("SPECIALIST") || 
+      normalizedRole.includes("SALES")
+    ) {
+      user = await AdvTeam.findById(userId);
+    } else if (normalizedRole.includes("BDA")) {
+      user = await BDA.findById(userId);
+    }
+
+    // 2. Robust Fallback: If not found, check all staff collections by userId
+    if (!user) {
+      user = await AdvTeam.findById(userId)
+        || await Operation.findById(userId)
+        || await AdvOperation.findById(userId)
+        || await BDA.findById(userId)
+        || await MarketingTeam.findById(userId);
     }
 
     if (!user) {
       return res.status(404).json({ message: "Staff member not found" });
     }
+
+    tokenPayload = { id: user._id, email: user.email };
 
     if (user.status === "Inactive") {
       return res.status(403).json({ message: "Cannot impersonate an inactive account" });
@@ -86,29 +71,24 @@ router.post("/impersonate", verifyAdminCookie, async (req, res) => {
     );
 
     // Prepare response data consistent with what the frontend expects for each role
+    const effectiveRole = user.designation || role || "Staff";
     const responseData = {
       token,
       message: "Impersonation successful",
+      _id: user._id,
+      userId: user._id,
+      bdaId: user._id,
+      bdaName: user.fullname,
+      operationName: user.fullname,
+      fullname: user.fullname,
+      designation: effectiveRole,
       user: {
         id: user._id,
         name: user.fullname,
-        role: user.designation || role,
+        role: effectiveRole,
         email: user.email
       }
     };
-
-    // Add role-specific fields using normalized checks
-    if (normalizedRole.includes("BDA") || normalizedRole === "MANAGER" || normalizedRole === "LEADER") {
-      responseData.bdaId = user._id;
-      responseData.bdaName = user.fullname;
-    } else if (normalizedRole.includes("OPERATION")) {
-      responseData._id = user._id;
-      responseData.operationName = user.fullname;
-    } else if (normalizedRole.includes("ADV_TEAM") || normalizedRole.startsWith("ADV") || normalizedRole.includes("INSIDE SALES") || normalizedRole.includes("INSIDE_SALES")) {
-      responseData.bdaId = user._id;
-      responseData.bdaName = user.fullname;
-      responseData.designation = user.designation;
-    }
 
     res.status(200).json(responseData);
 

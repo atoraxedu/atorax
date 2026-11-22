@@ -13,18 +13,22 @@ const AdvTeamBooked = () => {
     try {
       setLoading(true);
       const response = await axios.get(`${API}/getadvenrolls`);
-      const enrollments = response.data.data || response.data;
+      const rawData = response.data?.data || response.data;
+      const enrollments = Array.isArray(rawData) ? rawData : [];
       
       const filtered = enrollments.filter(
         (item) => 
           item.status === "booked" && 
-          item.counselor === advTeamName
+          (!advTeamName || item.counselor === advTeamName)
       );
       
       setBookedEnrollments(filtered);
     } catch (error) {
       console.error("Error fetching booked enrollments:", error);
-      toast.error("Failed to load booked enrollments");
+      if (error.response?.status !== 404) {
+        toast.error("Failed to load booked enrollments");
+      }
+      setBookedEnrollments([]);
     } finally {
       setLoading(false);
     }

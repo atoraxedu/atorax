@@ -272,13 +272,19 @@ router.post("/advteamverifyotp", async (req, res) => {
   }
 });
 
-// Manager impersonation of their team members
+// Manager or Admin impersonation of team members
 router.post("/manager-impersonate-advteam", async (req, res) => {
   const { userId, managerId } = req.body;
   try {
-    const manager = await AdvTeam.findById(managerId);
-    if (!manager || !["ADV Manager", "MANAGER", "ADV Leader", "LEADER"].includes(manager.designation)) {
-      return res.status(403).json({ message: "Unauthorized: Only managers can impersonate" });
+    const AdminMail = require("../models/AdminMail");
+    const admin = await AdminMail.findById(managerId);
+
+    let manager = null;
+    if (!admin) {
+      manager = await AdvTeam.findById(managerId);
+      if (!manager || !["ADV Manager", "MANAGER", "ADV Leader", "LEADER"].includes(manager.designation)) {
+        return res.status(403).json({ message: "Unauthorized: Only managers or admins can impersonate" });
+      }
     }
 
     const user = await AdvTeam.findById(userId);
@@ -286,15 +292,15 @@ router.post("/manager-impersonate-advteam", async (req, res) => {
       return res.status(404).json({ message: "Team member not found" });
     }
 
-    // Check if user is in manager's team
-    const managerTeams = manager.teams && manager.teams.length > 0 ? manager.teams : [manager.team];
-    const userTeams = user.teams && user.teams.length > 0 ? user.teams : [user.team];
-    
-    // allow if there's any intersection
-    const isInTeam = userTeams.some(t => managerTeams.includes(t)) || managerTeams.includes(user.team) || userTeams.includes(manager.team);
-    
-    if (!isInTeam) {
-      return res.status(403).json({ message: "Unauthorized: User not in your team" });
+    // Check if user is in manager's team (Admins bypass team restrictions)
+    if (!admin && manager) {
+      const managerTeams = manager.teams && manager.teams.length > 0 ? manager.teams : [manager.team];
+      const userTeams = user.teams && user.teams.length > 0 ? user.teams : [user.team];
+      
+      const isInTeam = userTeams.some(t => managerTeams.includes(t)) || managerTeams.includes(user.team) || userTeams.includes(manager.team);
+      if (!isInTeam) {
+        return res.status(403).json({ message: "Unauthorized: User not in your team" });
+      }
     }
 
     if (user.status === "Inactive") {

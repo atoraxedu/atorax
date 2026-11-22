@@ -241,9 +241,16 @@ const CreateAdvOperation = () => {
 
   const handleloginteam = async (userId) => {
     try {
+      const adminToken = localStorage.getItem("adminToken");
       const response = await axios.post(`${API}/api/admin/impersonate`, 
         { userId, role: "ADV_OPERATION" },
-        { withCredentials: true }
+        { 
+          headers: {
+            Authorization: adminToken ? (adminToken.startsWith("Bearer ") ? adminToken : `Bearer ${adminToken}`) : "",
+            "x-admin-token": adminToken || ""
+          },
+          withCredentials: true 
+        }
       );
       if (response.status === 200) {
         toast.success("Impersonation successful!");

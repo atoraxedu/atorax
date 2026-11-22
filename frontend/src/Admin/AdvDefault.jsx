@@ -15,7 +15,8 @@ const AdvDefault = () => {
     try {
       setLoading(true);
       const response = await axios.get(`${API}/getadvenrolls`);
-      const enrollments = response.data.data || response.data;
+      const rawData = response.data?.data || response.data;
+      const enrollments = Array.isArray(rawData) ? rawData : [];
       
       const filtered = enrollments.filter(
         (item) => item.status === "default" || item.status === "Default"
@@ -25,7 +26,11 @@ const AdvDefault = () => {
       setFilteredEnrollments(filtered);
     } catch (error) {
       console.error("Error fetching default enrollments:", error);
-      toast.error("Failed to load default enrollments");
+      if (error.response?.status !== 404) {
+        toast.error("Failed to load default enrollments");
+      }
+      setDefaultEnrollments([]);
+      setFilteredEnrollments([]);
     } finally {
       setLoading(false);
     }

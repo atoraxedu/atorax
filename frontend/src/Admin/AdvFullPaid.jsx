@@ -15,7 +15,8 @@ const AdvFullPaid = () => {
     try {
       setLoading(true);
       const response = await axios.get(`${API}/getadvenrolls`);
-      const enrollments = response.data.data || response.data;
+      const rawData = response.data?.data || response.data;
+      const enrollments = Array.isArray(rawData) ? rawData : [];
       
       const filtered = enrollments.filter(
         (item) => item.status === "fullPaid" || item.status === "fullpaid"
@@ -25,7 +26,11 @@ const AdvFullPaid = () => {
       setFilteredEnrollments(filtered);
     } catch (error) {
       console.error("Error fetching full paid enrollments:", error);
-      toast.error("Failed to load full paid enrollments");
+      if (error.response?.status !== 404) {
+        toast.error("Failed to load full paid enrollments");
+      }
+      setFullPaidEnrollments([]);
+      setFilteredEnrollments([]);
     } finally {
       setLoading(false);
     }
