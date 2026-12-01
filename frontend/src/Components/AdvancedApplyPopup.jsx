@@ -6,11 +6,6 @@ import API from "../API";
 import toast from "react-hot-toast";
 import { FaUser, FaPhone, FaEnvelope, FaBriefcase, FaGraduationCap, FaBullseye, FaCheckCircle, FaChevronDown } from "react-icons/fa";
 import atoraxLogo from "../assets/atorax_logo_non_trans.png";
-import SubhraImg from "../assets/mentors/Subhra.jpg";
-import RudraImg from "../assets/mentors/rudra.jpg";
-import RohanImg from "../assets/alumni/alumni_1.png";
-import RajaImg from "../assets/alumni/raja_singh.png";
-import PrabhleenImg from "../assets/alumni/alumni_2.png";
 
 // Custom Select Component for a more professional look
 const CustomSelect = ({ label, icon, options, name, value, onChange, placeholder, required }) => {
@@ -228,18 +223,8 @@ const AdvancedApplyPopup = ({ onClose, initialDomain = "", onSuccess, popupType 
                         </div>
                     </div>
 
-                    <div className="relative z-10 pt-10 border-t border-white/10">
-                        <div className="flex -space-x-3 mb-4">
-                            {[SubhraImg, RudraImg, RohanImg, RajaImg, PrabhleenImg].map((img, i) => (
-                                <div key={i} className="w-8 h-8 rounded-full border-2 border-[#050d2f] bg-slate-800 overflow-hidden shadow-xl">
-                                    <img src={img} alt="alumni" className="w-full h-full object-cover object-top" />
-                                </div>
-                            ))}
-                            <div className="w-8 h-8 rounded-full border-2 border-[#050d2f] bg-emerald-600 flex items-center justify-center text-[10px] font-bold text-white shadow-xl">
-                                +5k
-                            </div>
-                        </div>
-                        <p className="text-slate-400 text-[10px] font-medium leading-relaxed">Join thousands of successful alumni working at top tech giants globaly.</p>
+                    <div className="relative z-10 pt-8 border-t border-white/10">
+                        <p className="text-slate-400 text-[11px] font-medium leading-relaxed">Join thousands of successful alumni working at top tech giants globally.</p>
                     </div>
                 </div>
 
