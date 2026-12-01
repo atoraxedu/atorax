@@ -647,9 +647,10 @@ const EnrollmentForm = () => {
                     onChange={handleInputChange} 
                     placeholder="Select a domain"
                     options={[
-                      'Data Science',
-                      'Data Analytics & Business Intelligence',
-                      'Digital Marketing & Growth Accelerator'
+                      'Data Analytics & Generative AI',
+                      'Full Stack Development + AI',
+                      'Software Developer',
+                      'Agentic AI And Generative AI'
                     ]}
                   />
 

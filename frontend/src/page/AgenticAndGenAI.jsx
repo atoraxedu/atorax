@@ -291,7 +291,7 @@ const AgenticAndGenAI = () => {
                 <div className="absolute inset-0 bg-[#10b981]/20 backdrop-blur-md" />
                 <div className="relative">
                   <ApplyNowButton
-                    courseValue="Agentic and GenAI Engineering"
+                    courseValue="Agentic AI And Generative AI"
                     className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now — Free"
                   />
@@ -623,7 +623,7 @@ const AgenticAndGenAI = () => {
             <h2 className="ato-h2 text-white" style={{ marginBottom: 14, marginTop: 16 }}>Transparent pricing. Zero surprises.</h2>
             <p className="ato-sub text-gray-400">Complete curriculum access, mentor reviews, and career support.</p>
           </div>
-          <PaymentPlanWidget basePrice={96000} durationMonths={6} courseName="Agentic AI" themeColor="#7c3aed" />
+          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" />
         </div>
       </section>
 

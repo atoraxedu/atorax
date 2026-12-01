@@ -231,11 +231,11 @@ const AIFullStack = () => {
             style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-300 to-slate-500 pb-2">
-              AI-Powered
+              Full Stack
             </span>
             <span className="relative inline-block mt-2">
               <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-white to-slate-400 drop-shadow-md">
-                Full Stack Developer
+                Development + AI
               </span>
             </span>
           </h1>
@@ -257,7 +257,7 @@ const AIFullStack = () => {
                 <div className="absolute inset-0 bg-slate-500/20 backdrop-blur-md" />
                 <div className="relative">
                   <ApplyNowButton
-                    courseValue="Software Development"
+                    courseValue="Full Stack Development + AI"
                     className="!px-12 !py-5 !text-[16px] !rounded-full !bg-black hover:!bg-[#0a0a0a] transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now"
                   />
@@ -354,7 +354,7 @@ const AIFullStack = () => {
               </p>
             </div>
             <ApplyNowButton
-              courseValue="Software Development"
+              courseValue="Full Stack Development + AI"
               className="!px-6 !py-3 !text-sm !rounded-xl whitespace-nowrap !bg-white hover:!bg-slate-200 !text-black"
               label="Start Engineering →"
             />
@@ -599,7 +599,7 @@ const AIFullStack = () => {
             </h2>
             <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
           </div>
-          <PaymentPlanWidget basePrice={45999} durationMonths={6} courseName="AI Full Stack" themeColor="#10b981" />
+          <PaymentPlanWidget basePrice={45999} durationMonths={4} courseName="Full Stack Development + AI" themeColor="#10b981" />
         </div>
       </section>
 
@@ -662,7 +662,7 @@ const AIFullStack = () => {
         </div>
       </section>
 
-      {showPopup && <AdvancedApplyPopup onClose={() => setShowPopup(false)} initialDomain="Software Development" />}
+      {showPopup && <AdvancedApplyPopup onClose={() => setShowPopup(false)} initialDomain="Full Stack Development + AI" />}
     </div>
   );
 };

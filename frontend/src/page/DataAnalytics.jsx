@@ -251,11 +251,11 @@ const DataAnalytics = () => {
             style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-slate-500 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] pb-2">
-              Advanced Data Analytics
+              Data Analytics
             </span>
             <span className="relative inline-block mt-2">
               <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-[#67e8f9] via-[#06b6d4] to-[#2563eb] drop-shadow-md">
-                & AI Integration
+                & Generative AI
               </span>
             </span>
           </h1>
@@ -277,7 +277,7 @@ const DataAnalytics = () => {
                 <div className="absolute inset-0 bg-[#06b6d4]/20 backdrop-blur-md" />
                 <div className="relative">
                   <ApplyNowButton
-                    courseValue="Data Analytics"
+                    courseValue="Data Analytics & Generative AI"
                     className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#020617]/90 hover:!bg-[#020617]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now"
                   />
@@ -374,7 +374,7 @@ const DataAnalytics = () => {
               </p>
             </div>
             <ApplyNowButton
-              courseValue="Data Analytics"
+              courseValue="Data Analytics & Generative AI"
               className="!px-6 !py-3 !text-sm !rounded-xl whitespace-nowrap !bg-[#06b6d4] hover:!bg-[#0891b2] !text-black"
               label="Start Your Analytics Career →"
             />
@@ -623,7 +623,7 @@ const DataAnalytics = () => {
             </h2>
             <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
           </div>
-          <PaymentPlanWidget basePrice={45999} durationMonths={6} courseName="Data Analytics" themeColor="#0ea5e9" />
+          <PaymentPlanWidget basePrice={45999} durationMonths={4} courseName="Data Analytics & Generative AI" themeColor="#0ea5e9" />
         </div>
       </section>
 
@@ -686,7 +686,7 @@ const DataAnalytics = () => {
         </div>
       </section>
 
-      {showPopup && <AdvancedApplyPopup onClose={() => setShowPopup(false)} initialDomain="Data Analytics" />}
+      {showPopup && <AdvancedApplyPopup onClose={() => setShowPopup(false)} initialDomain="Data Analytics & Generative AI" />}
     </div>
   );
 };

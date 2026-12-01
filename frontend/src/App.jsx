@@ -502,18 +502,18 @@ const AppContent = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/Advance" element={<Advance />} />
         <Route path="/AgenticAndGenAI" element={<AgenticAndGenAI />} />
-        <Route path="/AIEngineering" element={<AIEngineering />} />
-        <Route path="/ai-engineering" element={<AIEngineering />} />
+        <Route path="/AIEngineering" element={<Navigate to="/Advance" replace />} />
+        <Route path="/ai-engineering" element={<Navigate to="/Advance" replace />} />
         <Route path="/SoftwareDeveloper" element={<SoftwareDeveloper />} />
         <Route path="/AIFullStack" element={<AIFullStack />} />
         <Route path="/advance-apply" element={<AdvanceApplyPage />} />
         <Route path="/advanceform" element={<AdvanceForm />} />
         <Route path="/Mentorship" element={<Navigate to="/Advance" replace />} />
         <Route path="/mentorship/:courseSlug" element={<Navigate to="/Advance" replace />} />
-        <Route path="/DataScience" element={<DataScience />} />
+        <Route path="/DataScience" element={<Navigate to="/Advance" replace />} />
         <Route path="/DataAnalytics" element={<DataAnalytics />} />
-        <Route path="/Cybersecurity" element={<Cybersecurity />} />
-        <Route path="/DigitalMarketing" element={<DigitalMarketing />} />
+        <Route path="/Cybersecurity" element={<Navigate to="/Advance" replace />} />
+        <Route path="/DigitalMarketing" element={<Navigate to="/Advance" replace />} />
         <Route path="/MernStack" element={<Navigate to="/Advance" replace />} />
         <Route path="/UIUX" element={<Navigate to="/Advance" replace />} />
         <Route path="/UIUXDesign" element={<Navigate to="/Advance" replace />} />

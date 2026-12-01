@@ -18,59 +18,14 @@ import AuthorityMarquee from "../Components/AuthorityMarquee";
 import CountdownTimer from "./AdvanceCourse/Components/CountdownTimer";
 
 const programs = [
-   // {
-   //    id: "agentic-genai",
-   //    icon: <BrainCircuit size={28} />,
-   //    name: "Agentic AI & Generative AI",
-   //    positioning: "Master LLMs, Multi-Agent systems, and production AI architecture to build autonomous enterprise workflows.",
-   //    dur: "24 Weeks (6 Months)",
-   //    idealFor: "Developers and engineers building autonomous agentic systems and production GenAI pipelines.",
-   //    tools: ["CrewAI", "LangGraph", "Python", "Vector DBs", "RAG"],
-   //    link: "/AgenticAndGenAI",
-   //    cat: "AI & Data",
-   //    accent: "bg-emerald-500",
-   //    shadow: "shadow-emerald-500/20",
-   //    gradient: "from-emerald-400 via-teal-400 to-cyan-500",
-   //    bgImage: "/program-bg/ds-genai.png"
-   // },
    {
-      id: "ai-eng-genai",
-      icon: <BrainCircuit size={28} />,
-      name: "AI Engineering & Generative AI",
-      positioning: "Don't just use AI. Learn to BUILD, INTEGRATE, DEPLOY and EVALUATE production AI applications from idea to product.",
-      dur: "16 Weeks (4 Months)",
-      idealFor: "Engineers, developers & tech professionals targeting top-tier AI roles.",
-      tools: ["Python", "FastAPI", "LangGraph", "Docker", "RAG"],
-      link: "/AIEngineering",
-      cat: "AI & Data",
-      accent: "bg-emerald-500",
-      shadow: "shadow-emerald-500/20",
-      gradient: "from-emerald-400 via-teal-400 to-cyan-500",
-      bgImage: "/program-bg/ds-genai.png"
-   },
-   {
-      id: "ds-genai",
-      icon: <BrainCircuit size={28} />,
-      name: "Data Science & GenAI",
-      positioning: "Master predictive modeling and architect LLM-powered applications.",
-      dur: "16 Weeks",
-      idealFor: "Analysts & engineers scaling into AI.",
-      tools: ["Python", "PyTorch", "LangChain"],
-      link: "/DataScience",
-      cat: "AI & Data",
-      accent: "bg-indigo-500",
-      shadow: "shadow-indigo-500/20",
-      gradient: "from-indigo-500 to-violet-600",
-      bgImage: "/program-bg/ds-genai.png"
-   },
-   {
-      id: "da-ai",
+      id: "da-genai",
       icon: <LineChart size={28} />,
-      name: "Data Analytics & AI",
-      positioning: "Combine traditional BI with AI-driven analytics and insights.",
-      dur: "16 Weeks",
-      idealFor: "Professionals driving data decisions.",
-      tools: ["SQL", "PowerBI", "AI Analytics"],
+      name: "Data Analytics & Generative AI",
+      positioning: "Combine traditional business intelligence with Generative AI-driven analytics, SQL, Power BI, and Python automation.",
+      dur: "16 Weeks (4 Months)",
+      idealFor: "Professionals & freshers driving data decisions.",
+      tools: ["SQL", "PowerBI", "Python", "GenAI"],
       link: "/DataAnalytics",
       cat: "AI & Data",
       accent: "bg-cyan-500",
@@ -81,11 +36,11 @@ const programs = [
    {
       id: "ai-fsd",
       icon: <Code2 size={28} />,
-      name: "AI-Powered Full Stack",
-      positioning: "Build secure MERN applications augmented with AI integrations.",
-      dur: "16 Weeks",
-      idealFor: "Aspiring software engineers.",
-      tools: ["React", "Node.js", "OpenAI APIs"],
+      name: "Full Stack Development + AI",
+      positioning: "Build secure MERN & Next.js applications augmented with modern AI integrations and production deployments.",
+      dur: "16 Weeks (4 Months)",
+      idealFor: "Aspiring full stack & AI product engineers.",
+      tools: ["React", "Node.js", "Next.js", "OpenAI APIs"],
       link: "/AIFullStack",
       cat: "Engineering",
       accent: "bg-emerald-500",
@@ -93,36 +48,35 @@ const programs = [
       gradient: "from-emerald-400 to-teal-600",
       bgImage: "/program-bg/ai-fsd.png"
    },
-
-   // {
-   //    id: "cyber",
-   //    icon: <ShieldCheck size={28} />,
-   //    name: "Cybersecurity",
-   //    positioning: "Defend modern digital systems with ethical hacking and security architecture.",
-   //    dur: "16 Weeks",
-   //    idealFor: "IT pros shifting to security.",
-   //    tools: ["Pen-testing", "Cloud Sec", "CompTIA"],
-   //    link: "/Cybersecurity",
-   //    cat: "Engineering",
-   //    accent: "bg-rose-500",
-   //    shadow: "shadow-rose-500/20",
-   //    gradient: "from-rose-500 to-red-600",
-   //    bgImage: "/program-bg/cyber.png"
-   // },
    {
-      id: "dm-ai",
-      icon: <Megaphone size={28} />,
-      name: "Digital Marketing & AI",
-      positioning: "Execute high-ROI campaigns using AI-generated content and analytics.",
-      dur: "16 Weeks",
-      idealFor: "Marketers scaling growth.",
-      tools: ["Meta Ads", "SEO", "AI Content"],
-      link: "/DigitalMarketing",
-      cat: "Business & Growth",
-      accent: "bg-amber-500",
-      shadow: "shadow-amber-500/20",
-      gradient: "from-amber-400 to-orange-600",
-      bgImage: "/program-bg/dm-ai.png"
+      id: "sde",
+      icon: <Server size={28} />,
+      name: "Software Developer",
+      positioning: "Master full-stack engineering, DSA, SOLID system design, and cloud-native architectures for top tech roles.",
+      dur: "24 Weeks (6 Months)",
+      idealFor: "Engineers targeting SDE-1/SDE-2 roles at product companies.",
+      tools: ["Java / Node.js", "React", "System Design", "AWS"],
+      link: "/SoftwareDeveloper",
+      cat: "Engineering",
+      accent: "bg-indigo-500",
+      shadow: "shadow-indigo-500/20",
+      gradient: "from-indigo-400 to-violet-600",
+      bgImage: "/program-bg/ai-fsd.png"
+   },
+   {
+      id: "agentic-genai",
+      icon: <BrainCircuit size={28} />,
+      name: "Agentic AI And Generative AI",
+      positioning: "Master LLMs, Multi-Agent systems, and production AI architecture to build autonomous enterprise workflows.",
+      dur: "24 Weeks (6 Months)",
+      idealFor: "Developers and engineers building autonomous agentic systems and production GenAI pipelines.",
+      tools: ["CrewAI", "LangGraph", "Python", "Vector DBs", "RAG"],
+      link: "/AgenticAndGenAI",
+      cat: "AI & Data",
+      accent: "bg-emerald-500",
+      shadow: "shadow-emerald-500/20",
+      gradient: "from-emerald-400 via-teal-400 to-cyan-500",
+      bgImage: "/program-bg/ds-genai.png"
    }
 ];
 
@@ -342,7 +296,11 @@ const Advance = () => {
 
    const filteredPrograms = filter === "All"
       ? programs
-      : programs.filter(p => p.cat === filter || ((p.id === "ai-eng-genai" || p.id === "agentic-genai") && (filter === "AI & Data" || filter === "Engineering")));
+      : filter === "4 Months"
+      ? programs.filter(p => p.dur.includes("4 Months"))
+      : filter === "6 Months"
+      ? programs.filter(p => p.dur.includes("6 Months"))
+      : programs.filter(p => p.cat === filter);
 
    return (
       <div className="bg-zinc-950 text-zinc-300 font-['Plus_Jakarta_Sans'] min-h-screen selection:bg-indigo-500/30">
@@ -496,7 +454,7 @@ const Advance = () => {
                   </div>
 
                   <div className="flex flex-wrap gap-2 mt-8 md:mt-0 p-1.5 glass-panel rounded-2xl">
-                     {["All", "Engineering", "AI & Data", "Business & Growth"].map(c => (
+                     {["All", "4 Months", "6 Months", "Engineering", "AI & Data"].map(c => (
                         <button
                            key={c}
                            onClick={() => setFilter(c)}

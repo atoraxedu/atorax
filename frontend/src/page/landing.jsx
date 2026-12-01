@@ -93,131 +93,106 @@ const companies = [
 
 const tracks = [
   {
-    id: "ds-genai",
-    title: "Data Science & Generative AI",
-    icon: <BrainCircuit size={22} />,
-    desc: "Master predictive modeling, deep learning, and architect LLM-powered applications. Become a dual-threat in traditional data science and modern GenAI.",
-    duration: "6 Months",
-    role: "AI / Data Scientist",
-    outcomes: ["Predictive modeling & machine learning", "Build custom GPTs & RAG pipelines", "Deploy AI models to production", "Advanced Python & PyTorch"],
-    link: "/Advance",
-    glow: "rgba(99, 102, 241, 0.08)"
-  },
-  {
-    id: "da-ai",
-    title: "Data Analytics & AI",
+    id: "da-genai",
+    title: "Data Analytics & Generative AI",
     icon: <Database size={22} />,
-    desc: "Combine traditional business intelligence with AI-driven analytics. Extract actionable insights and automate reporting using modern data tools.",
-    duration: "5 Months",
+    desc: "Combine traditional business intelligence with Generative AI-driven analytics. Extract actionable insights and automate reporting using modern data tools.",
+    duration: "4 Months",
     role: "Data Analyst / BI Developer",
-    outcomes: ["Advanced SQL & Python", "Tableau & PowerBI Dashboards", "AI-assisted data analysis", "Real-world business capstones"],
-    link: "/Advance",
+    outcomes: ["Advanced SQL & Python", "Tableau & PowerBI Dashboards", "Generative AI-assisted analytics", "Real-world business capstones"],
+    link: "/DataAnalytics",
     glow: "rgba(6, 182, 212, 0.08)"
   },
   {
     id: "ai-fsd",
-    title: "AI-Powered Full Stack Development",
+    title: "Full Stack Development + AI",
     icon: <Code2 size={22} />,
-    desc: "Build secure, scalable MERN stack applications augmented with AI integrations. Learn to code faster with AI assistants and build intelligent features.",
-    duration: "6 Months",
-    role: "Full Stack Engineer",
-    outcomes: ["React, Node.js, MongoDB", "Integrate OpenAI & LLM APIs", "System Design & Cloud Deployment", "Production-grade web apps"],
-    link: "/SoftwareDeveloper",
+    desc: "Build secure, scalable MERN & Next.js applications augmented with AI integrations. Learn to code faster with AI assistants and build intelligent features.",
+    duration: "4 Months",
+    role: "Full Stack AI Engineer",
+    outcomes: ["React, Next.js, Node.js, MongoDB", "Integrate OpenAI & LLM APIs", "System Design & Cloud Deployment", "Production-grade web apps"],
+    link: "/AIFullStack",
     glow: "rgba(16, 185, 129, 0.08)"
   },
   {
-    id: "cyber",
-    title: "Cybersecurity",
-    icon: <ShieldCheck size={22} />,
-    desc: "Defend against modern digital threats. Learn ethical hacking, network security, and secure architecture for enterprise systems.",
-    duration: "5 Months",
-    role: "Security Analyst",
-    outcomes: ["Vulnerability assessment & Pen-testing", "Network & Cloud Security", "Incident response protocols", "Security compliance & frameworks"],
-    link: "/Advance",
-    glow: "rgba(244, 63, 94, 0.08)"
+    id: "sde",
+    title: "Software Developer",
+    icon: <Cpu size={22} />,
+    desc: "Master full-stack engineering, DSA, SOLID system design, and cloud-native architecture for top-tier product engineering roles.",
+    duration: "6 Months",
+    role: "Software Development Engineer",
+    outcomes: ["DSA & Problem Solving Mastery", "High-Level & Low-Level System Design", "Scalable Microservices & Cloud", "Enterprise Capstone Projects"],
+    link: "/SoftwareDeveloper",
+    glow: "rgba(99, 102, 241, 0.08)"
   },
   {
-    id: "dm-ai",
-    title: "Digital Marketing & AI",
-    icon: <Megaphone size={22} />,
-    desc: "Execute high-ROI campaigns using AI-generated content and predictive analytics. Master SEO, performance marketing, and conversion optimization.",
-    duration: "4 Months",
-    role: "Growth Marketer",
-    outcomes: ["Meta Ads & Google Ads mastery", "AI-driven content generation", "Advanced SEO & Analytics", "Conversion Rate Optimization"],
-    link: "/Advance",
-    glow: "rgba(245, 158, 11, 0.08)"
+    id: "agentic-genai",
+    title: "Agentic AI And Generative AI",
+    icon: <BrainCircuit size={22} />,
+    desc: "Master LLMs, Multi-Agent systems, and production AI infrastructure. Architect autonomous enterprise workflows with LangGraph, CrewAI, and RAG.",
+    duration: "6 Months",
+    role: "Agentic & GenAI Engineer",
+    outcomes: ["LLM Engineering & Fine-Tuning", "Multi-Agent Systems (LangGraph, CrewAI)", "Hybrid RAG & Vector Databases", "Production LLMOps & Deployment"],
+    link: "/AgenticAndGenAI",
+    glow: "rgba(16, 185, 129, 0.08)"
   },
 ];
 
 const programSlides = [
   {
-    id: "ds-genai",
-    title: "Master Generative AI & Deep Learning",
-    eyebrow: "Flagship AI Track",
-    desc: "Build custom RAG pipelines, fine-tune LLMs, and architect autonomous multi-agent swarms using PyTorch and LangChain.",
-    link: "/Advance",
-    gradient: "from-[#1c1445] via-[#2e0b57] to-[#0b031c]",
-    buttonText: "Explore AI Syllabus ↗",
-    visualCards: [
-      { logo: "Google", role: "AI Research Scientist", detail: "30 mins", action: "Attempt Mock" },
-      { logo: "Meta", role: "LLM Engineer - 2", detail: "30 mins" },
-      { logo: "Microsoft", role: "GenAI Architect", detail: "45 mins" }
-    ]
-  },
-  {
-    id: "ai-fsd",
-    title: "Build Enterprise MERN & Next.js Systems",
-    eyebrow: "Engineering Fast-Track",
-    desc: "Code 10x faster with AI copilots, deploy containerized cloud networks, and architect distributed backend architectures.",
-    link: "/SoftwareDeveloper",
-    gradient: "from-[#022c20] via-[#044030] to-[#01140e]",
-    buttonText: "Explore SDE Syllabus ↗",
-    visualCards: [
-      { logo: "Microsoft", role: "Software Developer - 2", detail: "45 mins", action: "Attempt Mock" },
-      { logo: "Uber", role: "Backend Architect", detail: "30 mins" },
-      { logo: "Amazon", role: "SDE 1 (MERN Cluster)", detail: "45 mins" }
-    ]
-  },
-  {
-    id: "da-ai",
-    title: "Extract Executive Intelligence with SQL & BI",
-    eyebrow: "Advanced Analytics Track",
-    desc: "Command large-scale datasets, automate reporting models, and design real-time high-performance business dashboards.",
-    link: "/Advance",
+    id: "da-genai",
+    title: "Data Analytics & Generative AI (4 Months)",
+    eyebrow: "4-Month Analytics & GenAI Track",
+    desc: "Command large-scale datasets, automate reporting models, and design real-time high-performance business dashboards powered by Generative AI.",
+    link: "/DataAnalytics",
     gradient: "from-[#052b38] via-[#0a3f52] to-[#021217]",
     buttonText: "Explore Analytics Syllabus ↗",
     visualCards: [
       { logo: "Meta", role: "Business Intelligence Analyst", detail: "30 mins", action: "Attempt Mock" },
       { logo: "Netflix", role: "Senior Data Analyst", detail: "45 mins" },
-      { logo: "Google", role: "Data Scientist (BI Lead)", detail: "30 mins" }
+      { logo: "Google", role: "GenAI Data Analyst", detail: "30 mins" }
     ]
   },
   {
-    id: "cyber",
-    title: "Ethical Hacking & Zero-Trust Cloud Defense",
-    eyebrow: "SecOps Track",
-    desc: "Defend against enterprise-grade digital threats, learn cloud penetration testing, and establish high-security compliance audits.",
-    link: "/Advance",
-    gradient: "from-[#420412] via-[#630920] to-[#1c0106]",
-    buttonText: "Explore Cybersecurity Syllabus ↗",
+    id: "ai-fsd",
+    title: "Full Stack Development + AI (4 Months)",
+    eyebrow: "4-Month Engineering Fast-Track",
+    desc: "Code 10x faster with AI copilots, build MERN & Next.js apps, and integrate production-grade LLM APIs.",
+    link: "/AIFullStack",
+    gradient: "from-[#022c20] via-[#044030] to-[#01140e]",
+    buttonText: "Explore Full Stack + AI Syllabus ↗",
     visualCards: [
-      { logo: "CrowdStrike", role: "Ethical Pen-Tester", detail: "45 mins", action: "Attempt Mock" },
-      { logo: "Palo Alto", role: "Cloud Security Specialist", detail: "30 mins" },
-      { logo: "Cisco", role: "Network Security Auditor", detail: "45 mins" }
+      { logo: "Microsoft", role: "Full Stack AI Engineer", detail: "45 mins", action: "Attempt Mock" },
+      { logo: "Uber", role: "Product Engineer", detail: "30 mins" },
+      { logo: "Amazon", role: "MERN + AI Developer", detail: "45 mins" }
     ]
   },
   {
-    id: "dm-ai",
-    title: "High-ROI Performance Marketing & Copywriting",
-    eyebrow: "Growth & Business Track",
-    desc: "Deploy automated campaign routines, optimize high-conversion funnels, and write high-ranking copy with custom LLM fine-tunes.",
-    link: "/Advance",
-    gradient: "from-[#3b1502] via-[#5c2405] to-[#1a0800]",
-    buttonText: "Explore Marketing Syllabus ↗",
+    id: "sde",
+    title: "Software Developer (6 Months)",
+    eyebrow: "6-Month Comprehensive SDE Track",
+    desc: "Master DSA, SOLID system design, microservices, and cloud-native architecture for elite product engineering roles.",
+    link: "/SoftwareDeveloper",
+    gradient: "from-[#1c1445] via-[#2e0b57] to-[#0b031c]",
+    buttonText: "Explore SDE Syllabus ↗",
     visualCards: [
-      { logo: "Razorpay", role: "Growth Performance Lead", detail: "30 mins", action: "Attempt Mock" },
-      { logo: "Flipkart", role: "SEO Automator Architect", detail: "45 mins" },
-      { logo: "Swiggy", role: "Ad Campaign Specialist", detail: "30 mins" }
+      { logo: "Microsoft", role: "Software Developer - 2", detail: "45 mins", action: "Attempt Mock" },
+      { logo: "Uber", role: "Backend Architect", detail: "30 mins" },
+      { logo: "Amazon", role: "SDE 1 (Distributed Systems)", detail: "45 mins" }
+    ]
+  },
+  {
+    id: "agentic-genai",
+    title: "Agentic AI And Generative AI (6 Months)",
+    eyebrow: "6-Month Flagship AI Track",
+    desc: "Build custom RAG pipelines, fine-tune LLMs, and architect autonomous multi-agent swarms using LangGraph and CrewAI.",
+    link: "/AgenticAndGenAI",
+    gradient: "from-[#062c22] via-[#0d4a3a] to-[#02120d]",
+    buttonText: "Explore Agentic AI Syllabus ↗",
+    visualCards: [
+      { logo: "Google", role: "AI Research Scientist", detail: "30 mins", action: "Attempt Mock" },
+      { logo: "Meta", role: "LLM Engineer - 2", detail: "30 mins" },
+      { logo: "Microsoft", role: "Agentic AI Architect", detail: "45 mins" }
     ]
   }
 ];
@@ -280,13 +255,67 @@ const testimonials = [
 ];
 
 const HeroBackground = () => {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [canLoadVideo, setCanLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotionChange = (e) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onMotionChange);
+
+    // Do not load the video before the page is interactive
+    const enableVideo = () => {
+      const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+      idle(() => setCanLoadVideo(true));
+    };
+
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      enableVideo();
+    } else {
+      window.addEventListener("DOMContentLoaded", enableVideo, { once: true });
+    }
+
+    return () => {
+      mq.removeEventListener("change", onMotionChange);
+      window.removeEventListener("DOMContentLoaded", enableVideo);
+    };
+  }, []);
+
   return (
-    <div className="absolute inset-0 z-0 bg-[#F8FAF8] overflow-hidden">
-      {/* Light elegant mesh gradient */}
-      <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full bg-[#E7F5EE] blur-[120px] opacity-80" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#E7F5EE] blur-[120px] opacity-80" />
-      {/* Subtle dot pattern overlay */}
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMCwgMCwgMCwgMC4wMikiLz48L3N2Zz4=')] z-10"></div>
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#050807]">
+      {/* Poster / fallback image (always visible immediately and for reduced motion) */}
+      <img
+        src="/assets/hero-poster.webp"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+
+      {/* Full-width background video (hidden & skipped when prefers-reduced-motion) */}
+      {!prefersReducedMotion && canLoadVideo && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/assets/hero-poster.webp"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        >
+          <source src="/assets/hero-loop.webm" type="video/webm" />
+          <source src="/assets/hero-loop.mp4" type="video/mp4" />
+        </video>
+      )}
+
+      {/* Subtle dark gradient overlay for headline & CTA readability */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/40"
+      />
     </div>
   );
 };
@@ -427,7 +456,7 @@ const HomePage = () => {
       </Helmet>
 
       {/* ─── Hero Section ─── */}
-      <section className="scene-3d pt-[40px] md:pt-[110px] pb-[60px] md:pb-[80px]" style={{ position: "relative", minHeight: "95vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
+      <section className="scene-3d pt-[72px] md:pt-[110px] pb-[60px] md:pb-[80px] md:min-h-screen flex items-center relative overflow-hidden">
         <HeroBackground />
 
         {/* Ambient Volumetric Glow */}
@@ -445,7 +474,7 @@ const HomePage = () => {
 
 
               {/* Epic Subtle Metallic Title */}
-              <h1 className="lp-font-outfit text-[#111111] font-extrabold leading-[1.05] tracking-tight mb-8" style={{ fontSize: "clamp(46px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
+              <h1 className="lp-font-outfit text-white font-extrabold leading-[1.05] tracking-tight mb-8" style={{ fontSize: "clamp(46px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
                 Where ambitious <br className="hidden md:block"/>
                 students become <br className="hidden md:block"/>
                 <span className="subtle-gradient-green">
@@ -453,7 +482,7 @@ const HomePage = () => {
                 </span>
               </h1>
 
-              <p style={{ fontSize: "clamp(16px, 1.4vw, 19px)", color: "#4B5563", lineHeight: 1.6, maxWidth: "580px", marginBottom: "44px", transform: "translateZ(20px)" }} className="font-light">
+              <p style={{ fontSize: "clamp(16px, 1.4vw, 19px)", color: "#E5E7EB", lineHeight: 1.6, maxWidth: "580px", marginBottom: "44px", transform: "translateZ(20px)" }} className="font-light">
                 Accelerate your technical trajectory. We offer rigorous curriculums, 1:1 senior engineering mentorship, and pathways to 500+ top tech partners.
               </p>
 
@@ -472,7 +501,7 @@ const HomePage = () => {
                 {/* Frost Outline Button */}
                 <button
                   onClick={() => setShowPopup(true)}
-                  className="px-8 h-[50px] text-sm font-bold tracking-wide rounded-full border border-gray-300 glass-panel-3d text-[#111111] hover:bg-white hover:border-gray-400 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1"
+                  className="px-8 h-[50px] text-sm font-bold tracking-wide rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1"
                 >
                   Schedule Consultation
                 </button>

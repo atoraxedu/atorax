@@ -410,12 +410,10 @@ const AdvancedApplyPopup = ({ onClose, initialDomain = "", onSuccess, popupType 
                             onChange={handleInputChange}
                             placeholder="Select intended learning path"
                             options={[
-                                { value: "Data Science", label: "Data Science" },
-                                { value: "Data Analytics", label: "Data Analytics" },
-                                { value: "Digital Marketing", label: "Digital Marketing" },
-                                { value: "Prompt Engineering with GenAI", label: "Prompt Engineering with GenAI" },
-                                { value: "Product Management", label: "Product Management" },
-                                { value: "MERN Stack Development", label: "MERN Stack Development" }
+                                { value: "Data Analytics & Generative AI", label: "Data Analytics & Generative AI (4 Months)" },
+                                { value: "Full Stack Development + AI", label: "Full Stack Development + AI (4 Months)" },
+                                { value: "Software Developer", label: "Software Developer (6 Months)" },
+                                { value: "Agentic AI And Generative AI", label: "Agentic AI And Generative AI (6 Months)" }
                             ]}
                         />
 

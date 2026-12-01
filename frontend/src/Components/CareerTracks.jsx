@@ -5,79 +5,64 @@ import { FaLaptopCode, FaDatabase, FaRobot, FaPaintBrush, FaArrowRight, FaCheckC
 
 const tracks = [
   {
-    id: "ds-genai",
-    title: "Data Science & Generative AI",
-    icon: <FaRobot />,
-    desc: "Master predictive modeling, deep learning, and architect LLM-powered applications. Become a dual-threat in traditional data science and modern GenAI.",
-    duration: "6 Months",
-    role: "AI / Data Scientist",
-    outcomes: [
-      "Predictive modeling & machine learning",
-      "Build custom GPTs & RAG pipelines",
-      "Deploy AI models to production",
-      "Advanced Python & PyTorch"
-    ],
-    link: "/Advance"
-  },
-  {
-    id: "da-ai",
-    title: "Data Analytics & AI",
+    id: "da-genai",
+    title: "Data Analytics & Generative AI",
     icon: <FaDatabase />,
-    desc: "Combine traditional business intelligence with AI-driven analytics. Extract actionable insights and automate reporting using modern data tools.",
-    duration: "5 Months",
+    desc: "Combine traditional business intelligence with Generative AI-driven analytics. Extract actionable insights and automate reporting using modern data tools.",
+    duration: "4 Months",
     role: "Data Analyst / BI Developer",
     outcomes: [
       "Advanced SQL & Python",
-      "Tableau & PowerBI Dashboards",
-      "AI-assisted data analysis",
+      "Power BI & Tableau Dashboards",
+      "Generative AI-assisted analytics",
       "Real-world business capstones"
     ],
-    link: "/Advance"
+    link: "/DataAnalytics"
   },
   {
     id: "ai-fsd",
-    title: "AI-Powered Full Stack Development",
+    title: "Full Stack Development + AI",
     icon: <FaLaptopCode />,
-    desc: "Build secure, scalable MERN stack applications augmented with AI integrations. Learn to code faster with AI assistants and build intelligent features.",
-    duration: "6 Months",
-    role: "Full Stack Engineer",
+    desc: "Build secure, scalable MERN & Next.js applications augmented with AI integrations. Learn to code faster with AI assistants and build intelligent features.",
+    duration: "4 Months",
+    role: "Full Stack AI Engineer",
     outcomes: [
-      "React, Node.js, MongoDB",
+      "React, Next.js, Node.js, MongoDB",
       "Integrate OpenAI & LLM APIs",
       "System Design & Cloud Deployment",
       "Production-grade web apps"
     ],
-    link: "/Advance"
+    link: "/AIFullStack"
   },
   {
-    id: "cyber",
-    title: "Cybersecurity",
-    icon: <FaShieldAlt />,
-    desc: "Defend against modern digital threats. Learn ethical hacking, network security, and secure architecture for enterprise systems.",
-    duration: "5 Months",
-    role: "Security Analyst",
+    id: "sde",
+    title: "Software Developer",
+    icon: <FaLaptopCode />,
+    desc: "Master full-stack software engineering, data structures, SOLID system design, and cloud-native architecture for top-tier product engineering roles.",
+    duration: "6 Months",
+    role: "Software Development Engineer",
     outcomes: [
-      "Vulnerability assessment & Pen-testing",
-      "Network & Cloud Security",
-      "Incident response protocols",
-      "Security compliance & frameworks"
+      "DSA & Problem Solving Mastery",
+      "High-Level & Low-Level System Design",
+      "Scalable Microservices & Cloud",
+      "Enterprise Capstone Projects"
     ],
-    link: "/Advance"
+    link: "/SoftwareDeveloper"
   },
   {
-    id: "dm-ai",
-    title: "Digital Marketing & AI",
-    icon: <FaChartLine />,
-    desc: "Execute high-ROI campaigns using AI-generated content and predictive analytics. Master SEO, performance marketing, and conversion optimization.",
-    duration: "4 Months",
-    role: "Growth Marketer",
+    id: "agentic-genai",
+    title: "Agentic AI And Generative AI",
+    icon: <FaRobot />,
+    desc: "Master LLMs, Multi-Agent systems, and production AI infrastructure. Architect autonomous enterprise workflows with LangGraph, CrewAI, and RAG.",
+    duration: "6 Months",
+    role: "Agentic & GenAI Engineer",
     outcomes: [
-      "Meta Ads & Google Ads mastery",
-      "AI-driven content generation",
-      "Advanced SEO & Analytics",
-      "Conversion Rate Optimization"
+      "LLM Engineering & Fine-Tuning",
+      "Multi-Agent Systems (LangGraph, CrewAI)",
+      "Hybrid RAG & Vector Databases",
+      "Production LLMOps & Deployment"
     ],
-    link: "/Advance"
+    link: "/AgenticAndGenAI"
   }
 ];
 

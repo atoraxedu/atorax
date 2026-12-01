@@ -12,55 +12,31 @@ import AdvancedApplyPopup from "./AdvancedApplyPopup";
 const Footer = () => {
   const [showPopup, setShowPopup] = useState(false);
 
-  // All 8 Core Programs
+  // Active 4 Core Programs
   const courses = [
     {
-      title: "Agentic & Generative AI",
-      tag: "AI PROGRAM",
-      tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
-      to: "/AgenticAndGenAI",
+      title: "Data Analytics & Generative AI",
+      tag: "4 MONTHS PROGRAM",
+      tagColor: "text-cyan-700 bg-cyan-50/80 border-cyan-200/60",
+      to: "/DataAnalytics",
     },
     {
-      title: "AI Engineering & GenAI",
-      tag: "ENTERPRISE TRACK",
-      tagColor: "text-indigo-700 bg-indigo-50/80 border-indigo-200/60",
-      to: "/AIEngineering",
+      title: "Full Stack Development + AI",
+      tag: "4 MONTHS PROGRAM",
+      tagColor: "text-emerald-700 bg-emerald-50/80 border-emerald-200/60",
+      to: "/AIFullStack",
     },
     {
-      title: "Software Development",
-      tag: "PLACEMENT PROGRAM",
+      title: "Software Developer",
+      tag: "6 MONTHS PROGRAM",
       tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
       to: "/SoftwareDeveloper",
     },
     {
-      title: "Data Science & GenAI",
-      tag: "PLACEMENT PROGRAM",
-      tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
-      to: "/DataScience",
-    },
-    {
-      title: "Data Analytics & AI",
-      tag: "PLACEMENT PROGRAM",
-      tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
-      to: "/DataAnalytics",
-    },
-    {
-      title: "AI-Powered Full Stack",
-      tag: "PLACEMENT PROGRAM",
-      tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
-      to: "/AIFullStack",
-    },
-    {
-      title: "Digital Marketing & AI",
-      tag: "CAREER PROGRAM",
-      tagColor: "text-emerald-700 bg-emerald-50/80 border-emerald-200/60",
-      to: "/DigitalMarketing",
-    },
-    {
-      title: "Cybersecurity & Defense",
-      tag: "PLACEMENT PROGRAM",
-      tagColor: "text-rose-700 bg-rose-50/80 border-rose-200/60",
-      to: "/Cybersecurity",
+      title: "Agentic AI & Generative AI",
+      tag: "6 MONTHS PROGRAM",
+      tagColor: "text-indigo-700 bg-indigo-50/80 border-indigo-200/60",
+      to: "/AgenticAndGenAI",
     },
   ];
 
