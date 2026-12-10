@@ -254,71 +254,17 @@ const testimonials = [
   { id: 3, quote: "Transitioning from a non-CS background was terrifying, but the structured path and 1:1 support gave me confidence. Six months later, I'm working my dream job.", author: "Karan D.", role: "Data Analyst at Fractal", initial: "KD", color: "from-cyan-400 to-blue-400" },
 ];
 
-const HeroBackground = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  const [canLoadVideo, setCanLoadVideo] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMotionChange = (e) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener("change", onMotionChange);
-
-    // Do not load the video before the page is interactive
-    const enableVideo = () => {
-      const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
-      idle(() => setCanLoadVideo(true));
-    };
-
-    if (document.readyState === "complete" || document.readyState === "interactive") {
-      enableVideo();
-    } else {
-      window.addEventListener("DOMContentLoaded", enableVideo, { once: true });
-    }
-
-    return () => {
-      mq.removeEventListener("change", onMotionChange);
-      window.removeEventListener("DOMContentLoaded", enableVideo);
-    };
-  }, []);
-
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#050807]">
-      {/* Poster / fallback image (always visible immediately and for reduced motion) */}
-      <img
-        src="/assets/hero-poster.webp"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-
-      {/* Full-width background video (hidden & skipped when prefers-reduced-motion) */}
-      {!prefersReducedMotion && canLoadVideo && (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/assets/hero-poster.webp"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        >
-          <source src="/assets/hero-loop.webm" type="video/webm" />
-          <source src="/assets/hero-loop.mp4" type="video/mp4" />
-        </video>
-      )}
-
-      {/* Subtle dark gradient overlay for headline & CTA readability */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/40"
-      />
-    </div>
-  );
-};
+const HeroBackground = () => (
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+    style={{
+      background:
+        "radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 55%), radial-gradient(ellipse 85% 65% at 48% 12%, #3B4350 0%, #272B33 48%, #1A1C21 100%)",
+      backgroundColor: "#1D2026",
+    }}
+  />
+);
 
 const renderCompanyLogo = (companyName) => {
   const name = companyName.toLowerCase();
@@ -456,11 +402,8 @@ const HomePage = () => {
       </Helmet>
 
       {/* ─── Hero Section ─── */}
-      <section className="scene-3d pt-[72px] md:pt-[110px] pb-[60px] md:pb-[80px] md:min-h-screen flex items-center relative overflow-hidden">
+      <section className="scene-3d pt-[72px] md:pt-[110px] pb-[60px] md:pb-[80px] md:min-h-screen flex items-center relative overflow-hidden bg-[#1D2026]">
         <HeroBackground />
-
-        {/* Ambient Volumetric Glow */}
-        <div className="absolute top-[10%] left-[10%] w-[50vw] aspect-square rounded-full blur-[150px] volumetric-glow z-0" style={{ transform: "translateZ(-200px)" }}></div>
 
         <div className="relative z-10 w-full max-w-[1250px] mx-auto px-6 preserve-3d">
           <div className="lp-hero-grid preserve-3d">
