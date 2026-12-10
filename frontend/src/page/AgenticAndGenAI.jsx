@@ -623,7 +623,7 @@ const AgenticAndGenAI = () => {
             <h2 className="ato-h2 text-white" style={{ marginBottom: 14, marginTop: 16 }}>Transparent pricing. Zero surprises.</h2>
             <p className="ato-sub text-gray-400">Complete curriculum access, mentor reviews, and career support.</p>
           </div>
-          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" />
+          <PaymentPlanWidget basePrice={121999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" />
         </div>
       </section>
 

@@ -51,7 +51,7 @@ const programs = [
    {
       id: "sde",
       icon: <Server size={28} />,
-      name: "Software Developer",
+      name: "Software Developer with AI",
       positioning: "Master full-stack engineering, DSA, SOLID system design, and cloud-native architectures for top tech roles.",
       dur: "24 Weeks (6 Months)",
       idealFor: "Engineers targeting SDE-1/SDE-2 roles at product companies.",

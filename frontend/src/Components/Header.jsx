@@ -5,7 +5,7 @@ import AdvancedApplyPopup from "./AdvancedApplyPopup";
 
 const topNav = [
   { label: "ALL PROGRAMS", to: "/Advance" },
-  { label: "SOFTWARE DEVELOPER", to: "/SoftwareDeveloper" },
+  { label: "SOFTWARE DEVELOPER WITH AI", to: "/SoftwareDeveloper" },
   { label: "AGENTIC AND GENAI", to: "/AgenticAndGenAI" },
   { label: "ALUMNI", to: "/Alumni" },
   { label: "MASTERCLASS", to: "/MasterClass" },

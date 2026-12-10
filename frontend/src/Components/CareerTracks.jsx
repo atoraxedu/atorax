@@ -36,7 +36,7 @@ const tracks = [
   },
   {
     id: "sde",
-    title: "Software Developer",
+    title: "Software Developer with AI",
     icon: <FaLaptopCode />,
     desc: "Master full-stack software engineering, data structures, SOLID system design, and cloud-native architecture for top-tier product engineering roles.",
     duration: "6 Months",

@@ -27,7 +27,7 @@ const Footer = () => {
       to: "/AIFullStack",
     },
     {
-      title: "Software Developer",
+      title: "Software Developer with AI",
       tag: "6 MONTHS PROGRAM",
       tagColor: "text-blue-700 bg-blue-50/80 border-blue-200/60",
       to: "/SoftwareDeveloper",
@@ -97,10 +97,15 @@ const Footer = () => {
                 />
               </Link>
 
-              <div className="pt-1">
-               
-                <p className="text-[13px] text-gray-500 leading-relaxed mt-1 max-w-sm lg:max-w-[260px]">
-                  Building phenomenal outcomes with industry-oriented tech education.
+              <div className="pt-1 space-y-2 max-w-sm lg:max-w-[290px]">
+                <p className="text-[13px] font-medium text-gray-700 leading-relaxed mt-1">
+                  Building Exceptional Careers Through Industry-Aligned
+                  Technology Education.
+                </p>
+                <p className="text-[12.5px] text-gray-500 leading-relaxed">
+                  Developing the right skills, preparing talent for the right
+                  roles, and creating meaningful employment opportunities
+                  through industry-oriented learning.
                 </p>
               </div>
 

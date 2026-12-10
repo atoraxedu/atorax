@@ -397,7 +397,7 @@ const AdvancedApplyPopup = ({ onClose, initialDomain = "", onSuccess, popupType 
                             options={[
                                 { value: "Data Analytics & Generative AI", label: "Data Analytics & Generative AI (4 Months)" },
                                 { value: "Full Stack Development + AI", label: "Full Stack Development + AI (4 Months)" },
-                                { value: "Software Developer", label: "Software Developer (6 Months)" },
+                                { value: "Software Developer", label: "Software Developer with AI (6 Months)" },
                                 { value: "Agentic AI And Generative AI", label: "Agentic AI And Generative AI (6 Months)" }
                             ]}
                         />

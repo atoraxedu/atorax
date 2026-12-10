@@ -116,7 +116,7 @@ const tracks = [
   },
   {
     id: "sde",
-    title: "Software Developer",
+    title: "Software Developer with AI",
     icon: <Cpu size={22} />,
     desc: "Master full-stack engineering, DSA, SOLID system design, and cloud-native architecture for top-tier product engineering roles.",
     duration: "6 Months",
@@ -169,7 +169,7 @@ const programSlides = [
   },
   {
     id: "sde",
-    title: "Software Developer (6 Months)",
+    title: "Software Developer with AI (6 Months)",
     eyebrow: "6-Month Comprehensive SDE Track",
     desc: "Master DSA, SOLID system design, microservices, and cloud-native architecture for elite product engineering roles.",
     link: "/SoftwareDeveloper",

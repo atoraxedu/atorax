@@ -650,7 +650,7 @@ const SoftwareDeveloper = () => {
             </h2>
             <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
           </div>
-          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Software Developer" themeColor="#6366f1" />
+          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Software Developer with AI" themeColor="#6366f1" />
         </div>
       </section>
 
