@@ -104,7 +104,7 @@ const LandingCTA = () => {
                 <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <button className="px-10 py-4 bg-transparent text-gray-400 border border-white/10 rounded-xl font-semibold text-[15px] hover:text-white hover:border-white/30 transition-all duration-300">
-                Book Free Consultation
+                Book Consultation
               </button>
             </div>
 

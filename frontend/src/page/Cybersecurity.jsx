@@ -668,7 +668,7 @@ const SoftwareDeveloper = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
             <div onClick={() => setShowPopup(true)} className="w-full sm:w-auto cursor-pointer">
               <div className="px-8 py-4 text-[16px] rounded-xl bg-[#e11d48] hover:bg-[#be123c] text-white font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(225,29,72,0.3)] w-full">
-                Apply Now &mdash; Free <ArrowRight size={18} />
+                Apply Now <ArrowRight size={18} />
               </div>
             </div>
             <button

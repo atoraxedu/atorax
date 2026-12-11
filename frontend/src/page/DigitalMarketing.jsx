@@ -645,7 +645,7 @@ const DigitalMarketing = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
             <div onClick={() => setShowPopup(true)} className="w-full sm:w-auto cursor-pointer">
               <div className="px-8 py-4 text-[16px] rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)] w-full">
-                Apply Now &mdash; Free <ArrowRight size={18} />
+                Apply Now <ArrowRight size={18} />
               </div>
             </div>
             <button

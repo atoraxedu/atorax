@@ -563,7 +563,7 @@ const AIEngineering = () => {
                 <ApplyNowButton
                   courseValue="AI Engineering and Generative AI"
                   className="!px-10 !py-4 !text-[16px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-bold tracking-wide"
-                  label="Apply Now — Free"
+                  label="Apply Now"
                 />
               </div>
             </div>
@@ -1390,7 +1390,7 @@ const AIEngineering = () => {
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
             <button onClick={apply} className="ato-btn-p" style={{ fontSize: 17, padding: "18px 46px" }}>
-              Apply Now — Free <ArrowRight size={20} />
+              Apply Now <ArrowRight size={20} />
             </button>
             <button
               onClick={apply}

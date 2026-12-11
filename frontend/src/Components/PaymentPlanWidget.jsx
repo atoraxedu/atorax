@@ -5,11 +5,11 @@ import PaymentPlanPopup from './PaymentPlanPopup';
 const formatCurrency = (amount) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
 
-const PaymentPlanWidget = ({ basePrice, courseName, durationMonths = 6, themeColor = "#6366f1" }) => {
+const PaymentPlanWidget = ({ basePrice, courseName, durationMonths = 6, themeColor = "#6366f1", bookingAmount = 10000 }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const GST_RATE = 0.18;
-  const bookingBase = 10000;
+  const bookingBase = bookingAmount;
   const financeRegBase = Math.max(0, basePrice * 0.05);
   const loanBase = basePrice - bookingBase - financeRegBase;
   const loanGST = loanBase * GST_RATE;
@@ -117,7 +117,7 @@ const PaymentPlanWidget = ({ basePrice, courseName, durationMonths = 6, themeCol
                 <BadgeCheck size={18} className="shrink-0 mt-0.5" style={{ color: themeColor }} />
                 <div>
                   <p className="text-sm font-semibold text-slate-200 m-0 leading-relaxed">
-                    Reserve your seat for just <span className="font-black text-white">₹10,000</span> today — rest after enrolment.
+                    Reserve your seat for just <span className="font-black text-white">{formatCurrency(bookingBase)}</span> today — rest after enrolment.
                   </p>
                   <p className="text-[11px] text-slate-500 m-0 mt-1.5">Token amount exclusive of 18% GST</p>
                 </div>
@@ -191,7 +191,7 @@ const PaymentPlanWidget = ({ basePrice, courseName, durationMonths = 6, themeCol
                 }}
               >
                 <ShieldCheck size={20} className="opacity-90 shrink-0" />
-                Block Your Seat @ ₹10,000
+                Block Your Seat @ {formatCurrency(bookingBase)}
                 <ArrowRight size={20} className="ml-auto group-hover:translate-x-1.5 transition-transform shrink-0" />
               </button>
 
@@ -211,6 +211,7 @@ const PaymentPlanWidget = ({ basePrice, courseName, durationMonths = 6, themeCol
         basePrice={basePrice}
         courseName={courseName}
         durationMonths={durationMonths}
+        bookingAmount={bookingBase}
       />
     </>
   );

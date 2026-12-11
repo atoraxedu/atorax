@@ -402,22 +402,22 @@ const HomePage = () => {
       </Helmet>
 
       {/* ─── Hero Section ─── */}
-      <section className="scene-3d pt-[72px] md:pt-[110px] pb-[60px] md:pb-[80px] md:min-h-screen flex items-center relative overflow-hidden bg-[#1D2026]">
+      <section className="scene-3d pt-[96px] md:pt-[110px] pb-[56px] md:pb-[80px] lg:min-h-screen flex items-center relative overflow-hidden bg-[#1D2026]">
         <HeroBackground />
 
-        <div className="relative z-10 w-full max-w-[1250px] mx-auto px-6 preserve-3d">
+        <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 preserve-3d">
           <div className="lp-hero-grid preserve-3d">
             <motion.div
               style={{ y: heroTextY }}
               initial={{ opacity: 0, z: -50, y: 30 }}
               animate={{ opacity: 1, z: 0, y: 0 }}
               transition={{ duration: 0.9, ease: "easeOut" }}
-              className="preserve-3d"
+              className="preserve-3d text-center lg:text-left flex flex-col items-center lg:items-start"
             >
 
 
               {/* Epic Subtle Metallic Title */}
-              <h1 className="lp-font-outfit text-white font-extrabold leading-[1.05] tracking-tight mb-8" style={{ fontSize: "clamp(46px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
+              <h1 className="lp-font-outfit text-white font-extrabold leading-[1.05] tracking-tight mb-6 md:mb-8" style={{ fontSize: "clamp(34px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
                 Where ambitious <br className="hidden md:block"/>
                 students become <br className="hidden md:block"/>
                 <span className="subtle-gradient-green">
@@ -425,12 +425,12 @@ const HomePage = () => {
                 </span>
               </h1>
 
-              <p style={{ fontSize: "clamp(16px, 1.4vw, 19px)", color: "#E5E7EB", lineHeight: 1.6, maxWidth: "580px", marginBottom: "44px", transform: "translateZ(20px)" }} className="font-light">
+              <p style={{ fontSize: "clamp(15px, 1.4vw, 19px)", color: "#E5E7EB", lineHeight: 1.6, maxWidth: "580px", transform: "translateZ(20px)" }} className="font-light mb-8 lg:mb-11 mx-auto lg:mx-0">
                 Accelerate your technical trajectory. We offer rigorous curriculums, 1:1 senior engineering mentorship, and pathways to 500+ top tech partners.
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 items-center mb-10" style={{ transform: "translateZ(40px)" }}>
+              <div className="flex flex-wrap gap-3.5 sm:gap-4 items-center justify-center lg:justify-start mb-4 lg:mb-10" style={{ transform: "translateZ(40px)" }}>
                 {/* Elevated Primary Button */}
                 <div className="relative group rounded-full p-[1.5px] overflow-visible shadow-[0_10px_20px_rgba(15,123,83,0.15)] hover:shadow-[0_20px_40px_rgba(15,123,83,0.25)] transition-all transform hover:-translate-y-1">
                   <button
@@ -462,13 +462,13 @@ const HomePage = () => {
               <div className="relative w-full max-w-[410px] preserve-3d">
                 {/* Professional Boy Behind Card */}
                 <div
-                  className="hidden md:block absolute left-1/2 -translate-x-1/2 w-[220px] md:w-[260px] pointer-events-none"
+                  className="hidden lg:block absolute left-1/2 -translate-x-1/2 w-[220px] md:w-[260px] pointer-events-none"
                   style={{ top: "-180px", zIndex: -1 }}
                 >
                   <img src={professionalBoyBoard} alt="Give a chance" className="w-full h-auto drop-shadow-2xl" />
                   
                   {/* Floating text beside */}
-                  <div className="absolute top-[38%] left-[75%] md:left-[80%] w-[250px] perspective-[1000px] z-10 h-[40px]">
+                  <div className="absolute top-[36%] right-[82%] w-[260px] perspective-[1000px] z-10 h-[40px] flex justify-end">
                     <AnimatePresence mode="wait">
                       <motion.div 
                         key={bubbleIndex}
@@ -476,7 +476,7 @@ const HomePage = () => {
                         animate={{ opacity: 1, rotateX: 0, y: 0 }}
                         exit={{ opacity: 0, rotateX: 90, y: -10 }}
                         transition={{ duration: 0.5, ease: "easeInOut" }}
-                        className="absolute inset-0 w-max bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl rounded-bl-sm shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-white/50 text-[13px] font-extrabold text-[#0F7B53] flex items-center gap-2 origin-center"
+                        className="w-max bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl rounded-br-sm shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-white/50 text-[13px] font-extrabold text-[#0F7B53] flex items-center gap-2 origin-center"
                       >
                         {bubbleTexts[bubbleIndex]} <Sparkles size={14} className="text-[#0F7B53] shrink-0" />
                       </motion.div>

@@ -168,7 +168,8 @@
 
 @media (max-width: 768px) {
   .lp-hero-grid {
-    padding: 90px 16px 30px;
+    gap: 32px;
+    padding: 0;
   }
 }
 

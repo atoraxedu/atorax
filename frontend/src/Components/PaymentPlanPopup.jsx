@@ -5,13 +5,13 @@ import { X, CreditCard, Layers, Percent, ShieldCheck, Zap, Clock, BadgeCheck } f
 const fmt = (n) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
 
-const PaymentPlanPopup = ({ isOpen, onClose, basePrice, courseName, durationMonths = 6, themeColor = '#6366f1' }) => {
+const PaymentPlanPopup = ({ isOpen, onClose, basePrice, courseName, durationMonths = 6, themeColor = '#6366f1', bookingAmount = 10000 }) => {
   const [activeTab, setActiveTab] = useState('upfront');
 
   if (!isOpen) return null;
 
   const GST = 0;
-  const bookingBase = 10000;
+  const bookingBase = bookingAmount;
   const bookingTotal = bookingBase * (1 + GST);
 
   const totalBase = basePrice;

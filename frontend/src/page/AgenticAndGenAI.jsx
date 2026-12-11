@@ -293,7 +293,7 @@ const AgenticAndGenAI = () => {
                   <ApplyNowButton
                     courseValue="Agentic AI And Generative AI"
                     className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
-                    label="Apply Now — Free"
+                    label="Apply Now"
                   />
                 </div>
               </div>
@@ -411,7 +411,7 @@ const AgenticAndGenAI = () => {
           <div style={{ textAlign: "center", marginBottom: 52 }}>
             <div className="ato-badge" style={{ marginBottom: 18 }}>Curriculum Overview</div>
             <h2 className="ato-h2" style={{ marginBottom: 14, marginTop: 16 }}>Everything you will master</h2>
-            <p className="ato-lead" style={{ maxWidth: 520, margin: "0 auto" }}>A comprehensive 16-Weeks journey from LLM fundamentals to enterprise AI architecture.</p>
+            <p className="ato-lead" style={{ maxWidth: 520, margin: "0 auto" }}>A comprehensive 24-Weeks journey from LLM fundamentals to enterprise AI architecture.</p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 16 }}>
             {FEATURES.map((f, i) => (
@@ -433,7 +433,7 @@ const AgenticAndGenAI = () => {
       <div id="curriculum">
         <PremiumCurriculum
           phases={agenticPhases}
-          title="16-Weeks Agentic AI Roadmap"
+          title="24-Weeks Agentic AI Roadmap"
           accentColor="text-[#10b981]"
           bgColor="bg-[#0B1120]"
           cardBgColor="bg-[#151B2B]"
@@ -614,6 +614,12 @@ const AgenticAndGenAI = () => {
       <div style={{ borderTop: "1px solid var(--border)" }}><MeetYourMentors /></div>
       <div style={{ borderTop: "1px solid var(--border)" }}><MarketLeaders /></div>
 
+      {/* SALARY GROWTH */}
+      <SalaryGrowth domain="AgenticAndGenAI" />
+
+      {/* CAREER OUTCOMES */}
+      <CareerOutcomes domain="AgenticAndGenAI" />
+
       {/* ══════════════════════════════════════════
           PRICING
           ══════════════════════════════════════════ */}
@@ -623,15 +629,9 @@ const AgenticAndGenAI = () => {
             <h2 className="ato-h2 text-white" style={{ marginBottom: 14, marginTop: 16 }}>Transparent pricing. Zero surprises.</h2>
             <p className="ato-sub text-gray-400">Complete curriculum access, mentor reviews, and career support.</p>
           </div>
-          <PaymentPlanWidget basePrice={121999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" />
+          <PaymentPlanWidget basePrice={121999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" bookingAmount={20000} />
         </div>
       </section>
-
-      {/* SALARY GROWTH */}
-      <SalaryGrowth domain="AgenticAndGenAI" />
-
-      {/* CAREER OUTCOMES */}
-      <CareerOutcomes domain="AgenticAndGenAI" />
 
       {/* ══════════════════════════════════════════
           FAQ
@@ -682,7 +682,7 @@ const AgenticAndGenAI = () => {
             Skip the endless applications. Get direct access to 500+ hiring partners and accelerate your path to your next career opportunity.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <button onClick={apply} className="ato-btn-p" style={{ fontSize: 17, padding: "18px 46px" }}>Apply Now — Free <ArrowRight size={20} /></button>
+            <button onClick={apply} className="ato-btn-p" style={{ fontSize: 17, padding: "18px 46px" }}>Apply Now <ArrowRight size={20} /></button>
             <button onClick={apply} style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.05)", color: "white", fontSize: 17, fontWeight: 600, padding: "18px 46px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}>
               Download Brochure
             </button>

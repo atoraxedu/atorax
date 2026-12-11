@@ -638,6 +638,9 @@ const SoftwareDeveloper = () => {
       {/* MEET YOUR MENTORS */}
       <MeetYourMentors mentorsData={courseMentors.SoftwareDeveloper} />
 
+      {/* NON TECH REVIEWS */}
+      <NonTechReviewsMarquee />
+
       {/* PRICING */}
       <section className="py-24 px-6 bg-[#0B0F13] border-t border-white/5" id="pricing">
         <div className="max-w-6xl mx-auto">
@@ -650,12 +653,9 @@ const SoftwareDeveloper = () => {
             </h2>
             <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
           </div>
-          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Software Developer with AI" themeColor="#6366f1" />
+          <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Software Developer with AI" themeColor="#6366f1" bookingAmount={20000} />
         </div>
       </section>
-
-      {/* NON TECH REVIEWS */}
-      <NonTechReviewsMarquee />
 
       {/* FAQ */}
       <section style={{ padding: "96px 24px", background: "var(--surface)", borderTop: "1px solid var(--border)" }}>
@@ -699,7 +699,7 @@ const SoftwareDeveloper = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
             <div onClick={() => setShowPopup(true)} className="w-full sm:w-auto cursor-pointer">
               <div className="px-8 py-4 text-[16px] rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] w-full">
-                Apply Now &mdash; Free <ArrowRight size={18} />
+                Apply Now <ArrowRight size={18} />
               </div>
             </div>
             <button
