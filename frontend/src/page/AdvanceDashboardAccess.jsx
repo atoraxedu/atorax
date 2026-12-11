@@ -38,10 +38,10 @@ const Dialog = ({ isOpen, onClose, fullname, errorMessage, email, counselor, dom
               Thank you for registering!
             </h3>
             <h3 className="mb-4 text-emerald-400 font-bold">
-              Welcome to Atorax Advance Program
+              Welcome to Atorax Professional Program
             </h3>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Your advance program dashboard access form has been submitted successfully.
+              Your professional program dashboard access form has been submitted successfully.
             </p>
             {/* <div className="mt-6 p-4 bg-blue-900/20 border border-blue-500/30 rounded-2xl text-left">
               <p className="text-sm text-gray-300 mb-4">
@@ -333,7 +333,7 @@ const AdvanceDashboardAccess = () => {
             <FaUserAstronaut size={32} />
           </div>
           <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
-            Advance Program <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Access Form</span>
+            Professional Program <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Access Form</span>
           </h1>
           
           <div className="bg-blue-900/20 border border-blue-500/30 rounded-2xl p-4 max-w-3xl mx-auto backdrop-blur-md">
