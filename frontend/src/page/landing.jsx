@@ -426,16 +426,20 @@ const HomePage = () => {
 
 
               {/* Epic Subtle Metallic Title */}
-              <h1 className="lp-font-outfit text-white font-extrabold leading-[1.05] tracking-tight mb-6 md:mb-8" style={{ fontSize: "clamp(34px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
-                Where ambitious <br className="hidden md:block" />
-                students become <br className="hidden md:block" />
-                <span className="subtle-gradient-green">
-                  hireable tech leaders.
-                </span>
+              <h1 className="lp-font-outfit text-[#F4F7F5] font-extrabold leading-[1.08] tracking-tight mb-4 md:mb-5" style={{ fontSize: "clamp(32px, 4.4vw, 58px)", transform: "translateZ(50px)" }}>
+                Your Experience Built Your Career.{" "}
+                <span className="block mt-1">What&apos;s Next Will Define It.</span>
               </h1>
 
-              <p style={{ fontSize: "clamp(15px, 1.4vw, 19px)", color: "#E5E7EB", lineHeight: 1.6, maxWidth: "580px", transform: "translateZ(20px)" }} className="font-light mb-8 lg:mb-11 mx-auto lg:mx-0">
-                Accelerate your technical trajectory. We offer rigorous curriculums, 1:1 senior engineering mentorship, and pathways to 500+ top tech partners.
+              <p
+                className="lp-font-outfit font-bold text-[#79D6A0] mb-4 md:mb-5 leading-snug"
+                style={{ fontSize: "clamp(18px, 1.8vw, 24px)", transform: "translateZ(35px)" }}
+              >
+                Evolve Your Skills. Expand Your Impact. Lead the Future.
+              </p>
+
+              <p style={{ fontSize: "clamp(14.5px, 1.25vw, 17px)", color: "#F4F7F5", opacity: 0.85, lineHeight: 1.65, maxWidth: "580px", transform: "translateZ(20px)" }} className="font-light mb-8 lg:mb-10 mx-auto lg:mx-0">
+                Accelerate your professional growth with advanced technology programs designed for the evolving demands of modern industry. Master emerging technologies, solve real-world challenges, and position yourself for the opportunities shaping tomorrow.
               </p>
 
               {/* Action Buttons */}
@@ -453,9 +457,9 @@ const HomePage = () => {
                 {/* Frost Outline Button */}
                 <button
                   onClick={() => setShowPopup(true)}
-                  className="px-8 h-[50px] text-sm font-bold tracking-wide rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1"
+                  className="px-8 h-[50px] text-sm font-bold tracking-wide rounded-full border border-[#F4F7F5]/30 bg-[#F4F7F5]/10 backdrop-blur-md text-[#F4F7F5] hover:bg-[#F4F7F5]/20 hover:border-[#79D6A0]/60 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1"
                 >
-                  Schedule Consultation
+                  Talk to a Career Expert
                 </button>
               </div>
             </motion.div>
