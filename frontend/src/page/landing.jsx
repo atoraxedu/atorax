@@ -29,10 +29,10 @@ const use3DTilt = (config = {}) => {
     const height = rect.height;
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
-    
+
     const xPct = mouseX / width - 0.5;
     const yPct = mouseY / height - 0.5;
-    
+
     x.set(xPct);
     y.set(yPct);
   };
@@ -145,7 +145,7 @@ const programSlides = [
     eyebrow: "4-Month Analytics & GenAI Track",
     desc: "Command large-scale datasets, automate reporting models, and design real-time high-performance business dashboards powered by Generative AI.",
     link: "/DataAnalytics",
-    gradient: "from-[#052b38] via-[#0a3f52] to-[#021217]",
+    gradient: "from-[#101713] via-[#173D2B] to-[#101713]",
     buttonText: "Explore Analytics Syllabus ↗",
     visualCards: [
       { logo: "Meta", role: "Business Intelligence Analyst", detail: "30 mins", action: "Attempt Mock" },
@@ -159,7 +159,7 @@ const programSlides = [
     eyebrow: "4-Month Engineering Fast-Track",
     desc: "Code 10x faster with AI copilots, build MERN & Next.js apps, and integrate production-grade LLM APIs.",
     link: "/AIFullStack",
-    gradient: "from-[#022c20] via-[#044030] to-[#01140e]",
+    gradient: "from-[#101713] via-[#173D2B] to-[#101713]",
     buttonText: "Explore Full Stack + AI Syllabus ↗",
     visualCards: [
       { logo: "Microsoft", role: "Full Stack AI Engineer", detail: "45 mins", action: "Attempt Mock" },
@@ -173,7 +173,7 @@ const programSlides = [
     eyebrow: "6-Month Comprehensive SDE Track",
     desc: "Master DSA, SOLID system design, microservices, and cloud-native architecture for elite product engineering roles.",
     link: "/SoftwareDeveloper",
-    gradient: "from-[#1c1445] via-[#2e0b57] to-[#0b031c]",
+    gradient: "from-[#101713] via-[#173D2B] to-[#101713]",
     buttonText: "Explore SDE Syllabus ↗",
     visualCards: [
       { logo: "Microsoft", role: "Software Developer - 2", detail: "45 mins", action: "Attempt Mock" },
@@ -187,7 +187,7 @@ const programSlides = [
     eyebrow: "6-Month Flagship AI Track",
     desc: "Build custom RAG pipelines, fine-tune LLMs, and architect autonomous multi-agent swarms using LangGraph and CrewAI.",
     link: "/AgenticAndGenAI",
-    gradient: "from-[#062c22] via-[#0d4a3a] to-[#02120d]",
+    gradient: "from-[#101713] via-[#173D2B] to-[#101713]",
     buttonText: "Explore Agentic AI Syllabus ↗",
     visualCards: [
       { logo: "Google", role: "AI Research Scientist", detail: "30 mins", action: "Attempt Mock" },
@@ -204,7 +204,7 @@ const cohortSlides = [
     duration: "Weeks 1–4",
     detail: "Master core software engineering principles in Java or Python. Dive deep into clean OOP logic, algorithmic complexity, concurrency frameworks, and technical problem-solving patterns.",
     outcome: "Write highly optimized, readable, and benchmarked core code foundations.",
-    icon: <Cpu size={24} className="text-indigo-400" />
+    icon: <Cpu size={24} className="text-[#79D6A0]" />
   },
   {
     step: "02",
@@ -236,7 +236,7 @@ const cohortSlides = [
     duration: "Weeks 15–16",
     detail: "Embed native artificial intelligence features. Learn prompt pipelines, integrate OpenAI/Anthropic APIs, implement vector search models with custom RAG systems, and build multi-agent flows.",
     outcome: "Deploy intelligent automation modules executing active user tasks autonomously.",
-    icon: <BrainCircuit size={24} className="text-amber-400" />
+    icon: <BrainCircuit size={24} className="text-[#79D6A0]" />
   },
   {
     step: "06",
@@ -249,21 +249,30 @@ const cohortSlides = [
 ];
 
 const testimonials = [
-  { id: 1, quote: "Atorax didn't just teach me to code; they taught me how to be an engineer. The curriculum is exactly what hiring managers look for. I got multiple offers before the program even ended.", author: "Rohan S.", role: "SDE at TCS Digital", initial: "RS", color: "from-indigo-400 to-purple-400" },
+  { id: 1, quote: "Atorax didn't just teach me to code; they taught me how to be an engineer. The curriculum is exactly what hiring managers look for. I got multiple offers before the program even ended.", author: "Rohan S.", role: "SDE at TCS Digital", initial: "RS", color: "from-[#173D2B] to-[#79D6A0]" },
   { id: 2, quote: "The mentorship is unmatched. My mentor was a Senior Engineer at Microsoft and he completely overhauled the way I approach System Design. Worth every penny.", author: "Priya M.", role: "Backend Developer at Razorpay", initial: "PM", color: "from-emerald-400 to-teal-400" },
-  { id: 3, quote: "Transitioning from a non-CS background was terrifying, but the structured path and 1:1 support gave me confidence. Six months later, I'm working my dream job.", author: "Karan D.", role: "Data Analyst at Fractal", initial: "KD", color: "from-cyan-400 to-blue-400" },
+  { id: 3, quote: "Transitioning from a non-CS background was terrifying, but the structured path and 1:1 support gave me confidence. Six months later, I'm working my dream job.", author: "Karan D.", role: "Data Analyst at Fractal", initial: "KD", color: "from-[#173D2B] to-[#79D6A0]" },
 ];
 
 const HeroBackground = () => (
   <div
     aria-hidden="true"
-    className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
-    style={{
-      background:
-        "radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 55%), radial-gradient(ellipse 85% 65% at 48% 12%, #3B4350 0%, #272B33 48%, #1A1C21 100%)",
-      backgroundColor: "#1D2026",
-    }}
-  />
+    className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#101713]"
+  >
+    <img
+      src="/assets/landing_hero_bg.jpg"
+      alt=""
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full object-cover opacity-85"
+    />
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(90deg, rgba(16, 23, 19, 0.86) 0%, rgba(16, 23, 19, 0.55) 55%, rgba(23, 61, 43, 0.35) 100%)",
+      }}
+    />
+  </div>
 );
 
 const renderCompanyLogo = (companyName) => {
@@ -285,7 +294,7 @@ const renderCompanyLogo = (companyName) => {
     return (
       <div className="flex items-center gap-1.5 select-none">
         <svg className="w-3.5 h-3.5 text-[#0064e0]" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3a9 9 0 0 0-6.36 15.36L8.46 15.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 3.54 9l2.82 2.86A9 9 0 0 0 12 3zm0 18a9 9 0 0 0 6.36-15.36l-2.82 2.86a5.5 5.5 0 0 1-3.54 9 5.5 5.5 0 0 1-3.54-9l-2.82-2.86A9 9 0 0 0 12 21z" fill="currentColor"/>
+          <path d="M12 3a9 9 0 0 0-6.36 15.36L8.46 15.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 3.54 9l2.82 2.86A9 9 0 0 0 12 3zm0 18a9 9 0 0 0 6.36-15.36l-2.82 2.86a5.5 5.5 0 0 1-3.54 9 5.5 5.5 0 0 1-3.54-9l-2.82-2.86A9 9 0 0 0 12 21z" fill="currentColor" />
         </svg>
         <span className="text-[11px] font-bold text-zinc-100">Meta</span>
       </div>
@@ -344,7 +353,7 @@ const HomePage = () => {
   const { scrollY } = useScroll();
   const heroTextY = useTransform(scrollY, [0, 800], [0, -150]);
   const heroCardY = useTransform(scrollY, [0, 800], [0, -80]);
-  
+
   const heroTilt = use3DTilt({ maxTilt: 15, scale: 1.04 });
   const bentoTilt1 = use3DTilt({ maxTilt: 10, scale: 1.02 });
   const bentoTilt2 = use3DTilt({ maxTilt: 12, scale: 1.03 });
@@ -395,14 +404,14 @@ const HomePage = () => {
   };
 
   return (
-    <div className="lp-bg min-h-screen selection:bg-[#0F7B53]/20">
+    <div className="lp-bg min-h-screen selection:bg-[#173D2B]/20">
       <Helmet>
         <title>Atorax | Premium Advanced Tech Programs & Elite Placements</title>
         <meta name="description" content="Accelerate your technology career with industry-led advanced software engineering, AI, and data science programs backed by 1:1 expert mentorship." />
       </Helmet>
 
       {/* ─── Hero Section ─── */}
-      <section className="scene-3d pt-[96px] md:pt-[110px] pb-[56px] md:pb-[80px] lg:min-h-screen flex items-center relative overflow-hidden bg-[#1D2026]">
+      <section className="scene-3d pt-[96px] md:pt-[110px] pb-[56px] md:pb-[80px] lg:min-h-screen flex items-center relative overflow-hidden bg-[#101713]">
         <HeroBackground />
 
         <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 preserve-3d">
@@ -418,8 +427,8 @@ const HomePage = () => {
 
               {/* Epic Subtle Metallic Title */}
               <h1 className="lp-font-outfit text-white font-extrabold leading-[1.05] tracking-tight mb-6 md:mb-8" style={{ fontSize: "clamp(34px, 5.8vw, 80px)", transform: "translateZ(50px)" }}>
-                Where ambitious <br className="hidden md:block"/>
-                students become <br className="hidden md:block"/>
+                Where ambitious <br className="hidden md:block" />
+                students become <br className="hidden md:block" />
                 <span className="subtle-gradient-green">
                   hireable tech leaders.
                 </span>
@@ -432,10 +441,10 @@ const HomePage = () => {
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3.5 sm:gap-4 items-center justify-center lg:justify-start mb-4 lg:mb-10" style={{ transform: "translateZ(40px)" }}>
                 {/* Elevated Primary Button */}
-                <div className="relative group rounded-full p-[1.5px] overflow-visible shadow-[0_10px_20px_rgba(15,123,83,0.15)] hover:shadow-[0_20px_40px_rgba(15,123,83,0.25)] transition-all transform hover:-translate-y-1">
+                <div className="relative group rounded-full p-[1.5px] overflow-visible shadow-[0_10px_20px_rgba(23,61,43,0.15)] hover:shadow-[0_20px_40px_rgba(23,61,43,0.25)] transition-all transform hover:-translate-y-1">
                   <button
                     onClick={() => navigate("/Advance")}
-                    className="relative px-8 h-[50px] text-sm font-bold tracking-wide rounded-full bg-[#0F7B53] text-white hover:bg-[#0A5A3D] transition-colors flex items-center justify-center gap-2.5 shadow-inner"
+                    className="relative px-8 h-[50px] text-sm font-bold tracking-wide rounded-full bg-[#79D6A0] text-[#101713] hover:bg-[#F4F7F5] transition-colors flex items-center justify-center gap-2.5 shadow-inner"
                   >
                     Explore Advanced Programs <ArrowRight size={15} />
                   </button>
@@ -466,99 +475,99 @@ const HomePage = () => {
                   style={{ top: "-180px", zIndex: -1 }}
                 >
                   <img src={professionalBoyBoard} alt="Give a chance" className="w-full h-auto drop-shadow-2xl" />
-                  
+
                   {/* Floating text beside */}
                   <div className="absolute top-[36%] right-[82%] w-[260px] perspective-[1000px] z-10 h-[40px] flex justify-end">
                     <AnimatePresence mode="wait">
-                      <motion.div 
+                      <motion.div
                         key={bubbleIndex}
                         initial={{ opacity: 0, rotateX: -90, y: 10 }}
                         animate={{ opacity: 1, rotateX: 0, y: 0 }}
                         exit={{ opacity: 0, rotateX: 90, y: -10 }}
                         transition={{ duration: 0.5, ease: "easeInOut" }}
-                        className="w-max bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl rounded-br-sm shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-white/50 text-[13px] font-extrabold text-[#0F7B53] flex items-center gap-2 origin-center"
+                        className="w-max bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl rounded-br-sm shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-white/50 text-[13px] font-extrabold text-[#173D2B] flex items-center gap-2 origin-center"
                       >
-                        {bubbleTexts[bubbleIndex]} <Sparkles size={14} className="text-[#0F7B53] shrink-0" />
+                        {bubbleTexts[bubbleIndex]} <Sparkles size={14} className="text-[#173D2B] shrink-0" />
                       </motion.div>
                     </AnimatePresence>
                   </div>
                 </div>
 
-                <motion.div 
+                <motion.div
                   className="w-full glass-panel-3d rounded-[32px] p-8 relative group dashboard-card-3d bg-white/90"
                   onMouseMove={heroTilt.handleMouseMove}
                   onMouseLeave={heroTilt.handleMouseLeave}
-                  style={{ 
-                    rotateX: heroTilt.rotateX, 
+                  style={{
+                    rotateX: heroTilt.rotateX,
                     rotateY: heroTilt.rotateY,
                     scale: heroTilt.scale,
                     transformPerspective: 1200
                   }}
                 >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#E7F5EE]/40 to-transparent z-0 pointer-events-none rounded-[32px]" />
-                <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0F7B53]/10 rounded-full blur-2xl pointer-events-none" style={{ transform: "translateZ(-20px)" }} />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#F4F7F5]/40 to-transparent z-0 pointer-events-none rounded-[32px]" />
+                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#173D2B]/10 rounded-full blur-2xl pointer-events-none" style={{ transform: "translateZ(-20px)" }} />
 
-                <h3 className="text-[#111111] font-extrabold text-lg mb-6 flex items-center gap-2" style={{ transform: "translateZ(30px)" }}>
-                  <Sparkles className="text-[#0F7B53]" size={16} /> Verified Platform Outputs
-                </h3>
+                  <h3 className="text-[#101713] font-extrabold text-lg mb-6 flex items-center gap-2" style={{ transform: "translateZ(30px)" }}>
+                    <Sparkles className="text-[#173D2B]" size={16} /> Verified Platform Outputs
+                  </h3>
 
-                <div className="flex flex-col gap-4 preserve-3d" style={{ transform: "translateZ(40px)" }}>
-                  {/* Placements */}
-                  <motion.div 
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                    whileHover={{ y: -4, scale: 1.01, z: 10 }}
-                    className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0F7B53]/10 to-[#0F7B53]/5 flex items-center justify-center border border-[#0F7B53]/20 text-[#0F7B53] premium-stat-icon-box">
-                      <Briefcase size={18} />
-                    </div>
-                    <div>
-                      <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Verified Placements</p>
-                      <p className="text-white text-xl font-black leading-none">1100+</p>
-                    </div>
-                  </motion.div>
+                  <div className="flex flex-col gap-4 preserve-3d" style={{ transform: "translateZ(40px)" }}>
+                    {/* Placements */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5, duration: 0.6 }}
+                      whileHover={{ y: -4, scale: 1.01, z: 10 }}
+                      className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#79D6A0]/15 to-[#79D6A0]/5 flex items-center justify-center border border-[#79D6A0]/30 text-[#79D6A0] premium-stat-icon-box">
+                        <Briefcase size={18} />
+                      </div>
+                      <div>
+                        <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Verified Placements</p>
+                        <p className="text-white text-xl font-black leading-none">1100+</p>
+                      </div>
+                    </motion.div>
 
-                  {/* Salary Hike */}
-                  <motion.div 
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.65, duration: 0.6 }}
-                    whileHover={{ y: -4, scale: 1.01, z: 10 }}
-                    className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0A5A3D]/10 to-[#0A5A3D]/5 flex items-center justify-center border border-[#0A5A3D]/20 text-[#0A5A3D] premium-stat-icon-box">
-                      <TrendingUp size={18} />
-                    </div>
-                    <div>
-                      <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Avg. Salary Increase</p>
-                      <p className="text-white text-xl font-black leading-none">Upto 350%</p>
-                    </div>
-                  </motion.div>
+                    {/* Salary Hike */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.65, duration: 0.6 }}
+                      whileHover={{ y: -4, scale: 1.01, z: 10 }}
+                      className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#79D6A0]/15 to-[#79D6A0]/5 flex items-center justify-center border border-[#79D6A0]/30 text-[#79D6A0] premium-stat-icon-box">
+                        <TrendingUp size={18} />
+                      </div>
+                      <div>
+                        <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Avg. Salary Increase</p>
+                        <p className="text-white text-xl font-black leading-none">Upto 350%</p>
+                      </div>
+                    </motion.div>
 
-                  {/* ROI */}
-                  <motion.div 
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8, duration: 0.6 }}
-                    whileHover={{ y: -4, scale: 1.01, z: 10 }}
-                    className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#209F70]/10 to-[#209F70]/5 flex items-center justify-center border border-[#209F70]/20 text-[#209F70] premium-stat-icon-box">
-                      <Landmark size={18} />
-                    </div>
-                    <div>
-                      <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Estimated Program ROI</p>
-                      <p className="text-white text-xl font-black leading-none">10X to 20X</p>
-                    </div>
-                  </motion.div>
-                </div>
+                    {/* ROI */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.8, duration: 0.6 }}
+                      whileHover={{ y: -4, scale: 1.01, z: 10 }}
+                      className="premium-stat-card flex items-center gap-4 rounded-2xl p-4 transition-all"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#79D6A0]/10 to-[#79D6A0]/5 flex items-center justify-center border border-[#79D6A0]/20 text-[#79D6A0] premium-stat-icon-box">
+                        <Landmark size={18} />
+                      </div>
+                      <div>
+                        <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-1">Estimated Program ROI</p>
+                        <p className="text-white text-xl font-black leading-none">10X to 20X</p>
+                      </div>
+                    </motion.div>
+                  </div>
 
-                <div className="mt-5 pt-4.5 border-t border-gray-100 text-center text-gray-500 text-xs flex justify-center items-center gap-1.5 relative z-10" style={{ transform: "translateZ(20px)" }}>
-                  <Award size={13} className="text-[#0F7B53]" /> Endorsed by top 500+ corporate hiring layers
-                </div>
-              </motion.div>
+                  <div className="mt-5 pt-4.5 border-t border-gray-100 text-center text-gray-500 text-xs flex justify-center items-center gap-1.5 relative z-10" style={{ transform: "translateZ(20px)" }}>
+                    <Award size={13} className="text-[#173D2B]" /> Endorsed by top 500+ corporate hiring layers
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
           </div>
@@ -567,37 +576,44 @@ const HomePage = () => {
 
       {/* ─── Premium Placement Partners Section ─── */}
       {/* ─── Premium Placement Partners Section ─── */}
-      <section className="relative py-8 overflow-hidden bg-[#020202] border-y border-white/5">
+      <section className="relative py-8 overflow-hidden bg-[#101713] border-y border-white/5">
+        <img
+          src="/assets/landing_dark_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
+          style={{ filter: "brightness(1.45) contrast(1.18)" }}
+        />
         {/* Background Gradients & Glows */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[300px] bg-gradient-to-r from-[#00FFA3]/10 via-blue-500/10 to-purple-500/10 rounded-full blur-[100px] pointer-events-none mix-blend-screen" />
-        
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[300px] bg-gradient-to-r from-[#79D6A0]/10 via-[#173D2B]/35 to-[#79D6A0]/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen" />
+
         {/* Cyber Grid Background */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-          style={{ backgroundImage: 'linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} 
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{ backgroundImage: 'linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)', backgroundSize: '40px 40px' }}
         />
 
         {/* Marquee Container */}
         <div className="relative w-full max-w-[1500px] mx-auto z-10 flex flex-col gap-4">
-            
+
           {/* Massive Fade edges for dark mode */}
-          <div className="absolute inset-y-0 left-0 w-32 md:w-64 bg-gradient-to-r from-[#020202] via-[#020202]/90 to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-32 md:w-64 bg-gradient-to-l from-[#020202] via-[#020202]/90 to-transparent z-10 pointer-events-none" />
-          
+          <div className="absolute inset-y-0 left-0 w-32 md:w-64 bg-gradient-to-r from-[#101713] via-[#101713]/90 to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-32 md:w-64 bg-gradient-to-l from-[#101713] via-[#101713]/90 to-transparent z-10 pointer-events-none" />
+
           {/* Reel 1 (Scrolls Left) */}
           <div className="flex overflow-hidden group">
             <div className="lp-marquee flex gap-4 md:gap-6 items-center w-max pr-4 md:pr-6">
               {[...companies, ...companies, ...companies].map((c, i) => (
-                <div 
-                  key={`reel1-${i}`} 
-                  className="group/logo flex-shrink-0 flex items-center justify-center w-[140px] h-[55px] bg-white rounded-xl shadow-lg border border-white/10 cursor-pointer hover:scale-105 hover:shadow-[0_0_20px_rgba(0,255,163,0.3)] transition-all duration-300"
+                <div
+                  key={`reel1-${i}`}
+                  className="group/logo flex-shrink-0 flex items-center justify-center w-[140px] h-[55px] bg-white rounded-xl shadow-lg border border-white/10 cursor-pointer hover:scale-105 hover:shadow-[0_0_20px_rgba(121,214,160,0.3)] transition-all duration-300"
                 >
-                  <img 
-                    src={c.logo} 
-                    alt={c.name} 
+                  <img
+                    src={c.logo}
+                    alt={c.name}
                     className="max-w-[100px] max-h-[30px] object-contain drop-shadow-sm"
                     onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }}
                   />
-                  <span className="hidden text-[12px] font-black text-[#111111] tracking-[0.05em] uppercase">{c.name}</span>
+                  <span className="hidden text-[12px] font-black text-[#101713] tracking-[0.05em] uppercase">{c.name}</span>
                 </div>
               ))}
             </div>
@@ -607,17 +623,17 @@ const HomePage = () => {
           <div className="flex overflow-hidden group">
             <div className="lp-marquee flex gap-4 md:gap-6 items-center w-max pr-4 md:pr-6" style={{ animationDirection: 'reverse' }}>
               {[...companies, ...companies, ...companies].reverse().map((c, i) => (
-                <div 
-                  key={`reel2-${i}`} 
-                  className="group/logo flex-shrink-0 flex items-center justify-center w-[140px] h-[55px] bg-white rounded-xl shadow-lg border border-white/10 cursor-pointer hover:scale-105 hover:shadow-[0_0_20px_rgba(0,255,163,0.3)] transition-all duration-300"
+                <div
+                  key={`reel2-${i}`}
+                  className="group/logo flex-shrink-0 flex items-center justify-center w-[140px] h-[55px] bg-white rounded-xl shadow-lg border border-white/10 cursor-pointer hover:scale-105 hover:shadow-[0_0_20px_rgba(121,214,160,0.3)] transition-all duration-300"
                 >
-                  <img 
-                    src={c.logo} 
-                    alt={c.name} 
+                  <img
+                    src={c.logo}
+                    alt={c.name}
                     className="max-w-[100px] max-h-[30px] object-contain drop-shadow-sm"
                     onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }}
                   />
-                  <span className="hidden text-[12px] font-black text-[#111111] tracking-[0.05em] uppercase">{c.name}</span>
+                  <span className="hidden text-[12px] font-black text-[#101713] tracking-[0.05em] uppercase">{c.name}</span>
                 </div>
               ))}
             </div>
@@ -632,13 +648,20 @@ const HomePage = () => {
       <LandingWhyAtorax />
 
       {/* ─── Bento Edge Section ─── */}
-      <section style={{ padding: "30px 0 110px", background: "#FFFFFF" }} id="edge">
-        <div style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
+      <section className="relative overflow-hidden" style={{ padding: "30px 0 110px", background: "#F4F7F5" }} id="edge">
+        <img
+          src="/assets/landing_light_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-95 pointer-events-none"
+          style={{ filter: "contrast(1.25) saturate(1.4)" }}
+        />
+        <div className="relative z-10" style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "56px" }}>
-            <span style={{ display: "inline-block", fontSize: "11px", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase", color: "#0F7B53", background: "rgba(15,123,83,0.08)", padding: "6px 16px", borderRadius: "99px", marginBottom: "20px" }}>
+            <span style={{ display: "inline-block", fontSize: "11px", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase", color: "#173D2B", background: "rgba(23,61,43,0.08)", padding: "6px 16px", borderRadius: "99px", marginBottom: "20px" }}>
               The Atorax Edge
             </span>
-            <h2 className="lp-font-outfit text-[#111111] font-extrabold leading-tight" style={{ fontSize: "clamp(30px, 4.2vw, 50px)", maxWidth: "780px", margin: "0 auto 16px" }}>
+            <h2 className="lp-font-outfit text-[#101713] font-extrabold leading-tight" style={{ fontSize: "clamp(30px, 4.2vw, 50px)", maxWidth: "780px", margin: "0 auto 16px" }}>
               Elite mentorship, production depth,<br className="hidden md:block" /> and outcomes that actually matter.
             </h2>
             <p style={{ fontSize: "clamp(15px, 1.3vw, 17px)", color: "#6B7280", lineHeight: 1.7, maxWidth: "600px", margin: "0 auto", fontWeight: 400 }}>
@@ -648,50 +671,50 @@ const HomePage = () => {
 
           <div className="bento-grid preserve-3d scene-3d">
             {/* Large Bento Card */}
-            <motion.div 
+            <motion.div
               className="bento-large glass-panel-3d rounded-[32px] p-10 flex flex-col justify-end relative group dashboard-card-3d bento-card-gradient bento-dark-gradient"
               onMouseMove={bentoTilt1.handleMouseMove}
               onMouseLeave={bentoTilt1.handleMouseLeave}
-              style={{ 
-                rotateX: bentoTilt1.rotateX, 
+              style={{
+                rotateX: bentoTilt1.rotateX,
                 rotateY: bentoTilt1.rotateY,
                 scale: bentoTilt1.scale,
                 transformPerspective: 1200
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0F7B53]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
-              
+              <div className="absolute inset-0 bg-gradient-to-br from-[#173D2B]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
+
               {/* Architecture Diagram Graphic */}
               <div className="absolute top-12 left-0 right-0 pointer-events-none hidden md:flex items-start justify-center opacity-90 z-0">
-                 <div className="flex flex-col items-center gap-4 w-full transform scale-[0.85] origin-top">
-                    {/* API Gateway */}
-                    <div className="flex justify-center relative">
-                       <div className="flex flex-col items-center gap-2">
-                          <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                             <Server size={22} className="text-white/60" />
-                          </div>
-                          <span className="text-[8px] text-white/40 font-mono tracking-widest uppercase">Load Balancer</span>
-                       </div>
+                <div className="flex flex-col items-center gap-4 w-full transform scale-[0.85] origin-top">
+                  {/* API Gateway */}
+                  <div className="flex justify-center relative">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-[0_0_20px_rgba(255,255,255,0.05)]">
+                        <Server size={22} className="text-white/60" />
+                      </div>
+                      <span className="text-[8px] text-white/40 font-mono tracking-widest uppercase">Load Balancer</span>
                     </div>
-                    
-                    {/* Connecting lines */}
-                    <div className="w-px h-6 bg-gradient-to-b from-white/20 to-transparent relative">
-                       <div className="absolute top-full left-1/2 -translate-x-1/2 w-[220px] h-px bg-white/10" />
-                    </div>
+                  </div>
 
-                    <div className="flex gap-[70px] w-full justify-center">
-                       {/* Microservices */}
-                       {[1, 2, 3].map((i) => (
-                         <div key={i} className="flex flex-col items-center gap-2 relative">
-                            <div className="absolute -top-6 left-1/2 w-px h-6 bg-gradient-to-t from-white/10 to-transparent" />
-                            <div className="w-12 h-12 rounded-xl bg-[#209F70]/10 border border-[#209F70]/20 flex items-center justify-center backdrop-blur-md shadow-[0_0_15px_rgba(32,159,112,0.15)]">
-                               <Cpu size={18} className="text-[#209F70]" />
-                            </div>
-                            <span className="text-[7px] text-[#209F70]/60 font-mono tracking-wider uppercase">Worker {i}</span>
-                         </div>
-                       ))}
-                    </div>
-                 </div>
+                  {/* Connecting lines */}
+                  <div className="w-px h-6 bg-gradient-to-b from-white/20 to-transparent relative">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[220px] h-px bg-white/10" />
+                  </div>
+
+                  <div className="flex gap-[70px] w-full justify-center">
+                    {/* Microservices */}
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="flex flex-col items-center gap-2 relative">
+                        <div className="absolute -top-6 left-1/2 w-px h-6 bg-gradient-to-t from-white/10 to-transparent" />
+                        <div className="w-12 h-12 rounded-xl bg-[#79D6A0]/10 border border-[#79D6A0]/20 flex items-center justify-center backdrop-blur-md shadow-[0_0_15px_rgba(121,214,160,0.15)]">
+                          <Cpu size={18} className="text-[#79D6A0]" />
+                        </div>
+                        <span className="text-[7px] text-[#79D6A0]/60 font-mono tracking-wider uppercase">Worker {i}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className="absolute top-10 right-10 p-4.5 rounded-2xl bg-white/10 border border-white/10 shadow-sm text-white transform transition-transform duration-700 group-hover:translate-z-20 group-hover:-translate-y-2">
@@ -715,18 +738,18 @@ const HomePage = () => {
             </motion.div>
 
             {/* Side Bento Card 1 */}
-            <motion.div 
+            <motion.div
               className="glass-panel-3d rounded-[32px] p-8 flex flex-col justify-between relative group dashboard-card-3d bento-card-gradient bento-dark-gradient"
               onMouseMove={bentoTilt2.handleMouseMove}
               onMouseLeave={bentoTilt2.handleMouseLeave}
-              style={{ 
-                rotateX: bentoTilt2.rotateX, 
+              style={{
+                rotateX: bentoTilt2.rotateX,
                 rotateY: bentoTilt2.rotateY,
                 scale: bentoTilt2.scale,
                 transformPerspective: 1200
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0A5A3D]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#173D2B]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
               <div className="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center border border-white/20 mb-8 transform transition-transform group-hover:translate-z-20 group-hover:scale-110 shadow-inner">
                 <Laptop size={22} strokeWidth={1.5} />
               </div>
@@ -739,18 +762,18 @@ const HomePage = () => {
             </motion.div>
 
             {/* Side Bento Card 2 */}
-            <motion.div 
+            <motion.div
               className="glass-panel-3d rounded-[32px] p-8 flex flex-col justify-between relative group dashboard-card-3d bento-card-gradient bento-dark-gradient"
               onMouseMove={bentoTilt3.handleMouseMove}
               onMouseLeave={bentoTilt3.handleMouseLeave}
-              style={{ 
-                rotateX: bentoTilt3.rotateX, 
+              style={{
+                rotateX: bentoTilt3.rotateX,
                 rotateY: bentoTilt3.rotateY,
                 scale: bentoTilt3.scale,
                 transformPerspective: 1200
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#209F70]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#79D6A0]/[0.15] to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-[32px]" />
               <div className="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center border border-white/20 mb-8 transform transition-transform group-hover:translate-z-20 group-hover:scale-110 shadow-inner">
                 <Users size={22} strokeWidth={1.5} />
               </div>
@@ -766,14 +789,21 @@ const HomePage = () => {
       </section>
 
       {/* ─── NEW SECTION: Interactive Cohort Pedagogy Slideshow ─── */}
-      <section style={{ padding: "110px 0", background: "#FFFFFF", borderTop: "1px solid rgba(0,0,0,0.05)" }}>
-        <div style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
+      <section className="relative overflow-hidden" style={{ padding: "110px 0", background: "#F4F7F5", borderTop: "1px solid rgba(0,0,0,0.05)" }}>
+        <img
+          src="/assets/landing_light_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-95 pointer-events-none"
+          style={{ filter: "contrast(1.25) saturate(1.4)" }}
+        />
+        <div className="relative z-10" style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div>
-              <span className="inline-block bg-[#0F7B53]/10 text-[#0F7B53] font-extrabold text-[11px] uppercase tracking-[2px] px-5 py-2 rounded-full mb-5">
+              <span className="inline-block bg-[#173D2B]/10 text-[#173D2B] font-extrabold text-[11px] uppercase tracking-[2px] px-5 py-2 rounded-full mb-5">
                 Cohort Progression
               </span>
-              <h2 className="lp-font-outfit text-[#111111] font-extrabold tracking-tight leading-tight" style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}>
+              <h2 className="lp-font-outfit text-[#101713] font-extrabold tracking-tight leading-tight" style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}>
                 The Atorax Execution Path
               </h2>
               <p className="text-gray-500 text-base mt-2 font-light">
@@ -783,10 +813,10 @@ const HomePage = () => {
 
             {/* Subtle Navigation Buttons */}
             <div className="flex gap-3">
-              <button onClick={handlePrevSlide} className="slide-control-btn bg-white hover:bg-[#F8FAF8]" aria-label="Previous Slide">
+              <button onClick={handlePrevSlide} className="slide-control-btn bg-white hover:bg-[#F4F7F5]" aria-label="Previous Slide">
                 <ChevronLeft size={20} />
               </button>
-              <button onClick={handleNextSlide} className="slide-control-btn bg-white hover:bg-[#F8FAF8]" aria-label="Next Slide">
+              <button onClick={handleNextSlide} className="slide-control-btn bg-white hover:bg-[#F4F7F5]" aria-label="Next Slide">
                 <ChevronRight size={20} />
               </button>
             </div>
@@ -794,7 +824,7 @@ const HomePage = () => {
 
           {/* Frosted Glass Slide Viewer */}
           <div className="bento-dark-gradient rounded-[32px] p-8 md:p-14 shadow-2xl relative overflow-hidden min-h-[380px] flex flex-col justify-between border border-white/10">
-            <div className="absolute top-0 right-0 p-10 bg-[#0F7B53]/[0.05] pointer-events-none" />
+            <div className="absolute top-0 right-0 p-10 bg-[#173D2B]/[0.05] pointer-events-none" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -817,7 +847,7 @@ const HomePage = () => {
                   </div>
 
                   <h3 className="text-2xl md:text-3.5xl font-extrabold text-white mb-5">
-                    <span className="text-[#209F70] mr-3">{cohortSlides[activeSlide].step}.</span>
+                    <span className="text-[#79D6A0] mr-3">{cohortSlides[activeSlide].step}.</span>
                     {cohortSlides[activeSlide].phase}
                   </h3>
 
@@ -841,9 +871,8 @@ const HomePage = () => {
                 <button
                   key={i}
                   onClick={() => setActiveSlide(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${
-                    i === activeSlide ? "w-8 bg-[#209F70]" : "w-3 bg-white/20 hover:bg-white/40"
-                  }`}
+                  className={`h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${i === activeSlide ? "w-8 bg-[#79D6A0]" : "w-3 bg-white/20 hover:bg-white/40"
+                    }`}
                 />
               ))}
             </div>
@@ -852,12 +881,19 @@ const HomePage = () => {
       </section>
 
       {/* ─── Flagship Programs Slider (New Slide Visual Carousel) ─── */}
-      <section style={{ padding: "110px 0", background: "#F8FAF8", overflow: "hidden" }} id="flagship-programs">
-        <div style={{ width: "min(92%, 1250px)", margin: "0 auto", textAlign: "center", marginBottom: "56px" }}>
-          <span className="inline-block bg-white border border-gray-200 shadow-sm text-[#0F7B53] font-extrabold text-[11px] uppercase tracking-[2px] px-5 py-2 rounded-full mb-5">
+      <section className="relative" style={{ padding: "110px 0", background: "#F4F7F5", overflow: "hidden" }} id="flagship-programs">
+        <img
+          src="/assets/landing_light_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-95 pointer-events-none"
+          style={{ filter: "contrast(1.25) saturate(1.4)" }}
+        />
+        <div className="relative z-10" style={{ width: "min(92%, 1250px)", margin: "0 auto", textAlign: "center", marginBottom: "56px" }}>
+          <span className="inline-block bg-white border border-gray-200 shadow-sm text-[#173D2B] font-extrabold text-[11px] uppercase tracking-[2px] px-5 py-2 rounded-full mb-5">
             Flagship Specializations
           </span>
-          <h2 className="lp-font-outfit text-[#111111] font-extrabold tracking-tight leading-tight text-glow" style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}>
+          <h2 className="lp-font-outfit text-[#101713] font-extrabold tracking-tight leading-tight text-glow" style={{ fontSize: "clamp(30px, 4.5vw, 48px)" }}>
             Specialized Career Paths
           </h2>
           <p className="text-gray-500 text-base mt-2 font-light max-w-xl mx-auto">
@@ -869,119 +905,117 @@ const HomePage = () => {
         <div style={{ overflow: "hidden", width: "100%" }}>
           <div className="program-slider-canvas select-none scene-3d">
             <div className="py-4 overflow-visible">
-              <div 
+              <div
                 className="program-slider-track items-center preserve-3d"
                 style={{
                   transform: `translateX(calc(50vw - (var(--slide-width) / 2) - (${currentProgramIndex} * (var(--slide-width) + var(--slide-gap)))))`,
                   width: "max-content"
                 }}
               >
-              {programSlides.map((slide, idx) => {
-                const isActive = idx === currentProgramIndex;
-                const isPrev = idx < currentProgramIndex;
-                
-                let transformStyle = "rotateY(0deg) translateZ(0px) scale(1)";
-                if (!isActive) {
-                  transformStyle = isPrev ? "rotateY(15deg) translateZ(-120px) scale(0.9)" : "rotateY(-15deg) translateZ(-120px) scale(0.9)";
-                }
+                {programSlides.map((slide, idx) => {
+                  const isActive = idx === currentProgramIndex;
+                  const isPrev = idx < currentProgramIndex;
 
-                return (
-                  <div
-                    key={slide.id}
-                    className={`program-slide-card rounded-[32px] p-6 md:p-12 overflow-hidden bg-gradient-to-r ${slide.gradient} border border-white/10 ${
-                      isActive ? "opacity-100 shadow-[0_30px_60px_rgba(0,0,0,0.6)] z-10" : "opacity-30 pointer-events-none z-0"
-                    }`}
-                    style={{ transform: transformStyle }}
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 lg:gap-12 items-center preserve-3d">
-                      {/* Left Side Program Details */}
-                      <div>
-                        <div className="inline-block bg-white/10 border border-white/10 text-white text-[9px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-6">
-                          {slide.eyebrow}
+                  let transformStyle = "rotateY(0deg) translateZ(0px) scale(1)";
+                  if (!isActive) {
+                    transformStyle = isPrev ? "rotateY(15deg) translateZ(-120px) scale(0.9)" : "rotateY(-15deg) translateZ(-120px) scale(0.9)";
+                  }
+
+                  return (
+                    <div
+                      key={slide.id}
+                      className={`program-slide-card rounded-[32px] p-6 md:p-12 overflow-hidden bg-gradient-to-r ${slide.gradient} border border-white/10 ${isActive ? "opacity-100 shadow-[0_30px_60px_rgba(0,0,0,0.6)] z-10" : "opacity-30 pointer-events-none z-0"
+                        }`}
+                      style={{ transform: transformStyle }}
+                    >
+                      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 lg:gap-12 items-center preserve-3d">
+                        {/* Left Side Program Details */}
+                        <div>
+                          <div className="inline-block bg-white/10 border border-white/10 text-white text-[9px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-6">
+                            {slide.eyebrow}
+                          </div>
+                          <h3 className="lp-font-outfit text-white font-extrabold leading-tight tracking-tight mb-4" style={{ fontSize: "clamp(23px, 3.2vw, 36px)" }}>
+                            {slide.title}
+                          </h3>
+                          <p className="text-zinc-200 text-sm md:text-[15px] leading-relaxed mb-8 font-light max-w-xl">
+                            {slide.desc}
+                          </p>
+
+                          <button
+                            onClick={() => navigate(slide.link)}
+                            className="px-7 h-[48px] bg-white text-zinc-950 font-extrabold rounded-xl hover:bg-zinc-100 transition-all flex items-center justify-center gap-2 text-sm shadow-lg hover:-translate-y-0.5"
+                          >
+                            {slide.buttonText}
+                          </button>
                         </div>
-                        <h3 className="lp-font-outfit text-white font-extrabold leading-tight tracking-tight mb-4" style={{ fontSize: "clamp(23px, 3.2vw, 36px)" }}>
-                          {slide.title}
-                        </h3>
-                        <p className="text-zinc-200 text-sm md:text-[15px] leading-relaxed mb-8 font-light max-w-xl">
-                          {slide.desc}
-                        </p>
-                        
-                        <button
-                          onClick={() => navigate(slide.link)}
-                          className="px-7 h-[48px] bg-white text-zinc-950 font-extrabold rounded-xl hover:bg-zinc-100 transition-all flex items-center justify-center gap-2 text-sm shadow-lg hover:-translate-y-0.5"
-                        >
-                          {slide.buttonText}
-                        </button>
-                      </div>
 
-                      {/* Right Side Visual Cards Stack (Fidelity Mock & Accurate Brand Logos) */}
-                      <div className="relative h-[220px] flex items-center justify-center">
-                        <div className="relative w-full max-w-[320px] h-[180px]">
-                          {/* Card 1: Bottom / Microsoft (Blurred offset, peeks at top) */}
-                          <div className="absolute top-[0px] left-1/2 transform -translate-x-1/2 w-[88%] bg-[#12131a]/85 border border-white/5 rounded-2xl p-3 shadow-xl opacity-30 blur-[0.6px] z-0 select-none">
-                            <div className="flex justify-between items-center">
-                              {renderCompanyLogo(slide.visualCards[2].logo)}
-                              <div className="flex items-center gap-1 select-none">
-                                <Clock size={9} className="text-zinc-600" />
-                                <span className="text-[9px] text-zinc-650 tracking-wide font-medium">{slide.visualCards[2].detail}</span>
+                        {/* Right Side Visual Cards Stack (Fidelity Mock & Accurate Brand Logos) */}
+                        <div className="relative h-[220px] flex items-center justify-center">
+                          <div className="relative w-full max-w-[320px] h-[180px]">
+                            {/* Card 1: Bottom / Microsoft (Blurred offset, peeks at top) */}
+                            <div className="absolute top-[0px] left-1/2 transform -translate-x-1/2 w-[88%] bg-[#12131a]/85 border border-white/5 rounded-2xl p-3 shadow-xl opacity-30 blur-[0.6px] z-0 select-none">
+                              <div className="flex justify-between items-center">
+                                {renderCompanyLogo(slide.visualCards[2].logo)}
+                                <div className="flex items-center gap-1 select-none">
+                                  <Clock size={9} className="text-zinc-600" />
+                                  <span className="text-[9px] text-zinc-650 tracking-wide font-medium">{slide.visualCards[2].detail}</span>
+                                </div>
                               </div>
                             </div>
-                          </div>
 
-                          {/* Card 2: Middle / Meta (Semi-opaque offset, peeks in middle) */}
-                          <div className="absolute top-[26px] left-1/2 transform -translate-x-1/2 w-[94%] bg-[#0d0e12]/95 border border-white/10 rounded-2xl p-3.5 shadow-2xl opacity-70 blur-[0.3px] z-10 select-none">
-                            <div className="flex justify-between items-center">
-                              {renderCompanyLogo(slide.visualCards[1].logo)}
-                              <div className="flex items-center gap-1 select-none">
-                                <Clock size={9} className="text-zinc-550" />
-                                <span className="text-[9px] text-zinc-500 tracking-wide font-medium">{slide.visualCards[1].detail}</span>
+                            {/* Card 2: Middle / Meta (Semi-opaque offset, peeks in middle) */}
+                            <div className="absolute top-[26px] left-1/2 transform -translate-x-1/2 w-[94%] bg-[#0d0e12]/95 border border-white/10 rounded-2xl p-3.5 shadow-2xl opacity-70 blur-[0.3px] z-10 select-none">
+                              <div className="flex justify-between items-center">
+                                {renderCompanyLogo(slide.visualCards[1].logo)}
+                                <div className="flex items-center gap-1 select-none">
+                                  <Clock size={9} className="text-zinc-550" />
+                                  <span className="text-[9px] text-zinc-500 tracking-wide font-medium">{slide.visualCards[1].detail}</span>
+                                </div>
                               </div>
                             </div>
-                          </div>
 
-                          {/* Card 3: Top / Google (Fully sharp card in front, positioned at bottom) */}
-                          <div className="absolute top-[56px] left-1/2 transform -translate-x-1/2 w-[100%] bg-[#08090d] border border-white/20 rounded-2xl p-5 shadow-2xl z-20">
-                            <div className="flex justify-between items-center border-b border-white/10 pb-2.5 mb-3.5">
-                              {renderCompanyLogo(slide.visualCards[0].logo)}
-                              <div className="flex items-center gap-1 select-none">
-                                <Clock size={10} className="text-zinc-550" />
-                                <span className="text-[9px] text-zinc-400 font-bold bg-white/5 px-2 py-0.5 rounded border border-white/5 tracking-wide">{slide.visualCards[0].detail}</span>
+                            {/* Card 3: Top / Google (Fully sharp card in front, positioned at bottom) */}
+                            <div className="absolute top-[56px] left-1/2 transform -translate-x-1/2 w-[100%] bg-[#08090d] border border-white/20 rounded-2xl p-5 shadow-2xl z-20">
+                              <div className="flex justify-between items-center border-b border-white/10 pb-2.5 mb-3.5">
+                                {renderCompanyLogo(slide.visualCards[0].logo)}
+                                <div className="flex items-center gap-1 select-none">
+                                  <Clock size={10} className="text-zinc-550" />
+                                  <span className="text-[9px] text-zinc-400 font-bold bg-white/5 px-2 py-0.5 rounded border border-white/5 tracking-wide">{slide.visualCards[0].detail}</span>
+                                </div>
                               </div>
+
+                              <p className="text-white text-xs font-black tracking-wide mb-4 leading-tight">{slide.visualCards[0].role}</p>
+
+                              <button
+                                onClick={() => navigate(slide.link)}
+                                className="w-full py-2 bg-[#12131a] hover:bg-[#1a1c26] border border-white/10 text-white font-extrabold text-[10px] rounded-lg tracking-wider transition-all select-none"
+                              >
+                                {slide.visualCards[0].action}
+                              </button>
                             </div>
-                            
-                            <p className="text-white text-xs font-black tracking-wide mb-4 leading-tight">{slide.visualCards[0].role}</p>
-                            
-                            <button
-                              onClick={() => navigate(slide.link)}
-                              className="w-full py-2 bg-[#12131a] hover:bg-[#1a1c26] border border-white/10 text-white font-extrabold text-[10px] rounded-lg tracking-wider transition-all select-none"
-                            >
-                              {slide.visualCards[0].action}
-                            </button>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
           {/* Unified Navigation Arrow & Pagination Row */}
           <div className="flex items-center justify-center gap-4 mt-8 select-none">
             <button onClick={handlePrevProgram} className="slide-control-btn w-9 h-9 bg-white shadow-sm" aria-label="Previous Program">
               <ChevronLeft size={16} />
             </button>
-            
+
             <div className="flex gap-2">
               {programSlides.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrentProgramIndex(i)}
-                  className={`h-2 rounded-full transition-all duration-300 border-none cursor-pointer ${
-                    i === currentProgramIndex ? "w-6 bg-[#0F7B53]" : "w-2 bg-gray-200 hover:bg-gray-300"
-                  }`}
+                  className={`h-2 rounded-full transition-all duration-300 border-none cursor-pointer ${i === currentProgramIndex ? "w-6 bg-[#173D2B]" : "w-2 bg-gray-200 hover:bg-gray-300"
+                    }`}
                 />
               ))}
             </div>
@@ -1006,14 +1040,21 @@ const HomePage = () => {
       <LandingCaseStudies />
 
       {/* ─── NEW SECTION: Outcome Powerhouse (Your Recipe for a Rockstar Career) ─── */}
-      <section style={{ padding: "110px 0", background: "#FFFFFF", borderTop: "1px solid rgba(0,0,0,0.05)" }} id="rockstar-recipe">
-        <div style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
-          
+      <section className="relative overflow-hidden" style={{ padding: "110px 0", background: "#F4F7F5", borderTop: "1px solid rgba(0,0,0,0.05)" }} id="rockstar-recipe">
+        <img
+          src="/assets/landing_light_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-95 pointer-events-none"
+          style={{ filter: "contrast(1.25) saturate(1.4)" }}
+        />
+        <div className="relative z-10" style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
+
           <div style={{ textAlign: "center", marginBottom: "70px" }}>
-            <span style={{ display: "inline-block", fontSize: "11px", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase", color: "#0F7B53", background: "rgba(15,123,83,0.08)", padding: "6px 16px", borderRadius: "99px", marginBottom: "16px" }}>
+            <span style={{ display: "inline-block", fontSize: "11px", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase", color: "#173D2B", background: "rgba(23,61,43,0.08)", padding: "6px 16px", borderRadius: "99px", marginBottom: "16px" }}>
               Welcome to the Outcome Powerhouse
             </span>
-            <h2 className="lp-font-outfit text-[#111111] font-extrabold leading-tight text-glow" style={{ fontSize: "clamp(30px, 4.5vw, 48px)", maxWidth: "800px", margin: "0 auto" }}>
+            <h2 className="lp-font-outfit text-[#101713] font-extrabold leading-tight text-glow" style={{ fontSize: "clamp(30px, 4.5vw, 48px)", maxWidth: "800px", margin: "0 auto" }}>
               Your Recipe for a Rockstar Career
             </h2>
           </div>
@@ -1021,11 +1062,11 @@ const HomePage = () => {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 540px), 1fr))", gap: "30px" }}>
             {/* Card 1: Get Referrals */}
             <div className="outcome-dark-gradient rounded-[28px] p-8 md:p-10 shadow-lg flex flex-col md:flex-row justify-between gap-8 group overflow-hidden relative min-h-[380px] transition-all duration-500 hover:shadow-xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0F7B53]/[0.05] to-transparent pointer-events-none" />
-              
+              <div className="absolute inset-0 bg-gradient-to-br from-[#173D2B]/[0.05] to-transparent pointer-events-none" />
+
               <div className="flex flex-col justify-between relative z-10 w-full md:w-[45%]">
                 <div>
-                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#f59e0b", background: "rgba(245,158,11,0.15)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
+                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#79D6A0", background: "rgba(121,214,160,0.16)", border: "1px solid rgba(121,214,160,0.28)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
                     Access 3000+ Companies
                   </span>
                   <h3 className="text-2xl font-bold text-white mb-4 leading-snug lp-font-outfit">Get Referrals</h3>
@@ -1075,11 +1116,11 @@ const HomePage = () => {
 
             {/* Card 2: Company-Specific Prep */}
             <div className="outcome-dark-gradient rounded-[28px] p-8 md:p-10 shadow-lg flex flex-col md:flex-row justify-between gap-8 group overflow-hidden relative min-h-[380px] transition-all duration-500 hover:shadow-xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0ea5e9]/[0.05] to-transparent pointer-events-none" />
-              
+              <div className="absolute inset-0 bg-gradient-to-br from-[#173D2B]/[0.05] to-transparent pointer-events-none" />
+
               <div className="flex flex-col justify-between relative z-10 w-full md:w-[45%]">
                 <div>
-                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#38bdf8", background: "rgba(56,189,248,0.15)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
+                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#79D6A0", background: "rgba(121,214,160,0.16)", border: "1px solid rgba(121,214,160,0.28)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
                     Unlimited 1:1 Mock Prep
                   </span>
                   <h3 className="text-2xl font-bold text-white mb-4 leading-snug lp-font-outfit">Company-Specific Mock Prep</h3>
@@ -1093,7 +1134,7 @@ const HomePage = () => {
               <div className="relative z-10 w-full md:w-[50%] h-[260px] bg-white border border-gray-100 rounded-2xl overflow-hidden p-4 flex flex-col justify-between shadow-inner">
                 <div className="flex items-center justify-between border-b border-gray-100 pb-2.5 mb-2 shrink-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B53] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#173D2B] animate-pulse" />
                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Tailored Planner</span>
                   </div>
                   <div className="flex gap-2">
@@ -1112,7 +1153,7 @@ const HomePage = () => {
                     <div className="flex justify-between items-end mt-2">
                       <span className="text-[9px] font-bold text-[#e65100]">14:30 - 15:30</span>
                       <span className="px-2.5 py-1 bg-white text-[8px] font-black text-[#e65100] rounded-full flex items-center gap-1 shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer border border-[#ffb74d]">
-                        <span className="w-1 h-1 rounded-full bg-[#0F7B53] animate-ping" /> Join Mock
+                        <span className="w-1 h-1 rounded-full bg-[#173D2B] animate-ping" /> Join Mock
                       </span>
                     </div>
                   </div>
@@ -1135,10 +1176,10 @@ const HomePage = () => {
             {/* Card 3: Live Coding Practice */}
             <div className="outcome-dark-gradient rounded-[28px] p-8 md:p-10 shadow-lg flex flex-col md:flex-row justify-between gap-8 group overflow-hidden relative min-h-[380px] transition-all duration-500 hover:shadow-xl">
               <div className="absolute inset-0 bg-gradient-to-br from-[#10b981]/[0.05] to-transparent pointer-events-none" />
-              
+
               <div className="flex flex-col justify-between relative z-10 w-full md:w-[45%]">
                 <div>
-                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#34d399", background: "rgba(52,211,153,0.15)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
+                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#79D6A0", background: "rgba(121,214,160,0.16)", border: "1px solid rgba(121,214,160,0.28)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
                     Interactive Coding Sessions
                   </span>
                   <h3 className="text-2xl font-bold text-white mb-4 leading-snug lp-font-outfit">Live Coding Practice</h3>
@@ -1151,14 +1192,14 @@ const HomePage = () => {
               {/* Live split mockup (Fixed Height) */}
               <div className="relative z-10 w-full md:w-[50%] h-[260px] grid grid-cols-[0.8fr_1.2fr] gap-3.5 bg-white border border-gray-100 shadow-inner rounded-2xl p-3.5 overflow-hidden">
                 {/* Left: Video panel */}
-                <div className="relative h-full bg-[#F8FAF8] rounded-xl overflow-hidden flex flex-col justify-between p-2.5 border border-gray-200">
+                <div className="relative h-full bg-[#F4F7F5] rounded-xl overflow-hidden flex flex-col justify-between p-2.5 border border-gray-200">
                   <div className="flex justify-between items-center">
                     <span className="px-1.5 py-0.5 rounded bg-red-500 text-white text-[8px] font-bold tracking-wider">LIVE</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B53] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#173D2B] animate-pulse" />
                   </div>
                   {/* Mentor avatar visual */}
                   <div className="flex flex-col items-center justify-center flex-grow py-2">
-                    <div className="w-11 h-11 rounded-full bg-white border border-gray-300 flex items-center justify-center text-xs font-bold text-[#0A5A3D] shadow-sm">SL</div>
+                    <div className="w-11 h-11 rounded-full bg-white border border-gray-300 flex items-center justify-center text-xs font-bold text-[#173D2B] shadow-sm">SL</div>
                     <span className="text-[9px] font-bold text-gray-600 mt-2">Suryansh L.</span>
                   </div>
                   <div className="text-[8px] text-gray-400 font-medium text-center">Mentor Lead</div>
@@ -1171,15 +1212,15 @@ const HomePage = () => {
                     <span className="text-[8px] text-gray-500 ml-1.5 select-none">solution.py</span>
                   </div>
                   <div className="flex-grow select-none flex flex-col gap-1 leading-normal font-medium overflow-hidden">
-                    <div className="text-gray-800">1  <span className="text-purple-600 font-bold">def</span> twoSum(nums, target):</div>
-                    <div className="text-gray-500">2      seen = {}</div>
-                    <div className="text-gray-500">3      <span className="text-purple-600 font-bold">for</span> i, n <span className="text-indigo-600 font-bold">in</span> enumerate(nums):</div>
+                    <div className="text-gray-800">1  <span className="text-[#173D2B] font-bold">def</span> twoSum(nums, target):</div>
+                    <div className="text-gray-500">2      seen = { }</div>
+                    <div className="text-gray-500">3      <span className="text-[#173D2B] font-bold">for</span> i, n <span className="text-[#173D2B] font-bold">in</span> enumerate(nums):</div>
                     <div className="text-gray-500">4          diff = target - n</div>
-                    <div className="text-gray-700">5          <span className="text-purple-600 font-bold">if</span> diff <span className="text-indigo-600 font-bold">in</span> seen:</div>
-                    <div className="text-[#0F7B53]">6              <span className="text-purple-600 font-bold">return</span> [seen[diff], i]</div>
+                    <div className="text-gray-700">5          <span className="text-[#173D2B] font-bold">if</span> diff <span className="text-[#173D2B] font-bold">in</span> seen:</div>
+                    <div className="text-[#173D2B]">6              <span className="text-[#173D2B] font-bold">return</span> [seen[diff], i]</div>
                   </div>
-                  <div className="mt-2 pt-2 border-t border-gray-200 flex items-center gap-1.5 text-[8px] text-[#0A5A3D] font-extrabold select-none shrink-0">
-                    <span className="w-1 h-1 rounded-full bg-[#0F7B53] shadow-lg animate-pulse" /> Verified Compile
+                  <div className="mt-2 pt-2 border-t border-gray-200 flex items-center gap-1.5 text-[8px] text-[#173D2B] font-extrabold select-none shrink-0">
+                    <span className="w-1 h-1 rounded-full bg-[#173D2B] shadow-lg animate-pulse" /> Verified Compile
                   </div>
                 </div>
               </div>
@@ -1187,11 +1228,11 @@ const HomePage = () => {
 
             {/* Card 4: Career Support */}
             <div className="outcome-dark-gradient rounded-[28px] p-8 md:p-10 shadow-lg flex flex-col md:flex-row justify-between gap-8 group overflow-hidden relative min-h-[380px] transition-all duration-500 hover:shadow-xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#fb7185]/[0.05] to-transparent pointer-events-none" />
-              
+              <div className="absolute inset-0 bg-gradient-to-br from-[#173D2B]/[0.05] to-transparent pointer-events-none" />
+
               <div className="flex flex-col justify-between relative z-10 w-full md:w-[45%]">
                 <div>
-                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#fb7185", background: "rgba(251,113,133,0.15)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
+                  <span style={{ display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "1.5px", color: "#79D6A0", background: "rgba(121,214,160,0.16)", border: "1px solid rgba(121,214,160,0.28)", padding: "5px 12px", borderRadius: "99px", marginBottom: "18px" }} className="uppercase">
                     Lifetime Placement Assistance
                   </span>
                   <h3 className="text-2xl font-bold text-white mb-4 leading-snug lp-font-outfit">Career Support</h3>
@@ -1205,26 +1246,26 @@ const HomePage = () => {
               <div className="relative z-10 w-full md:w-[50%] h-[260px] bg-white border border-gray-100 shadow-inner rounded-2xl overflow-hidden p-4.5 flex items-center justify-center">
                 <div className="relative w-full flex flex-col gap-3.5">
                   {/* Centered track line passing perfectly under nodes */}
-                  <div className="absolute left-[18px] top-4 bottom-4 w-[2px] border-l border-dashed border-[#0F7B53]/30 z-0 pointer-events-none" />
+                  <div className="absolute left-[18px] top-4 bottom-4 w-[2px] border-l border-dashed border-[#173D2B]/30 z-0 pointer-events-none" />
 
                   {/* Stage 3: Top */}
                   <div className="relative z-10 flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-full bg-white border border-[#0F7B53]/30 text-[#0F7B53] flex items-center justify-center shrink-0 z-10 shadow-sm">
+                    <div className="w-9 h-9 rounded-full bg-white border border-[#173D2B]/30 text-[#173D2B] flex items-center justify-center shrink-0 z-10 shadow-sm">
                       <Sparkles size={14} />
                     </div>
-                    <div className="flex-grow bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm transition-all duration-300 hover:border-[#0F7B53]/20">
-                      <h4 className="text-[#111111] font-extrabold text-[11px] leading-tight">Senior SDE (SDE 2)</h4>
+                    <div className="flex-grow bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm transition-all duration-300 hover:border-[#173D2B]/20">
+                      <h4 className="text-[#101713] font-extrabold text-[11px] leading-tight">Senior SDE (SDE 2)</h4>
                       <p className="text-[9px] text-gray-500 mt-0.5">Microsoft • Full-time • 2023-Present</p>
                     </div>
                   </div>
 
                   {/* Stage 2: Middle */}
                   <div className="relative z-10 flex items-center gap-3.5">
-                    <div className="w-9 h-9 rounded-full bg-white border border-[#0A5A3D]/30 text-[#0A5A3D] flex items-center justify-center shrink-0 z-10 shadow-sm">
+                    <div className="w-9 h-9 rounded-full bg-white border border-[#173D2B]/30 text-[#173D2B] flex items-center justify-center shrink-0 z-10 shadow-sm">
                       <Code2 size={14} />
                     </div>
-                    <div className="flex-grow bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm transition-all duration-300 hover:border-[#0A5A3D]/20">
-                      <h4 className="text-[#111111] font-extrabold text-[11px] leading-tight">Software Developer (SDE 1)</h4>
+                    <div className="flex-grow bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm transition-all duration-300 hover:border-[#173D2B]/20">
+                      <h4 className="text-[#101713] font-extrabold text-[11px] leading-tight">Software Developer (SDE 1)</h4>
                       <p className="text-[9px] text-gray-500 mt-0.5">Razorpay • Full-time • 2022-2023</p>
                     </div>
                   </div>
@@ -1253,23 +1294,30 @@ const HomePage = () => {
 
 
       {/* ─── Testimonials Section ─── */}
-      <section className="relative overflow-hidden py-32 bg-[#020202] border-t border-white/5">
-        
+      <section className="relative overflow-hidden py-32 bg-[#101713] border-t border-white/5">
+        <img
+          src="/assets/landing_dark_mesh_bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
+          style={{ filter: "brightness(1.45) contrast(1.18)" }}
+        />
+
         {/* Ambient Dark Mode Glows */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-purple-500/10 via-blue-500/5 to-transparent rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-[#00FFA3]/10 to-transparent rounded-full blur-[100px] pointer-events-none mix-blend-screen" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-[#173D2B]/35 via-[#79D6A0]/10 to-transparent rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-[#79D6A0]/10 to-transparent rounded-full blur-[100px] pointer-events-none mix-blend-screen" />
 
         <div className="lp-trust-grid relative z-10" style={{ width: "min(92%, 1250px)", margin: "0 auto" }}>
           <div>
             <div className="inline-flex items-center justify-center relative mb-6">
-              <div className="absolute inset-0 bg-[#00FFA3]/20 blur-lg rounded-full animate-pulse" />
-              <span className="relative inline-flex items-center gap-2 text-[11px] font-black tracking-[0.2em] uppercase text-[#00FFA3] border border-[#00FFA3]/30 bg-[#0a0a0a] px-6 py-2 rounded-full shadow-[0_0_20px_rgba(0,255,163,0.15)]">
+              <div className="absolute inset-0 bg-[#79D6A0]/20 blur-lg rounded-full animate-pulse" />
+              <span className="relative inline-flex items-center gap-2 text-[11px] font-black tracking-[0.2em] uppercase text-[#79D6A0] border border-[#79D6A0]/30 bg-[#101713] px-6 py-2 rounded-full shadow-[0_0_20px_rgba(121,214,160,0.15)]">
                 Proven Outcomes
               </span>
             </div>
-            
+
             <h2 className="lp-font-outfit text-white font-extrabold tracking-tight leading-tight mb-6" style={{ fontSize: "clamp(30px, 5vw, 50px)" }}>
-              Don't just take <br className="hidden md:block" /> 
+              Don't just take <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-600">our word for it.</span>
             </h2>
             <p style={{ fontSize: "clamp(16px, 1.4vw, 18px)", lineHeight: 1.7 }} className="text-gray-400 font-light mb-8 max-w-lg">
@@ -1281,9 +1329,8 @@ const HomePage = () => {
                 <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${
-                    i === activeTestimonial ? "w-10 bg-[#00FFA3] shadow-[0_0_15px_rgba(0,255,163,0.5)]" : "w-4 bg-white/10 hover:bg-white/20"
-                  }`}
+                  className={`h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${i === activeTestimonial ? "w-10 bg-[#79D6A0] shadow-[0_0_15px_rgba(121,214,160,0.5)]" : "w-4 bg-white/10 hover:bg-white/20"
+                    }`}
                 />
               ))}
             </div>
@@ -1291,7 +1338,7 @@ const HomePage = () => {
 
           <div style={{ position: "relative" }}>
             <div className="group bg-white/[0.02] rounded-[2rem] p-8 md:p-12 shadow-[0_8px_40px_rgba(0,0,0,0.5)] relative overflow-hidden border border-white/5 hover:border-white/10 hover:bg-white/[0.03] transition-all duration-500 backdrop-blur-sm">
-              
+
               {/* Noise Texture */}
               <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} />
 
@@ -1321,7 +1368,7 @@ const HomePage = () => {
                     </div>
                     <div>
                       <h4 className="text-white text-sm font-extrabold">{testimonials[activeTestimonial].author}</h4>
-                      <p className="text-[#00FFA3] text-[11px] font-bold tracking-wider uppercase mt-1">{testimonials[activeTestimonial].role}</p>
+                      <p className="text-[#79D6A0] text-[11px] font-bold tracking-wider uppercase mt-1">{testimonials[activeTestimonial].role}</p>
                     </div>
                   </div>
                 </motion.div>

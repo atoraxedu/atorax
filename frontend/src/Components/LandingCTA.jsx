@@ -15,17 +15,17 @@ const LandingCTA = () => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M -60 540 C 60 400, 220 220, 260 -40" stroke="#111111" strokeWidth="2" />
-        <path d="M -20 570 C 100 420, 270 240, 320 -40" stroke="#111111" strokeWidth="2" />
-        <path d="M 30 590 C 140 440, 320 260, 380 -30" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 80 600 C 180 460, 370 280, 440 -20" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 130 610 C 220 480, 420 300, 500 -10" stroke="#111111" strokeWidth="1" />
-        <path d="M 180 615 C 260 490, 470 310, 560 0" stroke="#111111" strokeWidth="1" />
-        <path d="M -100 480 C 40 360, 180 200, 210 -50" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M -130 420 C 20 320, 140 180, 160 -60" stroke="#111111" strokeWidth="1" />
+        <path d="M -60 540 C 60 400, 220 220, 260 -40" stroke="#101713" strokeWidth="2" />
+        <path d="M -20 570 C 100 420, 270 240, 320 -40" stroke="#101713" strokeWidth="2" />
+        <path d="M 30 590 C 140 440, 320 260, 380 -30" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 80 600 C 180 460, 370 280, 440 -20" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 130 610 C 220 480, 420 300, 500 -10" stroke="#101713" strokeWidth="1" />
+        <path d="M 180 615 C 260 490, 470 310, 560 0" stroke="#101713" strokeWidth="1" />
+        <path d="M -100 480 C 40 360, 180 200, 210 -50" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M -130 420 C 20 320, 140 180, 160 -60" stroke="#101713" strokeWidth="1" />
         {/* Horizontal wave */}
-        <path d="M -100 300 Q 100 240, 280 300 T 620 270" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M -100 340 Q 100 280, 280 340 T 620 310" stroke="#111111" strokeWidth="1" />
+        <path d="M -100 300 Q 100 240, 280 300 T 620 270" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M -100 340 Q 100 280, 280 340 T 620 310" stroke="#101713" strokeWidth="1" />
       </svg>
 
       {/* BOTTOM-RIGHT cluster — mirrored, equally visible */}
@@ -36,17 +36,17 @@ const LandingCTA = () => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M 660 60 C 540 200, 380 380, 340 640" stroke="#111111" strokeWidth="2" />
-        <path d="M 620 30 C 500 180, 330 360, 280 640" stroke="#111111" strokeWidth="2" />
-        <path d="M 570 10 C 460 160, 280 340, 220 650" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 520 0 C 420 140, 230 320, 160 660" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 470 -10 C 380 120, 180 300, 100 670" stroke="#111111" strokeWidth="1" />
-        <path d="M 420 -15 C 340 110, 130 280, 40 670" stroke="#111111" strokeWidth="1" />
-        <path d="M 700 120 C 560 240, 420 400, 390 650" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 730 180 C 580 280, 460 420, 430 660" stroke="#111111" strokeWidth="1" />
+        <path d="M 660 60 C 540 200, 380 380, 340 640" stroke="#101713" strokeWidth="2" />
+        <path d="M 620 30 C 500 180, 330 360, 280 640" stroke="#101713" strokeWidth="2" />
+        <path d="M 570 10 C 460 160, 280 340, 220 650" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 520 0 C 420 140, 230 320, 160 660" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 470 -10 C 380 120, 180 300, 100 670" stroke="#101713" strokeWidth="1" />
+        <path d="M 420 -15 C 340 110, 130 280, 40 670" stroke="#101713" strokeWidth="1" />
+        <path d="M 700 120 C 560 240, 420 400, 390 650" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 730 180 C 580 280, 460 420, 430 660" stroke="#101713" strokeWidth="1" />
         {/* Horizontal wave */}
-        <path d="M 700 300 Q 500 360, 320 300 T -20 330" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 700 260 Q 500 320, 320 260 T -20 290" stroke="#111111" strokeWidth="1" />
+        <path d="M 700 300 Q 500 360, 320 300 T -20 330" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 700 260 Q 500 320, 320 260 T -20 290" stroke="#101713" strokeWidth="1" />
       </svg>
 
       {/* Center top faint arc for composition balance */}
@@ -57,9 +57,9 @@ const LandingCTA = () => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M 0 200 Q 450 -60, 900 200" stroke="#111111" strokeWidth="2" />
-        <path d="M 50 200 Q 450 -20, 850 200" stroke="#0F7B53" strokeWidth="1.5" />
-        <path d="M 100 200 Q 450 20, 800 200" stroke="#111111" strokeWidth="1" />
+        <path d="M 0 200 Q 450 -60, 900 200" stroke="#101713" strokeWidth="2" />
+        <path d="M 50 200 Q 450 -20, 850 200" stroke="#173D2B" strokeWidth="1.5" />
+        <path d="M 100 200 Q 450 20, 800 200" stroke="#101713" strokeWidth="1" />
       </svg>
 
       {/* ── CTA Card ── */}
@@ -69,10 +69,10 @@ const LandingCTA = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative bg-[#111111] rounded-2xl px-8 py-20 md:py-28 text-center overflow-hidden"
+          className="relative bg-[#101713] rounded-2xl px-8 py-20 md:py-28 text-center overflow-hidden"
         >
           {/* Inner dark box: own subtle glow for depth */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(15,123,83,0.07),transparent)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(23,61,43,0.07),transparent)] pointer-events-none" />
 
           {/* Inner SVG — white contour strokes visible on dark bg */}
           <svg
@@ -99,7 +99,7 @@ const LandingCTA = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="group px-10 py-4 bg-white text-[#111111] rounded-xl font-bold text-[15px] hover:bg-[#0F7B53] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+              <button className="group px-10 py-4 bg-white text-[#101713] rounded-xl font-bold text-[15px] hover:bg-[#173D2B] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
                 Apply for Next Cohort
                 <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
               </button>

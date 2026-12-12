@@ -36,7 +36,7 @@ const LandingFAQ = () => {
     <section className="py-28 bg-[#FAFAFA] border-t border-gray-100">
       <div className="max-w-[800px] mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="lp-font-outfit text-[#111111] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
+          <h2 className="lp-font-outfit text-[#101713] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed font-light">
@@ -60,11 +60,11 @@ const LandingFAQ = () => {
                 onClick={() => setOpenIndex(openIndex === idx ? -1 : idx)}
                 className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none"
               >
-                <span className={`font-semibold text-[15px] pr-4 transition-colors ${openIndex === idx ? "text-[#111111]" : "text-gray-700"}`}>
+                <span className={`font-semibold text-[15px] pr-4 transition-colors ${openIndex === idx ? "text-[#101713]" : "text-gray-700"}`}>
                   {faq.question}
                 </span>
                 <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                  openIndex === idx ? "bg-[#111111] text-white" : "bg-gray-100 text-gray-500"
+                  openIndex === idx ? "bg-[#101713] text-white" : "bg-gray-100 text-gray-500"
                 }`}>
                   {openIndex === idx ? <Minus size={13} /> : <Plus size={13} />}
                 </div>

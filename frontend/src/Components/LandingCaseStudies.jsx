@@ -298,9 +298,9 @@ const LandingCaseStudies = () => {
       className="group relative flex flex-col mc-card-wrapper"
     >
       {/* Extreme Neon Glow on Hover */}
-      <div className="absolute -inset-0.5 bg-gradient-to-br from-[#00FFA3]/60 to-blue-500/60 rounded-[24px] opacity-0 group-hover:opacity-100 blur-xl transition-all duration-700" />
+      <div className="absolute -inset-0.5 bg-gradient-to-br from-[#79D6A0]/60 to-[#79D6A0]/40 rounded-[24px] opacity-0 group-hover:opacity-100 blur-xl transition-all duration-700" />
 
-      <div className="relative h-full bg-[#0a0a0a] border border-white/10 group-hover:border-[#00FFA3]/50 shadow-2xl rounded-[24px] p-5 md:p-6 transition-all duration-500 flex flex-col transform group-hover:-translate-y-1 z-10 overflow-hidden">
+      <div className="relative h-full bg-[#101713] border border-white/10 group-hover:border-[#79D6A0]/50 shadow-2xl rounded-[24px] p-5 md:p-6 transition-all duration-500 flex flex-col transform group-hover:-translate-y-1 z-10 overflow-hidden">
         
         {/* Cyber Grid Overlay */}
         <div className="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 pointer-events-none" 
@@ -310,15 +310,15 @@ const LandingCaseStudies = () => {
         {/* Profile row */}
         <div className="flex items-center gap-4 mb-6 relative z-10">
           <div className="relative shrink-0">
-            <div className="w-14 h-14 rounded-full p-[2px] bg-gradient-to-br from-white/10 to-white/5 group-hover:from-[#00FFA3] group-hover:to-blue-500 transition-all duration-500">
+            <div className="w-14 h-14 rounded-full p-[2px] bg-gradient-to-br from-white/10 to-white/5 group-hover:from-[#79D6A0] group-hover:to-[#173D2B] transition-all duration-500">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#111]">
                 <img src={study.image} alt={study.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" />
               </div>
             </div>
           </div>
           <div>
-            <h3 className="font-black text-white text-xl mb-0.5 tracking-tight group-hover:text-[#00FFA3] transition-colors">{study.name}</h3>
-            <span className="inline-flex items-center gap-1 mt-0.5 text-[9px] font-black tracking-widest text-[#00FFA3] bg-[#00FFA3]/10 border border-[#00FFA3]/30 px-2 py-1 rounded-full shadow-[inset_0_0_10px_rgba(0,255,163,0.05)]">
+            <h3 className="font-black text-white text-xl mb-0.5 tracking-tight group-hover:text-[#79D6A0] transition-colors">{study.name}</h3>
+            <span className="inline-flex items-center gap-1 mt-0.5 text-[9px] font-black tracking-widest text-[#79D6A0] bg-[#79D6A0]/10 border border-[#79D6A0]/30 px-2 py-1 rounded-full shadow-[inset_0_0_10px_rgba(121,214,160,0.05)]">
               <ArrowUpRight size={12} /> {study.hike} HIKE
             </span>
           </div>
@@ -331,7 +331,7 @@ const LandingCaseStudies = () => {
             <div className="p-2.5 text-[9px] font-black text-gray-500 uppercase tracking-widest border-l border-white/10">Role</div>
             <div className="p-2.5 text-[9px] font-black text-gray-500 uppercase tracking-widest border-l border-white/10 text-right">Pkg</div>
           </div>
-          <div className="grid grid-cols-[1fr,2fr,1fr] border-b border-white/10 bg-[#0a0a0a]">
+          <div className="grid grid-cols-[1fr,2fr,1fr] border-b border-white/10 bg-[#101713]">
             <div className="p-2.5 text-xs text-gray-500 font-black uppercase tracking-wider flex items-center">Before</div>
             <div className="p-2.5 border-l border-white/10">
               <div className="text-[11px] text-gray-300 font-bold">{study.previousRole}</div>
@@ -339,20 +339,20 @@ const LandingCaseStudies = () => {
             </div>
             <div className="p-2.5 border-l border-white/10 text-right text-[12px] text-gray-400 font-bold flex items-center justify-end">{study.previousSalary}</div>
           </div>
-          <div className="grid grid-cols-[1fr,2fr,1fr] bg-gradient-to-r from-[#00FFA3]/5 to-[#00FFA3]/15 group-hover:from-[#00FFA3]/10 group-hover:to-[#00FFA3]/20 transition-all duration-500">
-            <div className="p-2.5 text-xs text-[#00FFA3] font-black uppercase tracking-wider drop-shadow-[0_0_8px_rgba(0,255,163,0.5)] flex items-center">After</div>
+          <div className="grid grid-cols-[1fr,2fr,1fr] bg-gradient-to-r from-[#79D6A0]/5 to-[#79D6A0]/15 group-hover:from-[#79D6A0]/10 group-hover:to-[#79D6A0]/20 transition-all duration-500">
+            <div className="p-2.5 text-xs text-[#79D6A0] font-black uppercase tracking-wider drop-shadow-[0_0_8px_rgba(121,214,160,0.5)] flex items-center">After</div>
             <div className="p-2.5 border-l border-white/10">
               <div className="text-[12px] text-white font-black">{study.newRole}</div>
-              <div className="text-[9px] text-[#00FFA3] font-black uppercase tracking-widest mt-0.5">@ {study.newCompany}</div>
+              <div className="text-[9px] text-[#79D6A0] font-black uppercase tracking-widest mt-0.5">@ {study.newCompany}</div>
             </div>
-            <div className="p-2.5 border-l border-white/10 text-right text-[14px] text-[#00FFA3] font-black drop-shadow-[0_0_8px_rgba(0,255,163,0.5)] flex items-center justify-end">{study.newSalary}</div>
+            <div className="p-2.5 border-l border-white/10 text-right text-[14px] text-[#79D6A0] font-black drop-shadow-[0_0_8px_rgba(121,214,160,0.5)] flex items-center justify-end">{study.newSalary}</div>
           </div>
         </div>
 
         <div className="mt-auto relative z-10">
-          <div className="bg-white/5 border border-white/10 border-l-2 border-l-[#00FFA3] rounded-lg p-4 relative transition-all duration-500 group-hover:bg-white/10 group-hover:border-white/20 group-hover:border-l-[#00FFA3] group-hover:shadow-[0_0_15px_rgba(0,255,163,0.1)]">
+          <div className="bg-white/5 border border-white/10 border-l-2 border-l-[#79D6A0] rounded-lg p-4 relative transition-all duration-500 group-hover:bg-white/10 group-hover:border-white/20 group-hover:border-l-[#79D6A0] group-hover:shadow-[0_0_15px_rgba(121,214,160,0.1)]">
             <p className="text-gray-300 text-[11px] font-medium leading-relaxed">
-              <span className="text-[#00FFA3] font-serif text-lg mr-1 italic">&quot;</span>
+              <span className="text-[#79D6A0] font-serif text-lg mr-1 italic">&quot;</span>
               {study.quote}
             </p>
           </div>
@@ -398,10 +398,10 @@ const LandingCaseStudies = () => {
       <div className="max-w-[1200px] mx-auto px-6 mb-16">
         <div className="flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="max-w-xl">
-            <span className="inline-block text-[10px] font-black tracking-[2.5px] uppercase text-[#00FFA3] border border-[#00FFA3]/30 bg-[#00FFA3]/10 px-4 py-1.5 rounded-full mb-5 shadow-[0_0_15px_rgba(0,255,163,0.15)]">
+            <span className="inline-block text-[10px] font-black tracking-[2.5px] uppercase text-[#79D6A0] border border-[#79D6A0]/30 bg-[#79D6A0]/10 px-4 py-1.5 rounded-full mb-5 shadow-[0_0_15px_rgba(121,214,160,0.15)]">
               Student Outcomes
             </span>
-            <h2 className="lp-font-outfit text-[#111111] font-extrabold text-4xl md:text-5xl tracking-tight">
+            <h2 className="lp-font-outfit text-[#101713] font-extrabold text-4xl md:text-5xl tracking-tight">
               Don't trust the promise. <br/>Trust the data.
             </h2>
           </div>

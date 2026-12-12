@@ -10,8 +10,8 @@ const LandingWhyAtorax = () => {
       desc: "Forget basic CRUD apps. You'll architect microservices, build RAG pipelines, and integrate GenAI — exactly how top engineering teams operate.",
       colSpan: "md:col-span-2",
       delay: 0.1,
-      glowColor: "from-[#00FFA3]/20 to-emerald-500/10",
-      iconColor: "text-[#00FFA3]"
+      glowColor: "from-[#79D6A0]/20 to-emerald-500/10",
+      iconColor: "text-[#79D6A0]"
     },
     {
       title: "1:1 FAANG Mentorship",
@@ -19,7 +19,7 @@ const LandingWhyAtorax = () => {
       desc: "No TAs. Direct guidance from Senior Engineers at Microsoft, Amazon, and Google.",
       colSpan: "md:col-span-1",
       delay: 0.2,
-      glowColor: "from-blue-500/20 to-cyan-500/10",
+      glowColor: "from-[#173D2B]/30 to-[#79D6A0]/10",
       iconColor: "text-blue-400"
     },
     {
@@ -28,7 +28,7 @@ const LandingWhyAtorax = () => {
       desc: "Bypass the resume black hole with direct internal referrals to top product companies.",
       colSpan: "md:col-span-1",
       delay: 0.3,
-      glowColor: "from-purple-500/20 to-fuchsia-500/10",
+      glowColor: "from-[#173D2B]/30 to-[#79D6A0]/10",
       iconColor: "text-purple-400"
     },
     {
@@ -61,10 +61,10 @@ const LandingWhyAtorax = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden py-28 bg-[#020202] border-t border-white/5">
+    <section className="relative overflow-hidden py-28 bg-[#101713] border-t border-white/5">
       
       {/* Background ambient glows */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-[#00FFA3]/10 via-blue-500/5 to-transparent rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-[#79D6A0]/10 via-blue-500/5 to-transparent rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
 
       {/* Cyber Grid Background */}
@@ -75,8 +75,8 @@ const LandingWhyAtorax = () => {
       <div className="relative z-10 max-w-[1200px] mx-auto px-6">
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center relative mb-6">
-            <div className="absolute inset-0 bg-[#00FFA3]/20 blur-lg rounded-full animate-pulse" />
-            <span className="relative inline-flex items-center gap-2 text-[11px] font-black tracking-[0.2em] uppercase text-[#00FFA3] border border-[#00FFA3]/30 bg-[#0a0a0a] px-6 py-2 rounded-full shadow-[0_0_20px_rgba(0,255,163,0.15)]">
+            <div className="absolute inset-0 bg-[#79D6A0]/20 blur-lg rounded-full animate-pulse" />
+            <span className="relative inline-flex items-center gap-2 text-[11px] font-black tracking-[0.2em] uppercase text-[#79D6A0] border border-[#79D6A0]/30 bg-[#101713] px-6 py-2 rounded-full shadow-[0_0_20px_rgba(121,214,160,0.15)]">
               The Atorax Advantage
             </span>
           </div>
@@ -108,7 +108,7 @@ const LandingWhyAtorax = () => {
               {/* Physical Glass Edge Light */}
               <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               
-              <div className={`relative z-10 w-14 h-14 rounded-2xl bg-[#050505] shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] border border-white/10 flex items-center justify-center mb-6 text-gray-500 group-hover:border-white/20 group-hover:${item.iconColor} transition-all duration-700`}>
+              <div className={`relative z-10 w-14 h-14 rounded-2xl bg-[#101713] shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] border border-white/10 flex items-center justify-center mb-6 text-gray-500 group-hover:border-white/20 group-hover:${item.iconColor} transition-all duration-700`}>
                 {item.icon}
                 {/* Icon Inner Glow */}
                 <div className="absolute inset-0 blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-700 bg-current pointer-events-none" />

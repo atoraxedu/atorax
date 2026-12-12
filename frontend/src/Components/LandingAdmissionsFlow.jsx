@@ -10,9 +10,9 @@ const LandingAdmissionsFlow = () => {
       title: "Profile Screening",
       desc: "Submit a short application. We review your current role, technical background, and career goals to confirm our curriculum is a strong match for your trajectory.",
       time: "Takes 2 minutes",
-      glowColor: "group-hover:from-purple-500/20 group-hover:to-fuchsia-500/20",
+      glowColor: "group-hover:from-[#173D2B]/30 group-hover:to-[#79D6A0]/20",
       iconGlow: "text-fuchsia-400",
-      numberColor: "from-purple-500 to-fuchsia-500"
+      numberColor: "from-[#173D2B] to-[#79D6A0]"
     },
     {
       icon: <PhoneCall size={28} />,
@@ -20,9 +20,9 @@ const LandingAdmissionsFlow = () => {
       title: "Fitment Call",
       desc: "A focused 30-minute 1:1 call with our admissions team. We assess your commitment level, technical baseline, and program readiness — not your current skill level.",
       time: "15-minute call",
-      glowColor: "group-hover:from-blue-500/20 group-hover:to-cyan-500/20",
+      glowColor: "group-hover:from-[#173D2B]/30 group-hover:to-[#79D6A0]/20",
       iconGlow: "text-cyan-400",
-      numberColor: "from-blue-500 to-cyan-500"
+      numberColor: "from-[#173D2B] to-[#79D6A0]"
     },
     {
       icon: <GraduationCap size={28} />,
@@ -37,7 +37,7 @@ const LandingAdmissionsFlow = () => {
   ];
 
   return (
-    <section className="py-32 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+    <section className="py-32 bg-[#101713] border-t border-white/5 relative overflow-hidden">
       
       {/* Cinematic TV Noise Texture Overlay */}
       <div className="absolute inset-0 opacity-[0.025] pointer-events-none mix-blend-screen z-0" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat' }} />
@@ -80,7 +80,7 @@ const LandingAdmissionsFlow = () => {
               <div className={`absolute -inset-1 bg-gradient-to-br ${step.glowColor} rounded-[2.5rem] opacity-0 group-hover:opacity-100 blur-2xl transition-all duration-700`} />
               
               {/* Inner Card */}
-              <div className="relative h-full bg-[#080808]/80 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] p-10 overflow-hidden flex flex-col items-center text-center transform group-hover:-translate-y-2 group-hover:border-white/20 transition-all duration-500 shadow-2xl group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+              <div className="relative h-full bg-[#101713]/80 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] p-10 overflow-hidden flex flex-col items-center text-center transform group-hover:-translate-y-2 group-hover:border-white/20 transition-all duration-500 shadow-2xl group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 
                 {/* Inner Top Lighting Beam */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />

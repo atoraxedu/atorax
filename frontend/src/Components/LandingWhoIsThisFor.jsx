@@ -21,10 +21,10 @@ const LandingWhoIsThisFor = () => {
     <section className="py-28 bg-[#FAFAFA] border-t border-gray-100">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="text-center mb-16">
-          <span className="inline-block text-[10px] font-bold tracking-[2.5px] uppercase text-[#111111] border border-gray-300 bg-white px-4 py-1.5 rounded-full mb-5">
+          <span className="inline-block text-[10px] font-bold tracking-[2.5px] uppercase text-[#101713] border border-gray-300 bg-white px-4 py-1.5 rounded-full mb-5">
             Selective Admission
           </span>
-          <h2 className="lp-font-outfit text-[#111111] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
+          <h2 className="lp-font-outfit text-[#101713] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
             Who we accept — and who we don't.
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed font-light">
@@ -46,7 +46,7 @@ const LandingWhoIsThisFor = () => {
               <div className="w-10 h-10 rounded-xl bg-[#aeb544]/10 border border-[#aeb544]/20 flex items-center justify-center">
                 <CheckCircle2 size={20} className="text-[#969d35]" />
               </div>
-              <h3 className="text-xl font-bold text-[#111111]">This IS for you if…</h3>
+              <h3 className="text-xl font-bold text-[#101713]">This IS for you if…</h3>
             </div>
             <div className="space-y-5">
               {goodFit.map((item, idx) => (
@@ -71,7 +71,7 @@ const LandingWhoIsThisFor = () => {
               <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center">
                 <XCircle size={20} className="text-red-400" />
               </div>
-              <h3 className="text-xl font-bold text-[#111111]">This is NOT for you if…</h3>
+              <h3 className="text-xl font-bold text-[#101713]">This is NOT for you if…</h3>
             </div>
             <div className="space-y-5">
               {badFit.map((item, idx) => (

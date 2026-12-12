@@ -30,10 +30,10 @@ const LandingPlacementProcess = () => {
     <section className="py-28 bg-[#FAFAFA] border-t border-gray-100">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="text-center mb-24">
-          <span className="inline-block text-[10px] font-black tracking-[2.5px] uppercase text-[#00FFA3] border border-[#00FFA3]/30 bg-[#00FFA3]/10 px-4 py-1.5 rounded-full mb-5 shadow-[0_0_15px_rgba(0,255,163,0.15)]">
+          <span className="inline-block text-[10px] font-black tracking-[2.5px] uppercase text-[#79D6A0] border border-[#79D6A0]/30 bg-[#79D6A0]/10 px-4 py-1.5 rounded-full mb-5 shadow-[0_0_15px_rgba(121,214,160,0.15)]">
             Placement Support
           </span>
-          <h2 className="lp-font-outfit text-[#111111] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
+          <h2 className="lp-font-outfit text-[#101713] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
             How we get you hired.
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed font-light">
@@ -53,17 +53,17 @@ const LandingPlacementProcess = () => {
             >
               <div className="relative mb-6">
                 {/* Glowing Neon Aura */}
-                <div className="absolute inset-0 bg-[#00FFA3]/30 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-[#79D6A0]/30 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
-                <div className="w-[72px] h-[72px] rounded-2xl bg-[#0a0a0a] border border-white/10 flex items-center justify-center text-[#00FFA3] relative z-10 group-hover:border-[#00FFA3]/50 group-hover:shadow-[0_0_25px_rgba(0,255,163,0.3)] transition-all duration-300 transform group-hover:-translate-y-1">
+                <div className="w-[72px] h-[72px] rounded-2xl bg-[#101713] border border-white/10 flex items-center justify-center text-[#79D6A0] relative z-10 group-hover:border-[#79D6A0]/50 group-hover:shadow-[0_0_25px_rgba(121,214,160,0.3)] transition-all duration-300 transform group-hover:-translate-y-1">
                   {step.icon}
                 </div>
                 
-                <div className="absolute -top-2 -right-2 w-7 h-7 rounded-lg bg-[#00FFA3] text-black text-xs font-black flex items-center justify-center shadow-[0_0_10px_rgba(0,255,163,0.6)] z-20 transform group-hover:rotate-12 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 w-7 h-7 rounded-lg bg-[#79D6A0] text-black text-xs font-black flex items-center justify-center shadow-[0_0_10px_rgba(121,214,160,0.6)] z-20 transform group-hover:rotate-12 transition-all duration-300">
                   {idx + 1}
                 </div>
               </div>
-              <h3 className="font-black text-[#111111] text-[17px] mb-3 tracking-tight transition-colors">{step.title}</h3>
+              <h3 className="font-black text-[#101713] text-[17px] mb-3 tracking-tight transition-colors">{step.title}</h3>
               <p className="text-gray-500 font-medium text-sm leading-relaxed">{step.description}</p>
             </motion.div>
           ))}
@@ -72,9 +72,9 @@ const LandingPlacementProcess = () => {
         {/* Boundary Setting & Proof Box - Hacker Aesthetic */}
         <div className="relative group max-w-[1100px] mx-auto">
           {/* Cyber glow behind the whole box */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-[#00FFA3]/40 via-blue-500/40 to-[#00FFA3]/40 rounded-[2rem] opacity-0 group-hover:opacity-100 blur-2xl transition-all duration-700" />
+          <div className="absolute -inset-1 bg-gradient-to-r from-[#79D6A0]/40 via-blue-500/40 to-[#79D6A0]/40 rounded-[2rem] opacity-0 group-hover:opacity-100 blur-2xl transition-all duration-700" />
           
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-[32px] p-8 md:p-14 shadow-2xl relative z-10 overflow-hidden">
+          <div className="bg-[#101713] border border-white/10 rounded-[32px] p-8 md:p-14 shadow-2xl relative z-10 overflow-hidden">
             {/* Cyber Grid Overlay */}
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
               style={{ backgroundImage: 'linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)', backgroundSize: '30px 30px' }} 
@@ -93,11 +93,11 @@ const LandingPlacementProcess = () => {
                     <span>We do <strong className="text-white">not</strong> guarantee jobs to students who skip capstone projects.</span>
                   </li>
                   <li className="flex gap-4 text-gray-300 text-[15px] font-medium leading-relaxed">
-                    <span className="text-[#00FFA3] font-black text-xl mt-0.5 flex-shrink-0 drop-shadow-[0_0_12px_rgba(0,255,163,0.8)]">✓</span>
+                    <span className="text-[#79D6A0] font-black text-xl mt-0.5 flex-shrink-0 drop-shadow-[0_0_12px_rgba(121,214,160,0.8)]">✓</span>
                     <span>We <strong className="text-white">do</strong> guarantee interview calls at top product companies for eligible graduates.</span>
                   </li>
                   <li className="flex gap-4 text-gray-300 text-[15px] font-medium leading-relaxed">
-                    <span className="text-[#00FFA3] font-black text-xl mt-0.5 flex-shrink-0 drop-shadow-[0_0_12px_rgba(0,255,163,0.8)]">✓</span>
+                    <span className="text-[#79D6A0] font-black text-xl mt-0.5 flex-shrink-0 drop-shadow-[0_0_12px_rgba(121,214,160,0.8)]">✓</span>
                     <span>We <strong className="text-white">do</strong> provide unlimited mock interviews until you feel confident.</span>
                   </li>
                 </ul>
@@ -108,19 +108,19 @@ const LandingPlacementProcess = () => {
                 <div className="grid grid-cols-2 gap-x-8 gap-y-12">
                   <div>
                     <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 mb-3">82%</div>
-                    <div className="text-[10px] font-black text-[#00FFA3] uppercase tracking-widest">Placed within 120 days</div>
+                    <div className="text-[10px] font-black text-[#79D6A0] uppercase tracking-widest">Placed within 120 days</div>
                   </div>
                   <div>
-                    <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00FFA3] to-emerald-300 mb-3">24L</div>
-                    <div className="text-[10px] font-black text-[#00FFA3] uppercase tracking-widest">Median salary (2–5 yrs exp.)</div>
+                    <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#79D6A0] to-emerald-300 mb-3">24L</div>
+                    <div className="text-[10px] font-black text-[#79D6A0] uppercase tracking-widest">Median salary (2–5 yrs exp.)</div>
                   </div>
                   <div>
                     <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 mb-3">350%</div>
-                    <div className="text-[10px] font-black text-[#00FFA3] uppercase tracking-widest">Average salary hike</div>
+                    <div className="text-[10px] font-black text-[#79D6A0] uppercase tracking-widest">Average salary hike</div>
                   </div>
                   <div>
-                    <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00FFA3] to-emerald-300 mb-3">500+</div>
-                    <div className="text-[10px] font-black text-[#00FFA3] uppercase tracking-widest">Hiring partners</div>
+                    <div className="text-4xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#79D6A0] to-emerald-300 mb-3">500+</div>
+                    <div className="text-[10px] font-black text-[#79D6A0] uppercase tracking-widest">Hiring partners</div>
                   </div>
                 </div>
               </div>

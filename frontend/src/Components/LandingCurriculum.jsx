@@ -70,10 +70,10 @@ const LandingCurriculum = () => {
     <section className="py-28 bg-[#FAFAFA] border-t border-gray-100">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="text-center mb-16">
-          <span className="inline-block text-[10px] font-bold tracking-[2.5px] uppercase text-[#0F7B53] border border-[#0F7B53]/20 bg-[#0F7B53]/5 px-4 py-1.5 rounded-full mb-5">
+          <span className="inline-block text-[10px] font-bold tracking-[2.5px] uppercase text-[#173D2B] border border-[#173D2B]/20 bg-[#173D2B]/5 px-4 py-1.5 rounded-full mb-5">
             Curriculum Breakdown
           </span>
-          <h2 className="lp-font-outfit text-[#111111] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
+          <h2 className="lp-font-outfit text-[#101713] font-extrabold text-4xl md:text-5xl mb-4 tracking-tight">
             Learn what top tech companies actually use.
           </h2>
           <p className="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed font-light">
@@ -139,10 +139,10 @@ const LandingCurriculum = () => {
                       </div>
                       {/* Right: Key Outcomes */}
                       <div className="flex flex-col flex-1">
-                        <div className="p-4 bg-[#111111] text-[10px] font-bold tracking-widest text-white/50 uppercase border-b border-white/10">
+                        <div className="p-4 bg-[#101713] text-[10px] font-bold tracking-widest text-white/50 uppercase border-b border-white/10">
                           Key Outcomes
                         </div>
-                        <div className="p-5 bg-[#111111] flex flex-col gap-3">
+                        <div className="p-5 bg-[#101713] flex flex-col gap-3">
                           {curriculum[activePhase].outcomes.map((outcome, idx) => (
                             <div key={idx} className="flex items-start gap-3">
                               <div className="w-1.5 h-1.5 rounded-full bg-[#1A8352] mt-1.5 flex-shrink-0 shadow-[0_0_8px_rgba(26,131,82,0.8)]" />
@@ -156,7 +156,7 @@ const LandingCurriculum = () => {
 
                   {curriculum[activePhase].capstone && (
                     <div className="mb-6 p-5 border border-[#1A8352]/20 bg-[#1A8352]/10 rounded-xl">
-                      <div className="text-[10px] font-bold text-[#209F70] uppercase tracking-wider mb-2">
+                      <div className="text-[10px] font-bold text-[#79D6A0] uppercase tracking-wider mb-2">
                         Capstone Project
                       </div>
                       <div className="font-bold text-white text-[15px] mb-1">{curriculum[activePhase].capstone.name}</div>

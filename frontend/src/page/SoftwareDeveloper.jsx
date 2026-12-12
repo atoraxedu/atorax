@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ChevronDown, CheckCircle2, TerminalSquare, BrainCircuit,
   ArrowRight, MonitorPlay, CalendarDays, BarChart3, FileSearch,
   Building2, BadgeCheck, UserCheck, TrendingUp, HeartPulse, Users,
-  DollarSign, GraduationCap, Code, Layers, Briefcase, Landmark
+  DollarSign, GraduationCap, Code, Layers, Briefcase, Landmark, PhoneCall
 } from "lucide-react";
 import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
 import PremiumCurriculum from "../Components/PremiumCurriculum";
@@ -25,6 +25,113 @@ import "./SoftwareDeveloper.css"; // Static CSS to prevent blinking
 import cyberTechBg from "../assets/cyber_tech_bg.png";
 import cyberTechBg2 from "../assets/cyber_tech_bg_2.png";
 import cyberTechBg3 from "../assets/cyber_tech_bg_3.png";
+
+const DottedHeroGlobe = () => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 900;
+    const H = 560;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    // Generate dense concentric latitude-band dots with organic gaps (continent-like clusters)
+    const points = [];
+    const latSteps = 56;
+    for (let i = 1; i < latSteps; i++) {
+      const phi = (i / latSteps) * Math.PI;
+      const sinPhi = Math.sin(phi);
+      const cosPhi = Math.cos(phi);
+      const lonSteps = Math.max(18, Math.round(135 * sinPhi));
+      for (let j = 0; j < lonSteps; j++) {
+        const theta = (j / lonSteps) * Math.PI * 2;
+        // Deterministic wave mask to mimic continents & ocean gaps
+        const mask =
+          Math.sin(theta * 2.3 + phi * 1.9) * Math.cos(theta * 1.4 - phi * 2.2) +
+          0.45 * Math.sin(theta * 5.1 + phi * 3.7);
+        if (mask > -0.18) {
+          points.push({
+            x: sinPhi * Math.cos(theta),
+            y: cosPhi,
+            z: sinPhi * Math.sin(theta),
+            bright: mask > 0.25,
+          });
+        }
+      }
+    }
+
+    let angle = 0.6;
+    let rafId;
+    const tilt = 0.32;
+    const cosTilt = Math.cos(tilt);
+    const sinTilt = Math.sin(tilt);
+    const radius = 340;
+    const cx = W / 2;
+    const cy = H * 0.72;
+
+    const render = () => {
+      ctx.clearRect(0, 0, W, H);
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        // Rotate around Y axis
+        const x1 = p.x * cosA - p.z * sinA;
+        const z1 = p.x * sinA + p.z * cosA;
+        // Tilt around X axis
+        const y2 = p.y * cosTilt - z1 * sinTilt;
+        const z2 = p.y * sinTilt + z1 * cosTilt;
+
+        if (z2 < -0.15) continue;
+
+        const px = cx + x1 * radius;
+        const py = cy - y2 * radius;
+        if (py > H - 10) continue;
+
+        const depthAlpha = Math.max(0, Math.min(1, (z2 + 0.15) / 1.15));
+        const bottomFade = Math.max(0, Math.min(1, (H - py) / (H * 0.55)));
+        const alpha = depthAlpha * bottomFade * (p.bright ? 0.85 : 0.42);
+        if (alpha <= 0.02) continue;
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        ctx.fillRect(px, py, p.bright ? 1.5 : 1.1, p.bright ? 1.5 : 1.1);
+      }
+
+      angle += 0.0012;
+      rafId = requestAnimationFrame(render);
+    };
+
+    render();
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+    >
+      <canvas
+        ref={canvasRef}
+        className="w-[760px] sm:w-[940px] h-auto opacity-90 -translate-y-6"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 44%, transparent 28%, rgba(0,0,0,0.72) 68%, #000000 94%), linear-gradient(to bottom, transparent 55%, #000000 96%)",
+        }}
+      />
+    </div>
+  );
+};
 
 const heroImages = [cyberTechBg, cyberTechBg2, cyberTechBg3];
 
@@ -246,140 +353,127 @@ const SoftwareDeveloper = () => {
       {/* ============================================================
           1. HERO
           ============================================================ */}
-      <section id="overview" className="relative min-h-[100vh] flex flex-col items-center justify-center pt-32 pb-24 px-6 overflow-hidden bg-[#020408]">
+      <section
+        id="overview"
+        className="relative min-h-[92vh] flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden bg-[#000000]"
+      >
+        {/* 3D Dotted Particle Globe Background */}
+        <DottedHeroGlobe />
 
-        {/* 1. Full-Bleed Immersive Background */}
-        <div className="absolute inset-0 z-0">
-          {heroImages.map((img, idx) => (
-            <img
-              key={idx}
-              src={img}
-              alt={`Software Engineering ${idx + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover mix-blend-screen transition-opacity duration-[2000ms] ease-in-out ${heroImageIdx === idx ? "opacity-50" : "opacity-0"}`}
-            />
-          ))}
-
-          {/* Deep Vignette Mask */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,4,8,0.3)_0%,rgba(2,4,8,0.95)_100%)] pointer-events-none" />
-
-          {/* Intense Floating Orbs for 3D Depth */}
-          <div
-            className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-[#6366f1]/20 blur-[130px] rounded-full pointer-events-none mix-blend-screen animate-pulse"
-          />
-          <div
-            className="absolute bottom-[10%] right-[15%] w-[600px] h-[600px] bg-indigo-500/10 blur-[150px] rounded-full pointer-events-none mix-blend-screen animate-pulse"
-            style={{ animationDelay: '1s' }}
-          />
-        </div>
-
-        {/* 2. Floating God-Tier Hero Content */}
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto flex flex-col items-center text-center mt-[-8vh]">
-          {/* Premium Glass Badge */}
-          <div
-            className="mb-10 inline-flex items-center gap-3 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase border border-white/15 bg-white/[0.03] backdrop-blur-2xl text-gray-300 shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
+        {/* Centered Hero Content */}
+        <div className="relative z-10 w-full max-w-[1040px] mx-auto flex flex-col items-center text-center">
+          {/* Serif Eyebrow */}
+          <p
+            className="text-[22px] sm:text-[26px] text-[#00D2A8] mb-2 tracking-tight"
+            style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            <div className="relative flex items-center justify-center w-2 h-2">
-              <span className="absolute w-2 h-2 rounded-full bg-[#818cf8] opacity-100" />
-              <span className="absolute w-4 h-4 rounded-full bg-[#818cf8]/40 animate-ping" />
-            </div>
-            24-WEEKS COMPREHENSIVE SDE PROGRAM
-          </div>
+            AI-first
+          </p>
 
-          {/* Epic Metallic Typography */}
+          {/* Main Title */}
           <h1
-            className="font-black sd-font-outfit mb-8 leading-[1.05] tracking-tight max-w-5xl"
-            style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
+            className="font-bold text-[#8CC4FF] tracking-[-0.03em] leading-[1.08] mb-5"
+            style={{ fontSize: "clamp(36px, 5.4vw, 64px)" }}
           >
-            <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-200 to-gray-500 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] pb-2">
-              Become the Developer Who Builds
-            </span>
-            <span className="relative inline-block mt-2">
-              <span className="absolute inset-0 bg-[#6366f1]/30 blur-[80px] animate-pulse"></span>
-              <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-[#a5b4fc] via-[#6366f1] to-[#3730a3] drop-shadow-[0_0_60px_rgba(99,102,241,0.8)]">
-                The Future
-              </span>
-            </span>
+            Software Developer with AI
           </h1>
 
           {/* Subtitle */}
-          <p
-            className="text-lg md:text-[22px] text-gray-400 mb-16 max-w-3xl leading-relaxed font-medium px-4 drop-shadow-lg"
-          >
-            Master full-stack development, cloud-native architecture, and system design in this intensive 24-WEEKS software engineering program.
+          <p className="text-[14.5px] sm:text-[16px] text-zinc-300 max-w-[680px] leading-[1.65] font-normal mb-14 px-2">
+            Master full-stack development, cloud-native architecture, and system design in a{" "}
+            <strong className="text-white font-semibold">24-week</strong> online program. Join live classes, work on production projects, and get mentorship from Senior Engineers.
           </p>
 
-          {/* Hyper-Premium Interactive Elements */}
-          <div className="flex flex-col items-center gap-12 px-4">
-            <div className="flex flex-wrap justify-center gap-6">
-
-              {/* Spinning Conic Gradient Button */}
-              <div className="relative group rounded-full p-[2px] overflow-hidden shadow-[0_0_40px_rgba(99,102,241,0.4)] hover:shadow-[0_0_60px_rgba(99,102,241,0.7)] transition-shadow duration-500">
-                <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_0_240deg,rgba(99,102,241,1)_360deg)] animate-[spin_3s_linear_infinite] opacity-100" />
-                <div className="absolute inset-0 bg-[#6366f1]/20 backdrop-blur-md" />
-                <div className="relative">
-                  <ApplyNowButton
-                    courseValue="Software Developer"
-                    className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
-                    label="Apply Now"
-                  />
-                </div>
-              </div>
-
-              {/* Glass Outline Button */}
-              <button
-                onClick={() => setShowPopup(true)}
-                className="px-12 py-5 text-[16px] font-black tracking-wide rounded-full border border-white/20 bg-white/5 backdrop-blur-2xl text-gray-200 hover:bg-white/15 hover:border-white/40 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+          {/* 4-Column Stats Row with Slanted Dividers */}
+          <div className="w-full max-w-[880px] grid grid-cols-2 md:flex md:items-center md:justify-between gap-y-8 gap-x-6 mb-14 text-left">
+            <div className="px-2">
+              <div
+                className="text-[22px] sm:text-[26px] text-white leading-tight mb-1"
+                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
               >
-                View Curriculum
-              </button>
+                120+ Hours
+              </div>
+              <p className="text-[12px] text-zinc-400 leading-snug m-0">
+                Live Engineering
+                <br />
+                Classes
+              </p>
             </div>
 
-            {/* Ultra-Compact Green Placement Banner */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.6 }}
-              className="mt-6 mx-auto w-fit bg-[#091C11] rounded-[16px] py-3 px-8 md:px-14 flex flex-col md:flex-row items-center gap-8 md:gap-20 shadow-2xl border border-[#144A2D]"
+            <span className="hidden md:inline-block text-zinc-700 text-4xl font-extralight select-none">
+              /
+            </span>
+
+            <div className="px-2">
+              <div
+                className="text-[22px] sm:text-[26px] text-white leading-tight mb-1"
+                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              >
+                24 Weeks
+              </div>
+              <p className="text-[12px] text-zinc-400 leading-snug m-0">
+                Program
+                <br />
+                Duration
+              </p>
+            </div>
+
+            <span className="hidden md:inline-block text-zinc-700 text-4xl font-extralight select-none">
+              /
+            </span>
+
+            <div className="px-2">
+              <div
+                className="text-[22px] sm:text-[26px] text-white leading-tight mb-1"
+                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              >
+                Mentorship
+              </div>
+              <p className="text-[12px] text-zinc-400 leading-snug m-0">
+                With Senior
+                <br />
+                Engineers
+              </p>
+            </div>
+
+            <span className="hidden md:inline-block text-zinc-700 text-4xl font-extralight select-none">
+              /
+            </span>
+
+            <div className="px-2">
+              <div
+                className="text-[22px] sm:text-[26px] text-white leading-tight mb-1"
+                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              >
+                Career Support
+              </div>
+              <p className="text-[12px] text-zinc-400 leading-snug m-0">
+                1-Year Interview Support &amp;
+                <br />
+                access to exclusive Openings
+              </p>
+            </div>
+          </div>
+
+          {/* 2 CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <ApplyNowButton
+              courseValue="Software Developer"
+              className="!w-full sm:!w-auto !px-7 !py-3.5 !rounded-[6px] !bg-[#0070F3] hover:!bg-[#0060D6] !text-white !text-[14px] !font-medium !inline-flex !items-center !justify-center !gap-2 !transition-colors !shadow-none"
+              label={
+                <span className="inline-flex items-center gap-2">
+                  Apply Now <ArrowRight size={15} />
+                </span>
+              }
+            />
+
+            <button
+              type="button"
+              onClick={() => setShowPopup(true)}
+              className="w-full sm:w-auto px-7 py-3.5 rounded-[6px] border border-[#2563EB]/70 bg-transparent hover:bg-[#2563EB]/10 text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              {/* Placements */}
-              <div className="flex items-center gap-3 text-left">
-                <div className="w-10 h-10 rounded-lg bg-[#12764F] flex items-center justify-center shadow-inner shrink-0">
-                  <Briefcase className="text-white" size={18} strokeWidth={2.5} />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <p className="text-emerald-50/70 text-[10px] font-bold mb-0.5">Placements</p>
-                  <p className="text-white text-[20px] font-bold leading-none">1100+</p>
-                </div>
-              </div>
-
-              {/* Separator */}
-              <div className="hidden md:block w-px h-10 bg-white/10"></div>
-
-              {/* Salary Hike */}
-              <div className="flex items-center gap-3 text-left">
-                <div className="w-10 h-10 rounded-lg bg-[#12764F] flex items-center justify-center shadow-inner shrink-0">
-                  <TrendingUp className="text-white" size={18} strokeWidth={2.5} />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <p className="text-emerald-50/70 text-[10px] font-bold mb-0.5">Salary Hike</p>
-                  <p className="text-white text-[18px] font-bold leading-[1.1]">Upto <br /> 350%</p>
-                </div>
-              </div>
-
-              {/* Separator */}
-              <div className="hidden md:block w-px h-10 bg-white/10"></div>
-
-              {/* ROI */}
-              <div className="flex items-center gap-3 text-left">
-                <div className="w-10 h-10 rounded-lg bg-[#12764F] flex items-center justify-center shadow-inner shrink-0">
-                  <Landmark className="text-white" size={18} strokeWidth={2.5} />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <p className="text-emerald-50/70 text-[10px] font-bold mb-0.5">ROI on Course</p>
-                  <p className="text-white text-[20px] font-bold leading-none">10x to 20X</p>
-                </div>
-              </div>
-            </motion.div>
+              Connect 1:1 with Mentors <PhoneCall size={14} />
+            </button>
           </div>
         </div>
       </section>
