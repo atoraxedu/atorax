@@ -10,26 +10,56 @@ import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
 import PaymentPlanWidget from "../Components/PaymentPlanWidget";
 import MeetYourMentors from "../Components/MeetYourMentors";
 import AuthorityMarquee from "../Components/AuthorityMarquee";
-import MarketLeaders from "../Components/MarketLeaders";
 import ProgramStatsBar from "../Components/ProgramStatsBar";
 import PremiumCurriculum from "../Components/PremiumCurriculum";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
 import cyberTechBg from "../assets/cyber_tech_bg.png";
 import cyberTechBg2 from "../assets/cyber_tech_bg_2.png";
 import cyberTechBg3 from "../assets/cyber_tech_bg_3.png";
+import { Helmet } from "react-helmet-async";
+import AgenticGenAISeoContent, { agenticSummaryRows } from "../Components/AgenticGenAISeoContent";
 import "./AgenticAndGenAI.css";
 
 const heroImages = [cyberTechBg, cyberTechBg2, cyberTechBg3];
 
 const trustStats = [
-  { value: "24 Weeks", label: "Duration" },
-  { value: "30 Interviews", label: "Interview Call Opportunities Guaranteed" },
-  // { value: "", label: "" },
-  { value: "60 Students", label: "Batch Size" },
-  { value: "5 Capstones", label: "Enterprise Projects" },
+  { value: "24 Weeks", label: "Duration (8–12 hrs/week)" },
+  { value: "Up to 30 Calls", label: "Curated Interview Opportunities*" },
+  { value: "60 Students", label: "Cohort Batch Size" },
+  { value: "5 Capstones", label: "Enterprise AI Projects" },
+];
 
+const agenticMentors = [
+  {
+    id: 1,
+    name: "Dr. Rhea Mukherjee",
+    role: "Principal AI & LLM Engineer",
+    company: "NovaMind Labs",
+    bio: "Dr. Rhea Mukherjee brings 9+ years of experience building LLM applications, hybrid RAG retrieval pipelines, and production-grade AI workflows.",
+    rating: "4.9",
+    reviews: "Excellent reviews",
+    image: "/newimages/piece_87.png",
+  },
+  {
+    id: 2,
+    name: "Karthik Subramanian",
+    role: "Senior Data Scientist & MLOps Lead",
+    company: "Atorax",
+    bio: "Karthik specialises in vector search, model routing, and deploying scalable inference services with observability and cost controls.",
+    rating: "5.0",
+    reviews: "Top rated mentor",
+    image: "/newimages/piece_88.png",
+  },
+  {
+    id: 3,
+    name: "Siddharth Menon",
+    role: "Agentic Systems Architect",
+    company: "ScaleOps AI",
+    bio: "Siddharth architects multi-agent CrewAI and LangGraph systems with human-in-the-loop guardrails, guiding learners through all 5 enterprise capstones.",
+    rating: "4.9",
+    reviews: "Highly recommended",
+    image: "/newimages/piece_89.png",
+  },
 ];
 
 /* ──────── DATA ──────── */
@@ -56,50 +86,50 @@ const CURRICULUM = [
   {
     id: "P0", tag: "Pre-course", dur: "Pre-recorded",
     title: "Software Engineering Foundations",
-    topics: ["Python & Programming Fundamentals", "API Design & Backend Basics", "Git Workflows & Collaboration", "Data Structures Refresher"],
-    project: "Async content available from Day 1 of enrollment — designed to bring all experience levels to the same baseline before live sessions begin."
+    topics: ["Python: Learn programming basics", "APIs: Understand backend basics", "Git: Track code and work in teams"],
+    project: "A Generative AI Course Online can start with the basics. These modules are pre-recorded."
   },
   {
     id: "P1", tag: "Foundation", dur: "Weeks 1–3",
     title: "AI Product Builder",
-    topics: ["LLM Engineering Architecture", "Prompt Design & Evaluation Pipelines", "Enterprise RAG Knowledge Systems", "Multi-model Routing & Response Scoring"],
-    project: "Enterprise Document Copilot — a production knowledge assistant with full audit logging, deployed on cloud infrastructure."
+    topics: ["LLM architecture: See how models work", "Prompt design: Write and test prompts", "Enterprise RAG: Retrieve facts from documents", "Model routing: Score and pick responses"],
+    project: "Project: A document copilot with retrieval and audit logging."
   },
   {
     id: "P2", tag: "Architecture", dur: "Weeks 4–6",
     title: "Enterprise Intelligence Architect",
-    topics: ["Hybrid Retrieval & GraphRAG", "Multi-source Knowledge Orchestration", "Decision Intelligence System Design", "Advanced Vector DB Engineering"],
-    project: "Executive Intelligence Dashboard — real-time business insight engine pulling from 5+ live data sources with AI-generated summaries."
+    topics: ["Hybrid retrieval: Use GraphRAG", "Knowledge flows: Connect many sources", "Vector databases: Store and search embeddings"],
+    project: "Project: An executive dashboard with AI summaries."
   },
   {
     id: "P3", tag: "Agentic AI", dur: "Weeks 7–10",
     title: "Autonomous Workflow Architect",
-    topics: ["Agentic System Design & Orchestration", "Multi-agent Collaboration (CrewAI, LangGraph)", "Memory-driven Workflows & State Management", "Human-in-the-loop Automation"],
-    project: "Sales Automation Agent — fully autonomous pipeline managing lead qualification, follow-up emails, and CRM updates, saving 40+ hours/week."
+    topics: ["Orchestration: Design agent workflows", "Frameworks: Use CrewAI and LangGraph", "Memory: Manage state", "Human review: Add approval steps"],
+    project: "Project: A sales agent for lead scoring and CRM updates."
   },
   {
     id: "P4", tag: "Infrastructure", dur: "Weeks 11–14",
     title: "AI Infrastructure Manager",
-    topics: ["AI Backend Services & Inference Serving", "Observability, Monitoring & SLA Management", "AI Cost Engineering & Model Routing", "Enterprise Multi-tenant Architecture"],
-    project: "Enterprise AI Governance Platform — real-time monitoring, cost-optimization engine, and compliance reporting dashboard."
+    topics: ["Backend: Serve model inference", "Observability: Track performance", "Cost: Route models wisely", "Architecture: Plan multi-tenant systems"],
+    project: "Project: A governance platform with cost reports."
   },
   {
     id: "P5", tag: "Capstone", dur: "Weeks 15–16",
     title: "Enterprise AI Platform Strategist",
-    topics: ["AI Platform Architecture Design", "SLA Engineering & Performance Benchmarking", "Full AI Operations — Mega Capstone", "Portfolio Review & Career Preparation"],
-    project: "AI Automation Platform — managing cross-department enterprise workflows for 500+ concurrent users with full observability."
+    topics: ["Platform design: Plan the architecture", "SLA engineering: Benchmark performance"],
+    project: "Project: An enterprise automation platform plan."
   },
   {
     id: "P6", tag: "Placement", dur: "Weeks 17–24",
-    title: "Placement & AI Interview Preparation",
+    title: "Placement and Interview Preparation",
     topics: [
-      "Advanced AI Engineering Problems (LLM Patterns, RAG Optimization, Agentic Workflows)",
-      "AI System Design Interview Prep (Vector DBs, Scalable Inference, Model Routing)",
-      "10+ Mock AI Technical & HR Interviews with Industry Experts",
-      "AI Portfolio Building, GitHub & LinkedIn Profile Optimization",
-      "Salary Negotiation Strategies & Direct AI Engineering Referrals"
+      "Solve advanced LLM, RAG and agent problems",
+      "Practise AI system design",
+      "Attend 10+ mock technical and HR interviews",
+      "Polish your GitHub, portfolio and LinkedIn",
+      "Practise salary talks and get referral support"
     ],
-    project: "Complete interview readiness and direct positioning for top-tier AI Engineer and GenAI Architect roles."
+    project: "A good Agentic AI Course Online includes interview prep. Hiring still depends on your skills."
   }
 ];
 
@@ -180,16 +210,16 @@ const TRACKS = [
 ];
 
 const FAQS = [
-  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — up to 30 real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
-  { q: "What happens if I don't clear the skill evaluation?", a: "You'll get clear, specific feedback on what to improve, so you know exactly what to work on before you re-attempt it." },
- 
-  { q: "Who is this program for?", a: "Software engineers, tech analysts, mid-level professionals, engineering managers, and tech leaders who want to build or lead AI systems. We have dedicated learning tracks for 0–2, 2–6, and 6+ years of experience." },
-  { q: "How many hours per week?", a: "8–12 hours per week — 4–6 hours of live weekend sessions (all recorded) plus 4–6 hours of self-paced project work. Designed to fit around a full-time job." },
-  { q: "What certifications will I earn?", a: "The Anthropic SDE Certification upon completion — an industry-recognised credential valued by top AI teams globally. You also earn phase-by-phase completion certificates." },
-  { q: "No prior AI/ML experience — can I join?", a: "Yes. Phase 0 gives you pre-recorded foundational content in Python and APIs. The main program starts from LLM basics and builds progressively. Your software engineering background is all you need." },
-  { q: "What does 'placement support' really mean?", a: "ATS-optimized resume building, LinkedIn & GitHub profile reviews, mock technical interviews by working engineers, referral pipelines into 200+ hiring partners, and 15+ curated interview opportunities per student." },
-  { q: "Is EMI truly interest-free?", a: "Yes — 0% interest, no processing fee, no hidden charges. EMI starts at ₹5,000/month. The fee covers everything: curriculum, all 5 projects, mentorship, certification, and placement support." },
-   { q: "Are these real, active job openings?", a: "Yes. We work directly with hiring partners on live mandates — not scraped or expired listings." },
+  { q: "1. Which Certification Is Best for GenAI?", a: "Pick one that covers models, RAG, safety and projects. The Generative AI Certification Course at Atorax covers these in 24 weeks." },
+  { q: "2. Can I Learn GenAI in 3 Months?", a: "You can learn the basics. A Generative AI Course Online needs more time for reliable apps." },
+  { q: "3. What Are the Top 5 AI Certifications?", a: "No single ranking fits everyone. Check each AI Certification Course Online for projects and assessment." },
+  { q: "4. Which AI Job Is Highly Paid?", a: "Roles like AI Engineer and Agentic AI Engineer can pay well. Check what Agentic AI Courses Online teach first." },
+  { q: "5. Is GenAI in Demand?", a: "Yes, many firms now use AI. Compare Agentic AI Online Courses by the skills employers ask for." },
+  { q: "6. Is a Generative AI Course Worth It?", a: "Yes, if it has projects and feedback. Judge each Generative AI Course Online by its capstones." },
+  { q: "7. Do I Need Coding Skills for Agentic AI?", a: "Yes, basic coding helps. Agents use APIs and data, so check any Agentic AI Course Online for prerequisites." },
+  { q: "8. What Is Covered in an Agentic AI Programme?", a: "It covers tool use, memory, retrieval and deployment. Good Agentic AI Training also covers testing." },
+  { q: "9. Is This Programme Only for Developers?", a: "No. It suits learners with programming skills. Compare Generative AI Courses by their entry rules." },
+  { q: "10. Does Atorax Guarantee a Job?", a: "No. Atorax lists interview calls, not offers. Read the placement terms before you enrol." },
 ];
 
 /* ──────── COMPONENT ──────── */
@@ -213,6 +243,18 @@ const AgenticAndGenAI = () => {
 
   return (
     <div className="ato-page">
+      <Helmet>
+        <title>Agentic AI and Generative AI Certification Course | Atorax 24-Week Program</title>
+        <meta
+          name="description"
+          content="Atorax offers a 24-week Generative AI Certification Course covering LLM engineering, RAG, agent workflows, and deployment with five enterprise projects and mentor support."
+        />
+        <meta
+          name="keywords"
+          content="Generative Ai Course Online, Agentic Ai Course Online, Generative AI Certification Course, Agentic Ai Training, Generative Ai Training, Ai Agent Development Course, Generative Ai and Agentic Ai Course, Ai Certification Course Online, Generative Ai Courses, Agentic Ai Online Courses, Agentic Ai Courses Online"
+        />
+        <link rel="canonical" href="https://www.atorax.com/AgenticAndGenAI" />
+      </Helmet>
 
       {/* ── FLOATING NAV ── */}
       <nav className="ato-floatnav hidden md:flex">
@@ -256,34 +298,38 @@ const AgenticAndGenAI = () => {
               <span className="absolute w-2 h-2 rounded-full bg-[#10b981] opacity-100" />
               <span className="absolute w-4 h-4 rounded-full bg-[#10b981]/40 animate-ping" />
             </div>
-            24-WEEKS AGENTIC AI PROGRAM
+            24-Week Generative AI &amp; Agentic AI Programme
           </div>
 
           {/* Epic Metallic Typography */}
           <h1
             className="font-black sd-font-outfit mb-8 leading-[1.05] tracking-tight max-w-5xl"
-            style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
+            style={{ fontSize: "clamp(38px, 6.2vw, 82px)" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-200 to-gray-500 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] pb-2">
-              Become a World-Class
+              Agentic AI and Generative AI
             </span>
             <span className="relative inline-block mt-2">
               <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-[#6ee7b7] via-[#10b981] to-[#047857] drop-shadow-[0_0_60px_rgba(16,185,129,0.8)]">
-                AI Engineer
+                Certification Course at Atorax
               </span>
             </span>
           </h1>
 
           {/* Subtitle */}
           <p
-            className="text-lg md:text-[22px] text-gray-400 mb-16 max-w-3xl leading-relaxed font-medium px-4 drop-shadow-lg"
+            className="text-base md:text-[20px] text-gray-300 mb-6 max-w-3xl leading-relaxed font-medium px-4 drop-shadow-lg"
           >
-            Build production-grade LLM applications, agentic systems, and enterprise AI infrastructure to <strong className="text-white">lead AI transformation.</strong>
+            Learn LLM engineering, RAG, agent workflows and deployment in a 24-week live online programme. Build five enterprise capstones with mentor reviews and structured interview preparation.
+          </p>
+
+          <p className="text-xs md:text-sm font-semibold text-emerald-300 tracking-wide mb-10 px-4">
+            From ₹20,000 to reserve &bull; ₹1,21,999 + 18% GST total &bull; 24 weeks &bull; 8–12 hrs/week &bull; Live online
           </p>
 
           {/* Hyper-Premium Interactive Elements */}
           <div className="flex flex-col items-center gap-12 px-4">
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
 
               {/* Spinning Conic Gradient Button */}
               <div className="relative group rounded-full p-[2px] overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.4)] hover:shadow-[0_0_60px_rgba(16,185,129,0.7)] transition-shadow duration-500">
@@ -292,7 +338,7 @@ const AgenticAndGenAI = () => {
                 <div className="relative">
                   <ApplyNowButton
                     courseValue="Agentic AI And Generative AI"
-                    className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
+                    className="!px-10 !py-4 !text-[15px] !rounded-full !bg-[#05070a]/90 hover:!bg-[#05070a]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now"
                   />
                 </div>
@@ -301,9 +347,17 @@ const AgenticAndGenAI = () => {
               {/* Glass Outline Button */}
               <button
                 onClick={() => document.getElementById("curriculum")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-                className="px-12 py-5 text-[16px] font-black tracking-wide rounded-full border border-white/20 bg-white/5 backdrop-blur-2xl text-gray-200 hover:bg-white/15 hover:border-white/40 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                className="px-8 py-4 text-[15px] font-black tracking-wide rounded-full border border-white/20 bg-white/5 backdrop-blur-2xl text-gray-200 hover:bg-white/15 hover:border-white/40 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer"
               >
                 View Curriculum
+              </button>
+
+              {/* Request a Callback */}
+              <button
+                onClick={apply}
+                className="px-8 py-4 text-[15px] font-black tracking-wide rounded-full border border-emerald-500/40 bg-emerald-500/10 backdrop-blur-2xl text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer"
+              >
+                Request a Callback
               </button>
             </div>
 
@@ -335,7 +389,7 @@ const AgenticAndGenAI = () => {
                 </div>
                 <div className="flex flex-col justify-center">
                   <p className="text-emerald-50/70 text-[10px] font-bold mb-0.5">Salary Hike</p>
-                  <p className="text-white text-[18px] font-bold leading-[1.1]">Upto <br /> 350%</p>
+                  <p className="text-white text-[18px] font-bold leading-[1.1]">Up to <br /> 350%*</p>
                 </div>
               </div>
 
@@ -610,25 +664,52 @@ const AgenticAndGenAI = () => {
         </div>
       </section>
 
-      {/* MENTORS + COMPANIES */}
-      <div style={{ borderTop: "1px solid var(--border)" }}><MeetYourMentors /></div>
-      <div style={{ borderTop: "1px solid var(--border)" }}><MarketLeaders /></div>
+      {/* MENTORS */}
+      <div style={{ borderTop: "1px solid var(--border)" }}><MeetYourMentors mentorsData={agenticMentors} /></div>
 
-      {/* SALARY GROWTH */}
-      <SalaryGrowth domain="AgenticAndGenAI" />
-
-      {/* CAREER OUTCOMES */}
-      <CareerOutcomes domain="AgenticAndGenAI" />
+      {/* SEO CONTENT SECTIONS */}
+      <AgenticGenAISeoContent onOpenModal={apply} />
 
       {/* ══════════════════════════════════════════
           PRICING
           ══════════════════════════════════════════ */}
       <section id="pricing" className="ato-sec bg-[#0b0b0f] border-t border-white/10" style={{ padding: '96px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="text-center mb-12">
-            <h2 className="ato-h2 text-white" style={{ marginBottom: 14, marginTop: 16 }}>Transparent pricing. Zero surprises.</h2>
-            <p className="ato-sub text-gray-400">Complete curriculum access, mentor reviews, and career support.</p>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-[#10b981]/15 text-[#10b981] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-4">
+              Programme Duration, Fees and Learning Support
+            </span>
+            <h2 className="ato-h2 text-white" style={{ marginBottom: 14, marginTop: 8 }}>Transparent pricing. Zero surprises.</h2>
+            <p className="ato-sub text-gray-400">Atorax lists a 24-week programme. Check every detail before you enrol.</p>
           </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#020408] max-w-4xl mx-auto mb-8">
+            <table className="w-full table-fixed text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03]">
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#10b981]">
+                    Detail
+                  </th>
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#10b981]">
+                    Information
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {agenticSummaryRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="w-1/2 py-4 px-6 font-bold text-white">{row.label}</td>
+                    <td className="w-1/2 py-4 px-6 text-gray-300">{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-center text-sm text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+            When choosing an AI Certification Course Online, ask how interview calls are shared. Full payment and instalments are listed. Confirm refund and eligibility terms first. Ask about batch timings and mentor access too. Compare Agentic AI Courses Online by batch size and recordings.
+          </p>
+
           <PaymentPlanWidget basePrice={121999} durationMonths={6} courseName="Agentic AI And Generative AI" themeColor="#7c3aed" bookingAmount={20000} />
         </div>
       </section>
@@ -644,11 +725,16 @@ const AgenticAndGenAI = () => {
           </div>
           <div style={{ background: "var(--bg-white)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.02)" }}>
             {FAQS.map((f, i) => (
-              <div key={i} className="ato-faq-row" onClick={() => setFaq(faq === i ? null : i)}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, padding: "22px 28px", cursor: "pointer" }}>
+              <div key={i} className="ato-faq-row">
+                <button
+                  type="button"
+                  aria-expanded={faq === i}
+                  onClick={() => setFaq(faq === i ? null : i)}
+                  style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, padding: "22px 28px", cursor: "pointer" }}
+                >
                   <h4 style={{ fontSize: 16, fontWeight: 600, color: "var(--txt-main)", margin: 0 }}>{f.q}</h4>
                   <ChevronDown size={20} color={faq === i ? "var(--green)" : "var(--txt-light)"} style={{ flexShrink: 0, transform: faq === i ? "rotate(180deg)" : "none", transition: "transform 0.28s" }} />
-                </div>
+                </button>
                 <AnimatePresence>
                   {faq === i && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} style={{ overflow: "hidden" }}>
@@ -673,21 +759,57 @@ const AgenticAndGenAI = () => {
             WHERE THE HUNGRY BUILD WHAT'S NEXT.
           </div>
           <h2 className="ato-h1" style={{ color: "#ffffff", marginBottom: 20 }}>
-            Your Next 30 Interviews Calls{" "}
-            <span style={{ color: "#10b981" }}>
-              Guaranteed.*
-            </span>
+            Start Your Generative AI Certification Course Journey with Atorax
           </h2>
-          <p style={{ fontSize: 18, color: "#94a3b8", marginBottom: 40, lineHeight: 1.75, maxWidth: 520, margin: "0 auto 40px" }}>
-            Skip the endless applications. Get direct access to 500+ hiring partners and accelerate your path to your next career opportunity.
+          <p style={{ fontSize: 18, color: "#94a3b8", marginBottom: 40, lineHeight: 1.75, maxWidth: 620, margin: "0 auto 40px" }}>
+            Build LLM apps, connect data sources and design safe agent workflows. Review the curriculum, fee and eligibility before you apply. Start your Generative AI Certification Course today.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <button onClick={apply} className="ato-btn-p" style={{ fontSize: 17, padding: "18px 46px" }}>Apply Now <ArrowRight size={20} /></button>
-            <button onClick={apply} style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.05)", color: "white", fontSize: 17, fontWeight: 600, padding: "18px 46px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap", marginBottom: 28 }}>
+            <button onClick={apply} className="ato-btn-p" style={{ fontSize: 16, padding: "16px 36px" }}>Apply Now <ArrowRight size={18} /></button>
+            <button onClick={apply} style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "rgba(16,185,129,0.12)", color: "#6ee7b7", fontSize: 16, fontWeight: 600, padding: "16px 32px", borderRadius: 8, border: "1px solid rgba(16,185,129,0.4)", cursor: "pointer" }}>
+              Request a Callback
+            </button>
+            <button onClick={apply} style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "rgba(255,255,255,0.05)", color: "white", fontSize: 16, fontWeight: 600, padding: "16px 32px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}>
               Download Brochure
             </button>
           </div>
-          <p style={{ fontSize: 13, color: "#64748b", marginTop: 20, fontWeight: 500 }}>No application fee · Limited to 60 seats per cohort · Results in 48 hours</p>
+          <div className="flex flex-wrap justify-center items-center gap-5 text-sm text-gray-400">
+            <a
+              href="https://api.whatsapp.com/send/?phone=919686398362&text=Hi+Atorax%2C+I+have+questions+regarding+the+program&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 font-bold hover:underline"
+            >
+              WhatsApp Enquiries
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.facebook.com/people/AtoraX/61589077190793/?mibextid=wwXIfr&rdid=tp7oeVDBcZCUJrmk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18zArK79ac%2F%3Fmibextid%3DwwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Facebook
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.instagram.com/atorax_?vrfl=MWVpOG95NXR3NW9iMQ%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Instagram
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.linkedin.com/company/atorax/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
       </section>
 

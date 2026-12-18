@@ -9,15 +9,13 @@ import {
 import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
 import PremiumCurriculum from "../Components/PremiumCurriculum";
 import ProgramStatsBar from "../Components/ProgramStatsBar";
-import TopOnePercent from "../Components/TopOnePercent";
 import Certification from "./AdvanceCourse/Components/Certification";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
-import MarketLeaders from "../Components/MarketLeaders";
 import MeetYourMentors from "../Components/MeetYourMentors";
 import AuthorityMarquee from "../Components/AuthorityMarquee";
 import MncReviews from "../Components/MncReviews";
+import { Helmet } from "react-helmet-async";
+import DataAnalyticsSeoContent, { dataAnalyticsSummaryRows } from "../Components/DataAnalyticsSeoContent";
 import "./DataAnalytics.css";
 
 import heroDaGraphic from "../assets/da_hero_cyan_1.png";
@@ -33,11 +31,43 @@ import careerPath2 from "../assets/career_path_6_10.png";
 
 /* ─── Static Data ─── */
 const trustStats = [
-  { value: "16 Weeks", label: "Duration" },
-  { value: "20 Interviews", label: "Interview Call Opportunities Guaranteed" },
-  { value: "8+ Projects", label: "Hands-on Practice" },
-  // { value: "1 Capstone", label: "Real Projects" },
+  { value: "16 Weeks", label: "Duration (8–10 hrs/week)" },
+  { value: "Up to 20 Calls", label: "Curated Interview Opportunities*" },
+  { value: "8+ Projects", label: "Hands-on Portfolio" },
   { value: "AI Analytics", label: "Core Focus" },
+];
+
+const analyticsMentors = [
+  {
+    id: 1,
+    name: "Karthik Subramanian",
+    role: "Senior Data Scientist",
+    company: "Atorax",
+    bio: "Karthik specialises in statistical modelling, Python EDA, churn prediction and production analytics pipelines, mentoring learners across retail and finance use cases.",
+    rating: "5.0",
+    reviews: "Top rated mentor",
+    image: "/newimages/piece_88.png",
+  },
+  {
+    id: 2,
+    name: "Ananya Deshmukh",
+    role: "Lead BI & SQL Architect",
+    company: "FinEdge Analytics",
+    bio: "Ananya brings 9+ years of experience designing enterprise SQL warehouses, Power BI DAX models and executive KPI dashboards for consumer and fintech teams.",
+    rating: "4.9",
+    reviews: "Excellent reviews",
+    image: "/newimages/piece_87.png",
+  },
+  {
+    id: 3,
+    name: "Vikramaditya Rao",
+    role: "Principal Analytics & AI Lead",
+    company: "InsightGrid",
+    bio: "Vikramaditya leads AI-assisted analytics and automated reporting initiatives, guiding analysts on prompt verification, Excel/Power Query workflows and stakeholder storytelling.",
+    rating: "4.9",
+    reviews: "Highly recommended",
+    image: "/newimages/piece_89.png",
+  },
 ];
 
 const toolsList = [
@@ -100,26 +130,26 @@ const daPhases = [
     title: "Analytics Foundations",
     focusLabel: "CURRICULUM",
     focus: [
-      "W1: Business Analytics & Excel Foundations (KPIs, Cleaning)",
-      "W2: Advanced Excel (Power Query) & Business Reporting",
-      "W3: SQL Mastery (Joins, CTEs, Window Functions)",
-      "W4: Python for Analytics (Pandas, NumPy, EDA)"
+      "Business analytics: Learn how teams use KPIs to track revenue, cost and customer activity",
+      "Excel and Power Query: Formulas, filters, lookups, PivotTables and combining multi-file data",
+      "SQL: SELECT, filters, grouping, joins, subqueries, CTEs and window functions",
+      "Python: Use Pandas and NumPy to check, clean and explore data (EDA)"
     ],
-    application: "Business Performance Analysis, Retail Sales Dashboard, Customer Analytics DB"
+    application: "Projects: Business performance analysis, a retail sales dashboard and a customer analytics database"
   },
   {
     id: "phase-2",
     phase: "PHASE 2",
     duration: "WEEKS 5–8",
-    title: "BI, Statistics & AI",
+    title: "Business Intelligence, Statistics and AI",
     focusLabel: "CURRICULUM",
     focus: [
-      "W5: Statistics (Hypothesis Testing, Regression, A/B Testing)",
-      "W6: Power BI & Business Intelligence (DAX, Data Modeling, Dashboards)",
-      "W7: AI for Analytics (ChatGPT, Prompt Engineering)",
-      "W8: Machine Learning Essentials & Churn Prediction"
+      "Statistics: Averages, medians, variation, correlation, regression, hypothesis testing and A/B testing",
+      "Power BI: Import data, build models, write DAX measures and design interactive dashboards",
+      "AI for analytics: Explore ChatGPT and prompt engineering with human verification",
+      "Machine learning: Simple prediction methods like regression, classification and churn analysis"
     ],
-    application: "HR Analytics Dashboard, Marketing Analytics, Churn Prediction Model"
+    application: "Projects: HR analytics dashboard, marketing analytics and a churn prediction model"
   },
   {
     id: "phase-3",
@@ -128,12 +158,12 @@ const daPhases = [
     title: "Industry Capstone",
     focusLabel: "CURRICULUM",
     focus: [
-      "W9: Retail & E-Commerce Analytics (Customer Segmentation, Revenue Dashboard)",
-      "W10: Marketing Analytics (Campaign ROI, Funnel Analytics)",
-      "W11: Financial Analytics (Revenue Forecasting, Profitability Reports)",
-      "W12: Industry Capstone (End-to-End Extraction, Cleaning, Analysis, Dashboards & AI Insights)"
+      "Week 9 (Retail and e-commerce): Customer segments, sales trends and revenue dashboards",
+      "Week 10 (Marketing): Campaign performance, conversion funnels and ROI",
+      "Week 11 (Finance): Forecasting, profit measures and financial reports",
+      "Week 12 (Capstone): End-to-end analysis with AI-assisted insights"
     ],
-    application: "Deliver a Portfolio-Ready AI-Powered Business Analytics Project"
+    application: "Apply extraction, cleaning, analysis and reporting to real business questions backed by evidence."
   },
   {
     id: "phase-4",
@@ -142,12 +172,12 @@ const daPhases = [
     title: "Placement Preparation",
     focusLabel: "CURRICULUM",
     focus: [
-      "W13: ATS Resume, LinkedIn Optimization & GitHub/Canva Portfolio",
-      "W14: Technical Interview Prep (150+ SQL Qs, Python, Power BI, Stats, Prompt Eng)",
-      "W15: Mock Interviews (Technical, HR, Case Studies, Group Discussions)",
-      "W16: Placement Acceleration (Daily Apps, Recruiter Outreach, Negotiation)"
+      "Build an ATS-friendly resume and improve your LinkedIn profile and summary",
+      "Organise your GitHub and Canva portfolio",
+      "Practise 150+ SQL interview questions",
+      "Join technical, HR and case-study mock interviews + recruiter outreach and salary talks"
     ],
-    application: "Industry-Ready Resume, Technical Interview Readiness, Job Offer Acceleration"
+    application: "Present your work clearly, answer role questions and plan your job search."
   }
 ];
 
@@ -161,15 +191,15 @@ const capstoneProjects = [
 ];
 
 const faqData = [
-  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — up to 20 real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
-  { q: "What happens if I don't clear the skill evaluation?", a: "You'll get clear, specific feedback on what to improve, so you know exactly what to work on before you re-attempt it." },
-
-  { q: "What is the duration of the program?", a: "The program runs for 16 weeks (4 months), 100% online with live interactive sessions." },
-  { q: "Who is this program for?", a: "Business analysts, MIS analysts, and professionals looking to master Data Analytics, SQL, Power BI, and modern AI tools." },
-  { q: "Will I get certified?", a: "Yes. You earn multiple Professional Certifications including Data Analytics, SQL, Power BI, Python, and AI for Business." },
-  { q: "Do you provide placement support?", a: "Yes! Weeks 13-16 are entirely dedicated to Resume building, Interview Prep (150+ SQL questions), Mock Interviews, and direct Placement Acceleration." },
-  { q: "What kind of projects will I build?", a: "You will build 8 hands-on portfolio projects, ranging from Retail Sales Dashboards and Marketing Analytics to a full end-to-end Industry Capstone using AI." },
-  { q: "Are these real, active job openings?", a: "Yes. We work directly with hiring partners on live mandates — not scraped or expired listings." },
+  { q: "1. What Is AI Powered Data Analytics?", a: "AI Powered Data Analytics uses AI tools with analysis methods to find patterns and support reports. Analysts still verify the results." },
+  { q: "2. Is a Data Analyst a High-Salary Job?", a: "Yes, it can pay well as skills grow. Pay depends on role, city and company. Choose Data Analyst Training Online that builds real skills." },
+  { q: "3. Will AI Replace Data Analysts?", a: "AI will not replace the analysts but will only automate the repetitive tasks. The Data Analyst Training Course using the AI technology will equip you for this transformation." },
+  { q: "4. Which Online Course Is Best for Data Analysts?", a: "Pick a Data Analyst Course Online that teaches Excel, SQL, statistics, Python and BI through projects." },
+  { q: "5. Is This Data Analytics Course for Beginners Suitable for Non-Coders?", a: "Yes. It starts with Excel and SQL before Python. This Data Analytics Course for Beginners suits new learners." },
+  { q: "6. What Is Taught in a Data Analyst Certification Course?", a: "A Data Analyst Certification Course may cover cleaning, databases, statistics, Python and dashboards. Atorax adds Generative AI and projects." },
+  { q: "7. How Is Generative AI Used in AI Powered Data Analytics?", a: "It explains code, drafts SQL or Python and suggests questions. In AI Powered Data Analytics, analysts must check every output." },
+  { q: "8. Can I Study Through Data Analytics Certification Online While Working?", a: "Yes. Check each Data Analytics Certification Online option for class timings, workload and recordings." },
+  { q: "9. Does the Course Guarantee a Job?", a: "No. Atorax lists placement help and up to 20 interview calls, subject to eligibility and terms." },
 ];
 
 const DataAnalytics = () => {
@@ -202,6 +232,18 @@ const DataAnalytics = () => {
 
   return (
     <div className="da-bg">
+      <Helmet>
+        <title>AI Powered Data Analytics Course Online | Atorax 16-Week Program</title>
+        <meta
+          name="description"
+          content="Atorax offers a 16-week online AI Powered Data Analytics programme covering Excel, SQL, Python, Power BI, statistics, machine learning, and Generative AI with live classes and mentor support."
+        />
+        <meta
+          name="keywords"
+          content="Data Analyst Course Online, Data Analyst Certification Course, Data Analyst Training Online, Data Analytics Course for Beginners, Data Analytics Certification Online, Data Analyst Training Course, Ai Powered Data Analytics"
+        />
+        <link rel="canonical" href="https://www.atorax.com/DataAnalytics" />
+      </Helmet>
 
       {/* ============================================================
           1. HERO
@@ -214,7 +256,8 @@ const DataAnalytics = () => {
             <img
               key={idx}
               src={img}
-              alt={`Data Analytics ${idx + 1}`}
+              alt=""
+              aria-hidden="true"
               className={`absolute inset-0 w-full h-full object-cover mix-blend-screen transition-opacity duration-[2000ms] ease-in-out ${heroImageIdx === idx ? "opacity-50" : "opacity-0"}`}
             />
           ))}
@@ -242,34 +285,38 @@ const DataAnalytics = () => {
               <span className="absolute w-2 h-2 rounded-full bg-[#06b6d4] opacity-100" />
               <span className="absolute w-4 h-4 rounded-full bg-[#06b6d4]/40 animate-ping" />
             </div>
-            16-Weeks Professional Program
+            16-Week AI Powered Data Analytics Programme
           </div>
 
           {/* Epic Metallic Typography */}
           <h1
             className="font-black ag-font-outfit mb-8 leading-[1.05] tracking-tight max-w-5xl"
-            style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
+            style={{ fontSize: "clamp(38px, 6.5vw, 84px)" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-slate-500 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] pb-2">
-              Data Analytics
+              Build Your Career with
             </span>
             <span className="relative inline-block mt-2">
               <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-[#67e8f9] via-[#06b6d4] to-[#2563eb] drop-shadow-md">
-                & Generative AI
+                AI Powered Data Analytics at Atorax
               </span>
             </span>
           </h1>
 
           {/* Subtitle */}
           <p
-            className="text-lg md:text-[22px] text-slate-300 mb-16 max-w-3xl leading-relaxed font-medium px-4 drop-shadow-lg"
+            className="text-base md:text-[20px] text-slate-300 mb-6 max-w-3xl leading-relaxed font-medium px-4 drop-shadow-lg"
           >
-            Master Excel, SQL, Power BI, Python, and AI automation to extract powerful business insights and secure high-growth Analytics roles.
+            Master Excel, SQL, Python, Power BI, statistics and AI-assisted workflows in a 16-week live online programme. Build 8+ portfolio projects with mentor feedback and structured interview preparation.
+          </p>
+
+          <p className="text-xs md:text-sm font-semibold text-cyan-300 tracking-wide mb-10 px-4">
+            From ₹10,000 to reserve &bull; ₹45,999 + 18% GST total &bull; 16 weeks &bull; 8–10 hrs/week &bull; Live online
           </p>
 
           {/* Hyper-Premium Interactive Elements */}
-          <div className="flex flex-col items-center gap-12 px-4">
-            <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-col items-center gap-10 px-4">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
 
               {/* Spinning Conic Gradient Button */}
               <div className="relative group rounded-full p-[2px] overflow-hidden shadow-[0_0_40px_rgba(6,182,212,0.4)] hover:shadow-[0_0_60px_rgba(6,182,212,0.7)] transition-shadow duration-500">
@@ -278,18 +325,19 @@ const DataAnalytics = () => {
                 <div className="relative">
                   <ApplyNowButton
                     courseValue="Data Analytics & Generative AI"
-                    className="!px-12 !py-5 !text-[16px] !rounded-full !bg-[#020617]/90 hover:!bg-[#020617]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
+                    className="!px-10 !py-4 !text-[15px] !rounded-full !bg-[#020617]/90 hover:!bg-[#020617]/70 transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now"
                   />
                 </div>
               </div>
 
-              {/* Glass Outline Button */}
+              {/* Request a Callback */}
               <button
+                type="button"
                 onClick={() => setShowPopup(true)}
-                className="px-12 py-5 text-[16px] font-black tracking-wide rounded-full border border-white/20 bg-white/5 backdrop-blur-2xl text-slate-200 hover:bg-white/15 hover:border-cyan-500/40 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                className="px-8 py-4 text-[15px] font-black tracking-wide rounded-full border border-cyan-500/40 bg-cyan-500/10 backdrop-blur-2xl text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-400 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer"
               >
-                View Curriculum
+                Request a Callback
               </button>
             </div>
 
@@ -298,7 +346,7 @@ const DataAnalytics = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6 }}
-              className="mt-10 mx-auto w-fit bg-[#082f49] rounded-[16px] py-3 px-8 md:px-14 flex flex-col md:flex-row items-center gap-8 md:gap-20 shadow-2xl border border-[#0369a1]"
+              className="mt-6 mx-auto w-fit bg-[#082f49] rounded-[16px] py-3 px-8 md:px-14 flex flex-col md:flex-row items-center gap-8 md:gap-20 shadow-2xl border border-[#0369a1]"
             >
               {/* Placements */}
               <div className="flex items-center gap-3 text-left">
@@ -306,8 +354,8 @@ const DataAnalytics = () => {
                   <Briefcase className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-cyan-100/70 text-[10px] font-bold mb-0.5">Placements</p>
-                  <p className="text-white text-[20px] font-bold leading-none">1100+</p>
+                  <p className="text-cyan-100/70 text-xs font-bold mb-0.5">Alumni Placed</p>
+                  <p className="text-white text-[20px] font-bold leading-none">1,100+*</p>
                 </div>
               </div>
 
@@ -320,8 +368,8 @@ const DataAnalytics = () => {
                   <TrendingUp className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-cyan-100/70 text-[10px] font-bold mb-0.5">Salary Hike</p>
-                  <p className="text-white text-[18px] font-bold leading-[1.1]">Upto <br /> 350%</p>
+                  <p className="text-cyan-100/70 text-xs font-bold mb-0.5">Salary Hike</p>
+                  <p className="text-white text-[18px] font-bold leading-[1.1]">Up to <br /> 350%*</p>
                 </div>
               </div>
 
@@ -334,11 +382,15 @@ const DataAnalytics = () => {
                   <Landmark className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-cyan-100/70 text-[10px] font-bold mb-0.5">ROI on Course</p>
-                  <p className="text-white text-[20px] font-bold leading-none">10x to 20X</p>
+                  <p className="text-cyan-100/70 text-xs font-bold mb-0.5">Estimated ROI</p>
+                  <p className="text-white text-[20px] font-bold leading-none">10x to 20x*</p>
                 </div>
               </div>
             </motion.div>
+
+            <p className="text-xs text-slate-400 max-w-xl">
+              *Historical alumni outcomes vary by prior experience, portfolio quality and interview performance. Interview calls are not job guarantees.
+            </p>
           </div>
         </div>
       </section>
@@ -348,36 +400,21 @@ const DataAnalytics = () => {
 
       {/* COLLABORATION COMPANY MARQUEE */}
       <AuthorityMarquee theme="dark" />
-      <MncReviews />
-
-      {/* TOP ONE PERCENT (PROGRAM HIGHLIGHTS) */}
-      <TopOnePercent
-        badge="Program Highlights"
-        title="Engineered for"
-        titleHighlight="Analytics Leaders"
-        subtitle="Gain the technical depth required to build end-to-end analytics pipelines, BI dashboards, and AI integrations."
-      />
+      <MncReviews domain="DataAnalytics" />
 
       {/* CAREER TRACKS */}
       <section id="paths" className="py-24 px-6 bg-[#030712] border-t border-slate-800">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-            <div>
-              <span className="inline-block bg-[#06b6d4]/15 text-[#06b6d4] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Career Tracks
-              </span>
-              <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight leading-tight">
-                Find the right track for your role
-              </h2>
-              <p className="text-slate-400 text-lg mt-3">
-                A dedicated data analytics track for every stage of your career.
-              </p>
-            </div>
-            <ApplyNowButton
-              courseValue="Data Analytics & Generative AI"
-              className="!px-6 !py-3 !text-sm !rounded-xl whitespace-nowrap !bg-[#06b6d4] hover:!bg-[#0891b2] !text-black"
-              label="Start Your Analytics Career →"
-            />
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-[#06b6d4]/15 text-[#06b6d4] font-extrabold text-xs uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
+              Career Tracks
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight leading-tight">
+              Find the right track for your role
+            </h2>
+            <p className="text-slate-400 text-lg mt-3">
+              A dedicated data analytics track for every stage of your career.
+            </p>
           </div>
 
           <div
@@ -504,15 +541,13 @@ const DataAnalytics = () => {
       {/* PROJECTS */}
       <section id="projects" className="py-24 px-6 bg-[#030712] border-t border-slate-800">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-            <div>
-              <span className="inline-block bg-[#06b6d4]/15 text-[#06b6d4] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Projects
-              </span>
-              <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight">
-                Flagship Analytics Portfolios
-              </h2>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-[#06b6d4]/15 text-[#06b6d4] font-extrabold text-xs uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
+              Projects
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight">
+              Flagship Analytics Portfolios
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -551,16 +586,11 @@ const DataAnalytics = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-                    {project.tools.slice(0, 3).map(t => (
-                      <span key={t} className="text-[10px] font-semibold bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg">
+                    {project.tools.map((t) => (
+                      <span key={t} className="text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg">
                         {t}
                       </span>
                     ))}
-                    {project.tools.length > 3 && (
-                      <span className="text-[10px] font-semibold bg-slate-800 border border-slate-700 text-slate-400 px-3 py-1.5 rounded-lg">
-                        +{project.tools.length - 3}
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex items-center text-sm font-bold text-white group-hover:translate-x-2 transition-transform duration-300 pt-4 border-t border-slate-700">
@@ -599,30 +629,54 @@ const DataAnalytics = () => {
         </div>
       </section>
 
-      {/* SALARY GROWTH */}
-      <SalaryGrowth domain="DataAnalytics" />
-
-      {/* CAREER OUTCOMES */}
-      <CareerOutcomes domain="DataAnalytics" />
-
-      {/* MARKET LEADERS */}
-      <MarketLeaders />
-
       {/* MEET YOUR MENTORS */}
-      <MeetYourMentors />
+      <MeetYourMentors mentorsData={analyticsMentors} />
+
+      {/* SEO CONTENT SECTIONS */}
+      <DataAnalyticsSeoContent onOpenModal={() => setShowPopup(true)} />
 
       {/* PRICING */}
       <section className="py-24 px-6 bg-[#030712] border-t border-white/5" id="pricing">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-block bg-[#0ea5e9]/15 text-[#0ea5e9] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-              Pricing & Financing
+              Programme Duration, Fee and Learning Support
             </span>
             <h2 className="text-3xl md:text-[44px] font-black text-white tracking-tight mb-3">
               Invest in your future
             </h2>
-            <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+              Atorax offers a 16-week programme with live classes. Compare each Data Analytics Certification Online option by what the fee includes.
+            </p>
           </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#020617] max-w-4xl mx-auto mb-8">
+            <table className="w-full table-fixed text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03]">
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#06b6d4]">
+                    Detail
+                  </th>
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#06b6d4]">
+                    Information
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {dataAnalyticsSummaryRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="w-1/2 py-4 px-6 font-bold text-white">{row.label}</td>
+                    <td className="w-1/2 py-4 px-6 text-slate-300">{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-center text-sm text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+            Check batch timings, payment terms and eligibility before you enrol. A Data Analyst Course Online should also offer recordings and career support.
+          </p>
+
           <PaymentPlanWidget basePrice={45999} durationMonths={4} courseName="Data Analytics & Generative AI" themeColor="#0ea5e9" />
         </div>
       </section>
@@ -633,13 +687,18 @@ const DataAnalytics = () => {
           <h2 className="ag-font-outfit" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "var(--text)", letterSpacing: "-0.02em", textAlign: "center", marginBottom: "48px" }}>Common Questions</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {faqData.map((faq, i) => (
-              <div key={i} className="ag-card" style={{ cursor: "pointer", padding: "0" }} onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}>
-                <div style={{ padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "15px", margin: 0 }}>{faq.q}</h4>
-                  <ChevronDown size={18} style={{ color: "#64748b", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s" }} />
-                </div>
+              <div key={i} className="ag-card" style={{ padding: "0" }}>
+                <button
+                  type="button"
+                  aria-expanded={openFaqIdx === i}
+                  onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}
+                  style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}
+                >
+                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "16px", margin: 0 }}>{faq.q}</h4>
+                  <ChevronDown size={18} style={{ color: "#64748b", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s", flexShrink: 0 }} />
+                </button>
                 {openFaqIdx === i && (
-                  <div style={{ padding: "0 24px 20px", color: "#94a3b8", fontSize: "14px", lineHeight: 1.7 }}>{faq.a}</div>
+                  <div style={{ padding: "0 24px 20px", color: "#94a3b8", fontSize: "15px", lineHeight: 1.7 }}>{faq.a}</div>
                 )}
               </div>
             ))}
@@ -656,14 +715,12 @@ const DataAnalytics = () => {
             WHERE THE HUNGRY BUILD WHAT'S NEXT.
           </div>
 
-          <h2 className="text-3xl md:text-[48px] leading-[1.2] font-black text-white tracking-tight mb-6 ag-font-outfit max-w-4xl mx-auto">
-            Your Next Role Won't Come From More Applications.<br />
-            <span className="text-[#0ea5e9]">It Will Come From Becoming Impossible to Ignore.</span>
+          <h2 className="text-3xl md:text-[46px] leading-[1.2] font-black text-white tracking-tight mb-6 ag-font-outfit max-w-4xl mx-auto">
+            Start Your AI Powered Data Analytics Journey with Atorax
           </h2>
 
-          <p className="text-gray-400 text-lg md:text-xl mb-10 max-w-4xl mx-auto leading-relaxed">
-            Up to 20 Guaranteed Interview Opportunities* &bull; 500+ Hiring Partners &bull; Real Projects &bull; Expert Mentorship<br />
-            <span className="font-semibold mt-3 inline-block text-white">Built for professionals who refuse average.</span>
+          <p className="text-gray-300 text-base md:text-lg mb-10 max-w-4xl mx-auto leading-relaxed">
+            Build data skills, create dashboards and explore AI-assisted work in a 16-week programme. Review the curriculum, fee and terms before you enrol. Start your AI Powered Data Analytics career with Atorax.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
@@ -673,16 +730,56 @@ const DataAnalytics = () => {
               </div>
             </div>
             <button
-              onClick={() => { }}
-              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-white/10 bg-[#161b22] text-white hover:bg-[#1f242c] transition-colors w-full sm:w-auto"
+              onClick={() => setShowPopup(true)}
+              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 transition-colors w-full sm:w-auto cursor-pointer"
+            >
+              Request a Callback
+            </button>
+            <button
+              onClick={() => setShowPopup(true)}
+              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-white/10 bg-[#161b22] text-white hover:bg-[#1f242c] transition-colors w-full sm:w-auto cursor-pointer"
             >
               Download Brochure
             </button>
           </div>
 
-          <p className="text-[13px] text-gray-500 font-medium">
-            No application fee &bull; Limited to 60 seats per cohort &bull; Results in 48 hours
-          </p>
+          <div className="flex flex-wrap justify-center items-center gap-5 text-sm text-gray-400">
+            <a
+              href="https://api.whatsapp.com/send/?phone=919686398362&text=Hi+Atorax%2C+I+have+questions+regarding+the+program&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-400 font-bold hover:underline"
+            >
+              WhatsApp Enquiries
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.facebook.com/people/AtoraX/61589077190793/?mibextid=wwXIfr&rdid=tp7oeVDBcZCUJrmk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18zArK79ac%2F%3Fmibextid%3DwwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Facebook
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.instagram.com/atorax_?vrfl=MWVpOG95NXR3NW9iMQ%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Instagram
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.linkedin.com/company/atorax/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
       </section>
 

@@ -1,5 +1,21 @@
 export const mockArticles = [
   {
+    "id": 101,
+    "slug": "openai-skydive-features-uses-pricing",
+    "metaTitle": "OpenAI Skydive: Features, Uses, Pricing and How It Works",
+    "metaDescription": "Learn about OpenAI Skydive, its features, how it works, real-world uses, pricing, subscription plans, system requirements & comparison with other AI tools.",
+    "focusKeyword": "OpenAI Skydive",
+    "title": "OpenAI Skydive: Features, Uses, Pricing and Complete Guide",
+    "excerpt": "OpenAI Skydive is a real macOS computer-use interface inside the ChatGPT desktop app, officially introduced by OpenAI on December 14, 2026.",
+    "category": "AI & GenAI",
+    "readTime": "7 min read",
+    "date": "Dec 18, 2026",
+    "image": "/assets/openai-skydive-interface.jpg",
+    "imageCaption": "Real-time desktop assistant interface. Source: Engadget",
+    "featured": true,
+    "quickSummary": "OpenAI Skydive is a real macOS computer-use interface inside the ChatGPT desktop app, officially introduced by OpenAI on December 14, 2026. Verified on December 17, 2026 via the OpenAI announcement (openai.com/index/meet-skydive/) and OpenAI Help Center (help.openai.com/en/articles/20001745-using-skydive-on-your-mac), Skydive lets eligible users control and navigate Mac apps via real-time voice or text. It rolls out to ChatGPT Pro (100, 200, and 500 outside the EEA, UK, and Switzerland) and Business Premium seats on macOS 26 or later, drawing from shared ChatGPT and Codex usage limits."
+  },
+  {
     "id": 1,
     "title": "Send your first AI message in one API call",
     "excerpt": "Most AI tutorials start with a setup checklist. Pick a model provider. Create an account. Wire up a...",
@@ -8,7 +24,7 @@ export const mockArticles = [
     "date": "Jun 2, 2026",
     "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Foa814wwppn88aohcv6do.png",
     "url": "https://dev.to/backboardio/send-your-first-ai-message-in-one-api-call-4179",
-    "featured": true
+    "featured": false
   },
   {
     "id": 14,

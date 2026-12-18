@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import {
   ChevronDown, CheckCircle2, TerminalSquare, BrainCircuit,
@@ -10,14 +11,12 @@ import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
 import PremiumCurriculum from "../Components/PremiumCurriculum";
 import ProgramStatsBar from "../Components/ProgramStatsBar";
 import AuthorityMarquee from "../Components/AuthorityMarquee";
-import NonTechReviewsMarquee from "../Components/NonTechReviewsMarquee";
+import MncReviews from "../Components/MncReviews";
 import Certification from "./AdvanceCourse/Components/Certification";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
-import MarketLeaders from "../Components/MarketLeaders";
 import MeetYourMentors from "../Components/MeetYourMentors";
 import { courseMentors } from "../data/courseMentors";
 import PaymentPlanWidget from "../Components/PaymentPlanWidget";
+import SoftwareDeveloperSeoContent, { programmeSummaryRows } from "../Components/SoftwareDeveloperSeoContent";
 import FloatingNav from "../Components/FloatingNav";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
 import "./SoftwareDeveloper.css"; // Static CSS to prevent blinking
@@ -169,39 +168,39 @@ const trustStats = [
 
 const careerPaths = [
   {
-    exp: "0–1 Years",
-    title: "Recent Graduates & Aspiring Developers",
-    desc: "Build strong software engineering foundations in Java/Python, DSA, database engineering, and full-stack integration.",
+    exp: "Graduates & Beginners",
+    title: "Graduates and Beginners",
+    desc: "Start with coding basics, OOP, DSA and databases to build a strong foundation in software development.",
     benefits: [
-      "Master clean code principles, OOP, and data structures",
-      "Build production-grade microservices and frontend applications",
-      "Ready for high-paying Software Engineer & Developer roles",
+      "Master Java and Python syntax, variables, loops, functions, and OOP",
+      "Build problem-solving skills with Arrays, Linked Lists, Trees, Graphs, and Recursion",
+      "Learn SQL, NoSQL, and MongoDB with real-world database use cases",
     ],
-    quote: "I want a program that bridges the gap between academic theories and industry-standard production development.",
+    quote: "Strong Software Development Courses always begin with clear coding fundamentals and step-by-step practice.",
     image: alumni1,
   },
   {
-    exp: "1–3 Years",
-    title: "Early Career Professionals & Backend/Frontend Developers",
-    desc: "Scale up your engineering skills with Cloud-Native tools, distributed systems, and AI workflows.",
+    exp: "1–3 Years Experience",
+    title: "Professionals with 1–3 Years of Experience",
+    desc: "Add microservices, cloud deployment, full-stack integration, and modern AI engineering skills.",
     benefits: [
-      "Architect microservices with Spring Boot/FastAPI and integrate REST APIs",
-      "Deploy apps with Docker, Kubernetes, and CI/CD pipelines on AWS",
-      "Elevate your design patterns and database query optimization",
+      "Build React & Next.js frontends integrated with Spring Boot & FastAPI REST APIs",
+      "Deploy applications using AWS, Docker, Kubernetes, and GitHub Actions CI/CD",
+      "Use GitHub Copilot, Cursor AI, Claude, OpenAI APIs, RAG, and LangChain",
     ],
-    quote: "I need to transition from basic scripting to building scalable, secure, and distributed enterprise applications.",
+    quote: "Online Software Engineering Courses should show how code moves from your laptop to the live web.",
     image: alumni2,
   },
   {
-    exp: "3–5 Years",
-    title: "Experienced Engineers & Technical Leads",
-    desc: "Transition to AI Engineering and System Design. Combine GenAI, LLMs, and System Design.",
+    exp: "Experienced Developers",
+    title: "Experienced Developers",
+    desc: "Focus on system design, scalable architecture, and real enterprise capstones to grow into senior roles.",
     benefits: [
-      "Master High-Level and Low-Level System Design (SOLID, design patterns)",
-      "Build AI application architectures using RAG, Vector DBs, and LangChain",
-      "Optimise distributed systems for high availability and low latency",
+      "Practise High-Level Design (HLD), Low-Level Design (LLD), and SOLID principles",
+      "Lead architecture and sprint delivery across CRM, FinTech, Healthcare, EdTech, and AI capstones",
+      "Prepare with 150+ coding problems and 10+ mock technical and HR interviews",
     ],
-    quote: "I want to integrate AI engineering and advanced system design to step into Tech Lead and Architect roles.",
+    quote: "Working developers can use Software Engineering Online Courses to grow into senior engineering and architecture roles.",
     image: alumni3,
   },
 ];
@@ -211,108 +210,109 @@ const softwarePhases = [
     id: "sd-phase-1",
     phase: "PHASE 1",
     duration: "WEEKS 1–8",
-    title: "Software Engineering Foundations",
+    title: "Foundations",
     focusLabel: "CURRICULUM",
     focus: [
-      "Advanced Java / Python, OOP, and Design Patterns",
-      "Collections framework, Multithreading, Clean Code, Exception Handling",
-      "Data Structures & Algorithms (Arrays, Linked Lists, Trees, Graphs, Recursion, DP)",
-      "Database Engineering (SQL, NoSQL, MongoDB, Joins, Window Functions, Optimization)",
-      "Backend Engineering (Spring Boot / FastAPI, REST APIs, Microservices, API Gateway)"
+      "Java and Python: Code using syntax, variables, loops, and functions",
+      "OOP: Classes, Inheritance, and Design Patterns",
+      "DSA: Problem-solving using Arrays, Trees, Graphs, and Recursion",
+      "Databases: Data storage and retrieval using SQL, NoSQL, and MongoDB",
+      "Backend: Creating REST APIs using Spring Boot and FastAPI"
     ],
-    application: "Enterprise Employee Management System, Inventory Management Database, E-Commerce Backend System"
+    application: "Employee Management System, Inventory Database, and E-Commerce Backend"
   },
   {
     id: "sd-phase-2",
     phase: "PHASE 2",
     duration: "WEEKS 9–12",
-    title: "Modern Full Stack Development",
+    title: "Full-Stack Development",
     focusLabel: "CURRICULUM",
     focus: [
-      "Frontend Engineering (React.js & Next.js, Modern JS, TypeScript)",
-      "State Management (React Hooks, Redux Toolkit)",
-      "Full Stack Product Integration, Authentication, RBAC",
-      "Payment Gateway Integration and Application Deployment"
+      "React and Next.js: Build fast, modern interfaces",
+      "JavaScript and TypeScript: Write clean, organised code",
+      "Integration: Connect screens to backend APIs",
+      "Authentication and RBAC: Control user access and roles",
+      "Payment gateways: Add online payments to apps"
     ],
-    application: "Netflix Clone, Learning Management System (LMS)"
+    application: "Netflix Clone and Learning Management System (LMS)"
   },
   {
     id: "sd-phase-3",
     phase: "PHASE 3",
     duration: "WEEKS 13–14",
-    title: "Cloud-Native Engineering & DevOps",
+    title: "Cloud and DevOps",
     focusLabel: "CURRICULUM",
     focus: [
-      "Cloud Engineering (AWS, EC2, S3, RDS, IAM, CloudWatch)",
-      "DevOps Foundations (Git, GitHub, Docker, Kubernetes Basics)",
-      "CI/CD Pipelines and GitHub Actions"
+      "AWS: Explore EC2, S3, RDS, and IAM",
+      "Git and GitHub: Track changes and work in teams",
+      "Docker and Kubernetes: Package and manage apps",
+      "CI/CD: Automate builds with GitHub Actions"
     ],
-    application: "Cloud-Native Application Deployment"
+    application: "Deploy a live cloud application beyond your laptop"
   },
   {
     id: "sd-phase-4",
     phase: "PHASE 4",
     duration: "WEEKS 15–16",
-    title: "AI Engineering & Modern Development",
+    title: "AI Engineering",
     focusLabel: "CURRICULUM",
     focus: [
-      "AI Development Tools (GitHub Copilot, Cursor AI, Claude, AI Code Review)",
-      "Generative AI Engineering (Prompt Engineering, OpenAI APIs)",
-      "LLM Integration, Vector Databases, Embeddings, RAG",
-      "AI Agents and LangChain Fundamentals"
+      "AI coding tools: GitHub Copilot, Cursor AI, and Claude",
+      "Prompt engineering: Write clear prompts for code tasks",
+      "OpenAI APIs: Connect apps with AI services",
+      "LLMs and vector databases: Learn embeddings and vector search",
+      "RAG, agents, and LangChain: Build smart AI apps and verify every output"
     ],
-    application: "AI Resume Analyzer, AI Interview Coach, AI Customer Support Agent, AI Knowledge Assistant"
+    application: "AI Resume Analyzer and AI Interview Coach"
   },
   {
     id: "sd-phase-5",
     phase: "PHASE 5",
     duration: "WEEKS 17–20",
-    title: "Industry Implementation",
+    title: "Industry Projects",
     focusLabel: "CURRICULUM",
     focus: [
-      "Enterprise Capstone Project: Agile Teams & real software development practices",
-      "Sprint cycles: Sprint 1 (Requirements) & Sprint 2 (Architecture)",
-      "Sprint cycles: Sprint 3 (Development & Testing) & Sprint 4 (Deployment)"
+      "Planning requirements and software architecture",
+      "Building full-stack frontend and backend features",
+      "Testing, fixing, and deploying the production app",
+      "Teamwork workflows across CRM, FinTech, healthcare, EdTech, and AI recruitment"
     ],
-    application: "Capstone Project Options: AI Recruitment, CRM, FinTech, EdTech, Healthcare, AI Document Search"
+    application: "Enterprise Capstone across CRM, FinTech, Healthcare, EdTech, or AI Recruitment"
   },
   {
     id: "sd-phase-6",
     phase: "PHASE 6",
     duration: "WEEKS 21–24",
-    title: "Placement & Interview Preparation",
+    title: "Interview Preparation",
     focusLabel: "CURRICULUM",
     focus: [
-      "Advanced DSA (Top 150+ Coding Problems & Pattern Recognition)",
-      "System Design Interview Prep (HLD/LLD, SOLID, Real-world Case Studies)",
-      "10+ Mock Technical & HR Interviews with Industry Experts",
-      "Resume Building, GitHub & LinkedIn Profile Optimization",
-      "Salary Negotiation Strategies & Direct Placement Referrals"
+      "Solve 150+ coding problems across key patterns",
+      "Practise HLD, LLD, and SOLID principles",
+      "Attend 10+ mock technical and HR interviews",
+      "Improve your resume, GitHub, and LinkedIn profile"
     ],
-    application: "Complete interview readiness and direct positioning for top-tier SDE/AI roles"
+    application: "Interview readiness for SDE & AI roles (selection depends on skills, performance, and employer)"
   }
 ];
 
 const capstoneProjects = [
-  { icon: TerminalSquare, title: "AI-Powered Recruitment Platform", desc: "Autonomous screening, resume ranking, and placement coordination with real-time feedback loops.", tools: ["React", "FastAPI", "OpenAI APIs", "PostgreSQL"] },
-  { icon: HeartPulse, title: "Healthcare Management System", desc: "Multi-tenant medical records, appointment scheduling, role-based access, and patient health charts.", tools: ["Next.js", "Spring Boot", "MongoDB", "Docker"] },
-  { icon: Users, title: "Enterprise CRM Platform", desc: "Highly scalable sales CRM with dashboard reporting, pipeline tracking, and customer contact management.", tools: ["React", "Python", "PostgreSQL", "AWS S3"] },
-  { icon: DollarSign, title: "FinTech Loan Management System", desc: "Distributed payment flows, loan application processing, KYC document verification, and ledger storage.", tools: ["Java", "Spring Boot", "PostgreSQL", "AWS EC2"] },
-  { icon: GraduationCap, title: "Learning Management System (LMS)", desc: "Interactive course modules, video streaming, student enrollment trackers, and payment integration.", tools: ["Next.js", "FastAPI", "MongoDB", "Docker"] },
-  { icon: BrainCircuit, title: "AI Document Search & Knowledge Platform", desc: "RAG system indexing corporate documents using embeddings and vector search for QA automation.", tools: ["LangChain", "Vector DB", "OpenAI", "Python"] },
+  { icon: TerminalSquare, title: "AI Recruitment Platform", desc: "Manage hiring with resume and profile management, resume screening, candidate ranking, and application tracking.", tools: ["Backend", "Databases", "OpenAI API"] },
+  { icon: HeartPulse, title: "Healthcare Management System", desc: "Keep patient data in one place with patient records, appointment booking, and staff and user roles.", tools: ["Database Design", "Login", "RBAC"] },
+  { icon: Users, title: "Enterprise CRM Platform", desc: "Help teams manage customers and sales with customer profiles, sales pipelines, reports, and dashboards.", tools: ["Full-Stack", "APIs", "Dashboards"] },
+  { icon: DollarSign, title: "FinTech Loan System", desc: "Track loan requests and payments with loan forms, KYC records, and payment and loan status flows.", tools: ["Backend Logic", "Databases", "Payments"] },
+  { icon: GraduationCap, title: "Learning Management System", desc: "Manage courses and learners with course setup, student enrolment, and role-based course access.", tools: ["React", "APIs", "Databases"] },
+  { icon: BrainCircuit, title: "AI Document Search Platform", desc: "Find facts across many files with document upload, text processing, embeddings, and vector search.", tools: ["AI Apps", "Vector Search", "Retrieval"] },
 ];
 
 const faqData = [
-  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — up to 30 real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
-  { q: "What happens if I don't clear the skill evaluation?", a: "You'll get clear, specific feedback on what to improve, so you know exactly what to work on before you re-attempt it." },
-
-  { q: "What is the duration of the program?", a: "The program runs for 24 weeks (6 months) consisting of 16 weeks of core technical training, 4 weeks of enterprise capstone projects, and 4 weeks of career branding & interview prep." },
-  { q: "Who is this program designed for?", a: "Recent engineering or computer science graduates and working professionals (0–5 years of experience) looking to fast-track their development skills and break into elite SDE or AI roles." },
-  { q: "What is the format of the classes?", a: "The program is 100% online with live mentor-led weekend masterclasses, weekly progress tracking, asynchronous lab assignments, and active Discord community support." },
-  { q: "Will I get certified upon completion?", a: "Yes, you earn a professional-grade verifiable Software Engineering and AI Application Developer certification recognized by 500+ corporate hiring partners." },
-  { q: "What projects will I build?", a: "You will build over 6 real-world enterprise projects including a Netflix clone, an LMS platform, and a comprehensive AI-powered capstone project such as a recruitment CRM or FinTech solution." },
-  { q: "Does the program include placement support?", a: "Yes, the last 4 weeks are entirely dedicated to advanced DSA prep, SOLID system design, resume review, LinkedIn profiling, and mock technical & HR interviews, backed by direct placement support." },
-    { q: "Are these real, active job openings?", a: "Yes. We work directly with hiring partners on live mandates — not scraped or expired listings." },
+  { q: "1. Which Software Development Courses Are Best?", a: "Choose one that covers coding, DSA, databases, projects and interview prep. The best Software Development Courses also match your skills and goals." },
+  { q: "2. What Is L1, L2, L3, L4 and L5 in Software Engineering?", a: "These levels show job seniority. Meanings differ by company. Good Software Engineering Courses help you prepare for them." },
+  { q: "3. Is 3 Months Enough for Coding?", a: "Three months teach basics and small projects. Job-ready skills need more time. A full Online Software Engineering Course runs longer for this reason." },
+  { q: "4. Is Coding a High-Paid Job?", a: "Coding can pay well. Pay depends on skills, role, city and company. Software Development Online Courses help you build skills employers value." },
+  { q: "5. What Are the Best Online Software Development Courses for Beginners?", a: "Choose Online Software Development Courses that start with Java or Python. Look for guided projects and mentor support." },
+  { q: "6. Can I Become a Developer Without a Computer Science Degree?", a: "Yes. Skills, projects and steady practice matter. Employers also check your portfolio. Software Engineering Online Courses can help you build both." },
+  { q: "7. Which Programming Language Should I Learn First?", a: "Python is easy to read, so it is a good start. Java is great for learning OOP. A good Software Development Course Online often starts with one of these." },
+  { q: "8. Do Software Development Programmes Include Real Projects?", a: "Some do. A good Online Software Engineering Course includes real projects. Atorax offers six projects in recruitment, healthcare, CRM, FinTech, education and AI search." },
 ];
 
 const Tag = ({ children }) => (
@@ -349,6 +349,18 @@ const SoftwareDeveloper = () => {
 
   return (
     <div className="sd-bg">
+      <Helmet>
+        <title>Software Development Courses Online | Software Developer with AI | Atorax</title>
+        <meta
+          name="description"
+          content="Atorax offers a 24-week online Software Developer with AI programme. Learn coding, full-stack skills, cloud tools, and AI with 120+ live hours, 6 capstone projects, and 1-year interview support."
+        />
+        <meta
+          name="keywords"
+          content="Software Engineering Online Courses, Online Software Engineering Courses, Online Software Development Courses, Software Engineering Courses, Software Development Online Courses, Software Development Courses, Software Developer Course Online, Software Development Course Online, Online Software Engineering Course"
+        />
+        <link rel="canonical" href="https://www.atorax.com/SoftwareDeveloper" />
+      </Helmet>
 
       {/* ============================================================
           1. HERO
@@ -373,15 +385,22 @@ const SoftwareDeveloper = () => {
           {/* Main Title */}
           <h1
             className="font-bold text-[#8CC4FF] tracking-[-0.03em] leading-[1.08] mb-5"
-            style={{ fontSize: "clamp(36px, 5.4vw, 64px)" }}
+            style={{ fontSize: "clamp(34px, 4.8vw, 58px)" }}
           >
-            Software Developer with AI
+            Build Job-Ready Skills with Software Development Courses
           </h1>
 
           {/* Subtitle */}
-          <p className="text-[14.5px] sm:text-[16px] text-zinc-300 max-w-[680px] leading-[1.65] font-normal mb-14 px-2">
-            Master full-stack development, cloud-native architecture, and system design in a{" "}
-            <strong className="text-white font-semibold">24-week</strong> online program. Join live classes, work on production projects, and get mentorship from Senior Engineers.
+          <p className="text-[14.5px] sm:text-[16px] text-zinc-300 max-w-[700px] leading-[1.65] font-normal mb-5 px-2">
+            Atorax offers a <strong className="text-white font-semibold">24-week</strong> online Software Developer with AI programme. Learn coding, full-stack skills, cloud tools, and AI in live classes with six capstone projects, senior engineer mentorship, and 1-year interview support. Call{" "}
+            <a href="tel:+919686398362" className="text-white font-semibold underline underline-offset-2">
+              +91 9686398362
+            </a>{" "}
+            to begin today.
+          </p>
+
+          <p className="text-xs sm:text-sm font-semibold text-[#00D2A8] tracking-wide mb-10 px-2">
+            From ₹20,000 to reserve &bull; ₹1,11,999 + 18% GST total &bull; 24 weeks &bull; 120+ live hours &bull; Live online
           </p>
 
           {/* 4-Column Stats Row with Slanted Dividers */}
@@ -490,13 +509,13 @@ const SoftwareDeveloper = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div>
               <span className="inline-block bg-[#6366f1]/15 text-[#818cf8] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Career Tracks
+                Who Can Join
               </span>
               <h2 className="text-3xl md:text-[44px] font-black sd-font-outfit text-white tracking-tight leading-tight">
-                Find the right path for your role
+                Who Can Join These Software Development Courses?
               </h2>
               <p className="text-gray-400 text-lg mt-3">
-                A dedicated track for every stage of your career.
+                The programme suits learners at every stage — from graduates to experienced developers.
               </p>
             </div>
             <ApplyNowButton
@@ -590,9 +609,9 @@ const SoftwareDeveloper = () => {
               Tech Stack
             </span>
             <h2 className="text-3xl md:text-[40px] font-black sd-font-outfit text-white tracking-tight mb-3">
-              Tools &amp; Technologies
+              Tools &amp; Technologies in the Software Development Courses
             </h2>
-            <p className="text-gray-400 text-lg">Master the modern software &amp; AI engineering stack</p>
+            <p className="text-gray-400 text-lg">Work with Java, Python, React, Next.js, Spring Boot, FastAPI, AWS, Docker, Kubernetes, and AI tools</p>
           </div>
 
           <div className="grid grid-cols-3 sm:flex sm:flex-wrap justify-items-center sm:justify-center gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10">
@@ -622,7 +641,7 @@ const SoftwareDeveloper = () => {
       {/* CURRICULUM */}
       <PremiumCurriculum
         phases={softwarePhases}
-        title="24-WEEKS Engineering Roadmap"
+        title="Complete 24-Week Software Development Course Curriculum"
         accentColor="text-[#6366f1]"
         bgColor="bg-[#0B0F13]"
         cardBgColor="bg-[#12161A]"
@@ -631,15 +650,13 @@ const SoftwareDeveloper = () => {
       {/* PROJECTS */}
       <section id="projects" className="py-24 px-6 bg-[#050505] border-t border-white/5">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-            <div>
-              <span className="inline-block bg-[#6366f1]/15 text-[#818cf8] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Projects
-              </span>
-              <h2 className="text-3xl md:text-[44px] font-black sd-font-outfit text-white tracking-tight">
-                Production Capstones
-              </h2>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-[#6366f1]/15 text-[#818cf8] font-extrabold text-xs uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
+              Projects
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-black sd-font-outfit text-white tracking-tight">
+              Six Hands-On Projects You Will Build
+            </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {capstoneProjects.map((project, i) => (
@@ -677,16 +694,11 @@ const SoftwareDeveloper = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-                    {project.tools.slice(0, 3).map(t => (
-                      <span key={t} className="text-[10px] font-semibold bg-white/5 border border-white/5 text-zinc-300 px-3 py-1.5 rounded-lg">
+                    {project.tools.map((t) => (
+                      <span key={t} className="text-xs font-semibold bg-white/5 border border-white/10 text-zinc-300 px-3 py-1.5 rounded-lg">
                         {t}
                       </span>
                     ))}
-                    {project.tools.length > 3 && (
-                      <span className="text-[10px] font-semibold bg-white/5 border border-white/5 text-zinc-400 px-3 py-1.5 rounded-lg">
-                        +{project.tools.length - 3}
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex items-center text-sm font-bold text-white group-hover:translate-x-2 transition-transform duration-300 pt-4 border-t border-white/5">
@@ -720,33 +732,47 @@ const SoftwareDeveloper = () => {
 
 
 
-      {/* SALARY GROWTH */}
-      <SalaryGrowth domain="SoftwareDeveloper" />
-
-      {/* CAREER OUTCOMES */}
-      <CareerOutcomes domain="SoftwareDeveloper" />
-
-      {/* MARKET LEADERS */}
-      <MarketLeaders />
-
       {/* MEET YOUR MENTORS */}
       <MeetYourMentors mentorsData={courseMentors.SoftwareDeveloper} />
 
-      {/* NON TECH REVIEWS */}
-      <NonTechReviewsMarquee />
+      {/* SOFTWARE DEVELOPER ALUMNI REVIEWS */}
+      <MncReviews domain="SoftwareDeveloper" />
+
+      {/* FULL SEO PROGRAMME OVERVIEW, TOOLS, BENEFITS & CAREER ROLES */}
+      <SoftwareDeveloperSeoContent onOpenModal={() => setShowPopup(true)} />
 
       {/* PRICING */}
       <section className="py-24 px-6 bg-[#0B0F13] border-t border-white/5" id="pricing">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <span className="inline-block bg-[#6366f1]/15 text-[#818cf8] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-              Pricing & Financing
+              Programme Duration &amp; Fee
             </span>
             <h2 className="text-3xl md:text-[44px] font-black text-white tracking-tight mb-3">
-              Invest in your future
+              Software Developer with AI — 24 Weeks
             </h2>
-            <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
+            <p className="text-gray-400 text-lg">Compare the fee and class details of Online Software Development Courses before you apply.</p>
           </div>
+
+          <div className="max-w-3xl mx-auto mb-12 overflow-x-auto rounded-2xl border border-white/10 bg-[#0A0D12]">
+            <table className="w-full table-fixed text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-gray-300 bg-white/[0.03]">
+                  <th className="w-1/2 p-4 font-semibold">Programme Detail</th>
+                  <th className="w-1/2 p-4 font-semibold">Information</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {programmeSummaryRows.map((row) => (
+                  <tr key={row.label}>
+                    <td className="w-1/2 p-4 font-semibold text-white">{row.label}</td>
+                    <td className="w-1/2 p-4 text-gray-300">{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <PaymentPlanWidget basePrice={111999} durationMonths={6} courseName="Software Developer with AI" themeColor="#6366f1" bookingAmount={20000} />
         </div>
       </section>
@@ -757,13 +783,18 @@ const SoftwareDeveloper = () => {
           <h2 className="sd-font-outfit" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "var(--text)", letterSpacing: "-0.02em", textAlign: "center", marginBottom: "48px" }}>Common Questions</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {faqData.map((faq, i) => (
-              <div key={i} className="sd-card" style={{ cursor: "pointer", padding: "0" }} onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}>
-                <div style={{ padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "15px", margin: 0 }}>{faq.q}</h4>
-                  <ChevronDown size={18} style={{ color: "#64748b", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s" }} />
-                </div>
+              <div key={i} className="sd-card" style={{ padding: "0" }}>
+                <button
+                  type="button"
+                  aria-expanded={openFaqIdx === i}
+                  onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}
+                  style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}
+                >
+                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "16px", margin: 0 }}>{faq.q}</h4>
+                  <ChevronDown size={18} style={{ color: "#64748b", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s", flexShrink: 0 }} />
+                </button>
                 {openFaqIdx === i && (
-                  <div style={{ padding: "0 24px 20px", color: "#94a3b8", fontSize: "14px", lineHeight: 1.7 }}>{faq.a}</div>
+                  <div style={{ padding: "0 24px 20px", color: "#94a3b8", fontSize: "15px", lineHeight: 1.7 }}>{faq.a}</div>
                 )}
               </div>
             ))}
@@ -780,14 +811,13 @@ const SoftwareDeveloper = () => {
             WHERE THE HUNGRY BUILD WHAT'S NEXT.
           </div>
 
-          <h2 className="text-4xl md:text-[64px] leading-[1.1] font-black text-white tracking-tight mb-6 sd-font-outfit">
-            Your Next 30 Interviews Calls<br />
-            <span className="text-[#818cf8]">Guaranteed.*</span>
+          <h2 className="text-4xl md:text-[60px] leading-[1.1] font-black text-white tracking-tight mb-6 sd-font-outfit">
+            Start Your Software Development<br />
+            <span className="text-[#818cf8]">Career with Atorax</span>
           </h2>
 
           <p className="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-            Skip the endless applications. Get direct access to 500+ hiring partners<br />
-            and accelerate your path to your next career opportunity.
+            Take the next step in your tech career. Atorax Software Development Courses help you learn to code, build full-stack apps and use AI in the 24-week plan.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
@@ -797,15 +827,15 @@ const SoftwareDeveloper = () => {
               </div>
             </div>
             <button
-              onClick={() => { }}
-              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-white/10 bg-[#161b22] text-white hover:bg-[#1f242c] transition-colors w-full sm:w-auto"
+              onClick={() => setShowPopup(true)}
+              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-white/10 bg-[#161b22] text-white hover:bg-[#1f242c] transition-colors w-full sm:w-auto cursor-pointer"
             >
-              Download Brochure
+              Request a Callback
             </button>
           </div>
 
           <p className="text-[13px] text-gray-500 font-medium">
-            No application fee &bull; Limited to 60 seats per cohort &bull; Results in 48 hours
+            Call +91 9686398362 &bull; 120+ Live Engineering Classes &bull; 1-Year Interview Support
           </p>
         </div>
       </section>

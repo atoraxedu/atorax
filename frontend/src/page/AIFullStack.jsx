@@ -9,16 +9,14 @@ import {
 import AdvancedApplyPopup from "../Components/AdvancedApplyPopup";
 import PremiumCurriculum from "../Components/PremiumCurriculum";
 import ProgramStatsBar from "../Components/ProgramStatsBar";
-import TopOnePercent from "../Components/TopOnePercent";
 import Certification from "./AdvanceCourse/Components/Certification";
 import ApplyNowButton from "./AdvanceCourse/Components/ApplyNowButton";
-import SalaryGrowth from "../Components/SalaryGrowth";
-import CareerOutcomes from "../Components/CareerOutcomes";
-import MarketLeaders from "../Components/MarketLeaders";
 import MeetYourMentors from "../Components/MeetYourMentors";
 import AuthorityMarquee from "../Components/AuthorityMarquee";
 import MncReviews from "../Components/MncReviews";
 import FloatingNav from "../Components/FloatingNav";
+import { Helmet } from "react-helmet-async";
+import AIFullStackSeoContent, { aiFullStackSummaryRows } from "../Components/AIFullStackSeoContent";
 import "./AIFullStack.css"; // Silver scoped CSS
 
 // We reuse the career path images
@@ -28,11 +26,43 @@ import careerPath2 from "../assets/career_path_6_10.png";
 
 /* ─── Static Data ─── */
 const trustStats = [
-  { value: "16 Weeks", label: "Duration" },
-  { value: "20 Interviews", label: "Interview Call Opportunities Guaranteed" },
+  { value: "16 Weeks", label: "Duration (8–10 hrs/week)" },
+  { value: "Up to 20 Calls", label: "Curated Interview Opportunities*" },
   { value: "8+ Projects", label: "Hands-on Practice" },
-
   { value: "AI Integration", label: "Core Focus" },
+];
+
+const fullStackMentors = [
+  {
+    id: 1,
+    name: "Aditya Verma",
+    role: "Lead Full Stack Engineer",
+    company: "InnovateTech",
+    bio: "Aditya brings 8+ years of experience in React, Next.js, TypeScript and scalable cloud deployments, mentoring learners on full-stack architecture and production workflows.",
+    rating: "4.9",
+    reviews: "Highly recommended",
+    image: "/newimages/piece_89.png",
+  },
+  {
+    id: 2,
+    name: "Dr. Rhea Mukherjee",
+    role: "Principal AI Integration Engineer",
+    company: "NovaMind Labs",
+    bio: "Dr. Rhea Mukherjee specialises in integrating OpenAI and Gemini APIs, prompt workflows and safe AI features into production SaaS applications.",
+    rating: "4.9",
+    reviews: "Excellent reviews",
+    image: "/newimages/piece_87.png",
+  },
+  {
+    id: 3,
+    name: "Karthik Subramanian",
+    role: "Senior Backend & Cloud Architect",
+    company: "Atorax",
+    bio: "Karthik leads backend systems with Node.js, PostgreSQL, Prisma, Docker and AWS CI/CD pipelines, guiding learners from REST APIs to live deployment.",
+    rating: "5.0",
+    reviews: "Top rated mentor",
+    image: "/newimages/piece_88.png",
+  },
 ];
 
 
@@ -95,26 +125,26 @@ const sdPhases = [
     title: "Frontend Engineering",
     focusLabel: "CURRICULUM",
     focus: [
-      "W1: Web Dev Foundations (HTML5, CSS Grid, Flexbox)",
-      "W2: Modern JavaScript (DOM, Async, Fetch, ES6+)",
-      "W3: React Development (Components, State, Hooks, Router)",
-      "W4: Advanced Frontend (Next.js, Tailwind CSS, Auth UI)"
+      "HTML5 and CSS: Structure pages with Flexbox, Grid and responsive layouts",
+      "JavaScript: Use ES6+, DOM, Fetch and async code",
+      "React: Build components with state, Hooks and Router",
+      "Next.js and Tailwind CSS: Create fast pages and login screens"
     ],
-    application: "Responsive Business Site, Task Manager App, SaaS Dashboard"
+    application: "Projects: Responsive business website, React task manager and SaaS dashboard"
   },
   {
     id: "phase-2",
     phase: "PHASE 2",
     duration: "WEEKS 5–8",
-    title: "Backend, AI & DevOps",
+    title: "Backend, AI and DevOps",
     focusLabel: "CURRICULUM",
     focus: [
-      "W5: Backend Development (Node.js, Express, REST APIs)",
-      "W6: Databases & Integration (MongoDB, PostgreSQL, Prisma)",
-      "W7: AI-Powered Dev (OpenAI/Gemini APIs, Cursor AI, Copilot)",
-      "W8: Production Ready (Auth, Docker, CI/CD, System Design)"
+      "Node.js, Express & Python AI services: Create servers and REST APIs",
+      "Databases: Store data in MongoDB and PostgreSQL with Prisma",
+      "Security & AI APIs: Set up login, safe access, OpenAI and Gemini",
+      "AI tools & DevOps: Cursor AI, GitHub Copilot, Docker, CI/CD and system design basics"
     ],
-    application: "Full Stack CRM, API Development, AI Business Assistant"
+    application: "Projects: A full-stack CRM, a REST API project and an AI business assistant"
   },
   {
     id: "phase-3",
@@ -123,26 +153,26 @@ const sdPhases = [
     title: "Industry Capstone Projects",
     focusLabel: "CURRICULUM",
     focus: [
-      "W9: E-Commerce Platform (Auth, Cart, Payments, Admin DB)",
-      "W10: AI SaaS Application (AI Chatbot, Generator, Subscriptions)",
-      "W11: Enterprise Management System (CRM, Roles, Analytics)",
-      "W12: Industry Capstone Project (End-to-End Build & Deploy)"
+      "E-commerce platform: Login, cart, payments, admin panel and database work",
+      "AI SaaS application: Chatbot, content generation and subscriptions",
+      "Enterprise system: CRM, user roles and analytics",
+      "Industry capstone: Planning, building and deploying an end-to-end app"
     ],
-    application: "Deliver massive production-ready applications with full backend infrastructure."
+    application: "Bring your skills together in bigger end-to-end apps with real-world workflows."
   },
   {
     id: "phase-4",
     phase: "PHASE 4",
     duration: "WEEKS 13–16",
-    title: "Placement Preparation",
+    title: "Career and Interview Preparation",
     focusLabel: "CURRICULUM",
     focus: [
-      "W13: Resume, GitHub Portfolio & LinkedIn Branding",
-      "W14: Data Structures & Algorithms (100+ LeetCode Problems)",
-      "W15: Technical Interview Prep (Frontend, Backend, System Design)",
-      "W16: Placement Acceleration (Mock Interviews, Referrals, Outreach)"
+      "Improve your resume, GitHub profile and LinkedIn page",
+      "Solve 100+ LeetCode problems",
+      "Prepare for frontend, backend and system design interviews",
+      "Attend mock technical interviews & get referral guidance and job outreach support"
     ],
-    application: "Industry-Ready Resume, Technical Readiness, Job Offer Acceleration"
+    application: "Practise explaining your project choices and data flow with real interview readiness."
   }
 ];
 
@@ -156,15 +186,15 @@ const capstoneProjects = [
 ];
 
 const faqData = [
-  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — up to 20 real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
-  { q: "What happens if I don't clear the skill evaluation?", a: "You'll get clear, specific feedback on what to improve, so you know exactly what to work on before you re-attempt it." },
-
-  { q: "What is the duration of the program?", a: "The program runs for 16 weeks (4 months), 100% online with live interactive sessions." },
-  { q: "Do I need prior coding experience?", a: "No, Phase 1 starts from absolute web foundations (HTML/CSS) before scaling up to React and AI APIs." },
-  { q: "What stacks are covered?", a: "You will master the MERN stack (MongoDB, Express, React, Node.js) along with Next.js, PostgreSQL, Tailwind, and AI APIs." },
-  { q: "Do you provide placement support?", a: "Yes! Weeks 13-16 are completely dedicated to Resume building, DSA (100+ Leetcode), Mock Interviews, and direct Placement Outreach." },
-  { q: "Will I learn how to build AI apps?", a: "Absolutely. You will build an AI Business Assistant and an AI SaaS product utilizing OpenAI/Gemini APIs and Prompt Engineering." },
-  { q: "Are these real, active job openings?", a: "Yes. We work directly with hiring partners on live mandates — not scraped or expired listings." },
+  { q: "1. Which Course Is Best for Full Stack Web Development?", a: "Pick a Full Stack Developer Course that covers frontend, backend, databases, APIs, deployment and projects. The Full Stack Web Development Course at Atorax also adds AI integration." },
+  { q: "2. What Is the Salary of a Full Stack Developer in India?", a: "Pay depends on skills, role, company, city and experience. A Full Stack Web Development Course builds skills but cannot promise a salary." },
+  { q: "3. Can I Learn Full Stack in 3 Months?", a: "You can learn the basics and build a small app in three months. Job-ready skills take longer. Treat a Full Stack Developer Course Online as structured learning, not an instant job promise." },
+  { q: "4. Is Full Stack Development Difficult?", a: "It can feel hard at first because you learn two sides of an app. Small topics and regular projects make it easier. A good Full Stack Web Developer Course breaks the work into clear steps." },
+  { q: "5. Do I Need Coding Experience to Join?", a: "Basic coding helps, but beginners can start with the fundamentals. Confirm the entry rules and ask about a skill check. Even great Full Stack Developer Training needs practice outside class." },
+  { q: "6. What Projects Should a Beginner Build?", a: "Start with a responsive website, task manager or dashboard. Then build a CRM or e-commerce site. Every Full Stack Development Course should include a UI, backend and database project." },
+  { q: "7. What Should I Check Before Choosing a Course?", a: "Check the curriculum, mentors, live format, project depth and interview prep. Also check the fee, recordings and placement terms. Compare each Full Stack Web Developer Course on these points." },
+  { q: "8. Can I Study While Working?", a: "Yes, if the class timings and workload fit your day. Online learning removes travel. Compare each Full Stack Web Development Online Course by weekly hours and deadlines." },
+  { q: "9. Does Atorax Provide Placement Support?", a: "Yes. Atorax lists placement help, mock interviews and up to 20 interview calls. These depend on eligibility and partner availability. The Full Stack Web Development Course page explains the terms." },
 ];
 
 const AIFullStack = () => {
@@ -188,6 +218,18 @@ const AIFullStack = () => {
 
   return (
     <div className="sd-bg">
+      <Helmet>
+        <title>Full Stack Web Development Course | Atorax 16-Week Online Program</title>
+        <meta
+          name="description"
+          content="Atorax offers a 16-week Full Stack Web Development Course for learners in India. Learn React, Node.js, Next.js, databases, APIs, and AI tools with live classes and mentor support."
+        />
+        <meta
+          name="keywords"
+          content="Full Stack Developer Course, Full Stack Development Course, Full Stack Web Development Course, Full Stack Developer Course Online, Full Stack Web Developer Course, Full Stack Web Development Online Course, Full Stack Developer Training"
+        />
+        <link rel="canonical" href="https://www.atorax.com/AIFullStack" />
+      </Helmet>
       <FloatingNav />
       {/* ============================================================
           1. HERO
@@ -222,34 +264,50 @@ const AIFullStack = () => {
               <span className="absolute w-2 h-2 rounded-full bg-slate-300 opacity-100" />
               <span className="absolute w-4 h-4 rounded-full bg-slate-100/40 animate-ping" />
             </div>
-            16-Weeks Professional Program
+            16-Week Full Stack Web Development Course
           </div>
 
           {/* Epic Metallic Typography */}
           <h1
             className="font-black ag-font-outfit mb-8 leading-[1.05] tracking-tight max-w-5xl"
-            style={{ fontSize: "clamp(50px, 9vw, 110px)" }}
+            style={{ fontSize: "clamp(38px, 6.5vw, 84px)" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-300 to-slate-500 pb-2">
-              Full Stack
+              Build Job-Ready Skills with Atorax
             </span>
             <span className="relative inline-block mt-2">
               <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-white to-slate-400 drop-shadow-md">
-                Development + AI
+                Full Stack Web Development Course
               </span>
             </span>
           </h1>
 
           {/* Subtitle */}
           <p
-            className="text-lg md:text-[22px] text-slate-400 mb-16 max-w-3xl leading-relaxed font-medium px-4"
+            className="text-base md:text-[20px] text-slate-300 mb-6 max-w-3xl leading-relaxed font-medium px-4"
           >
-            Master React, Node.js, Next.js, and integrate powerful AI APIs to build, deploy, and scale production-ready applications.
+            Learn React, Node.js, Next.js, databases, APIs and AI integration in a 16-week live online programme. Build 8+ portfolio projects with mentor support and interview preparation.
           </p>
+
+          <div className="flex flex-wrap justify-center gap-2.5 mb-10 px-4 max-w-3xl">
+            {[
+              "From ₹10,000 to reserve",
+              "₹45,999 + 18% GST total",
+              "16 weeks · 8–10 hrs/week",
+              "100% Live online",
+            ].map((chip) => (
+              <span
+                key={chip}
+                className="px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 whitespace-nowrap"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
 
           {/* Hyper-Premium Interactive Elements */}
           <div className="flex flex-col items-center gap-12 px-4">
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
 
               {/* Spinning Conic Gradient Button */}
               <div className="relative group rounded-full p-[2px] overflow-hidden shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_50px_rgba(255,255,255,0.2)] transition-shadow duration-500">
@@ -258,19 +316,27 @@ const AIFullStack = () => {
                 <div className="relative">
                   <ApplyNowButton
                     courseValue="Full Stack Development + AI"
-                    className="!px-12 !py-5 !text-[16px] !rounded-full !bg-black hover:!bg-[#0a0a0a] transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
+                    className="!px-10 !py-4 !text-[15px] !rounded-full !bg-black hover:!bg-[#0a0a0a] transition-colors backdrop-blur-2xl text-white font-black tracking-wide"
                     label="Apply Now"
                   />
                 </div>
               </div>
 
-              {/* Glass Outline Button */}
+              {/* Request a Callback */}
               <button
                 onClick={() => setShowPopup(true)}
-                className="px-12 py-5 text-[16px] font-black tracking-wide rounded-full border border-slate-600 bg-white/5 backdrop-blur-2xl text-slate-300 hover:bg-white/10 hover:border-slate-400 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                className="px-8 py-4 text-[15px] font-black tracking-wide rounded-full border border-emerald-500/50 bg-emerald-500/10 backdrop-blur-2xl text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer"
+              >
+                Request a Callback
+              </button>
+
+              {/* View Curriculum */}
+              <a
+                href="#curriculum"
+                className="px-8 py-4 text-[15px] font-black tracking-wide rounded-full border border-slate-600 bg-white/5 backdrop-blur-2xl text-slate-300 hover:bg-white/10 hover:border-slate-400 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] inline-flex items-center justify-center"
               >
                 View Curriculum
-              </button>
+              </a>
             </div>
 
             {/* Ice White Placement Banner */}
@@ -286,8 +352,8 @@ const AIFullStack = () => {
                   <Briefcase className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-slate-400 text-[10px] font-bold mb-0.5">Placements</p>
-                  <p className="text-white text-[20px] font-bold leading-none">1100+</p>
+                  <p className="text-slate-400 text-xs font-bold mb-0.5">Alumni Placed</p>
+                  <p className="text-white text-[20px] font-bold leading-none">1,100+*</p>
                 </div>
               </div>
 
@@ -300,8 +366,8 @@ const AIFullStack = () => {
                   <TrendingUp className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-slate-400 text-[10px] font-bold mb-0.5">Salary Hike</p>
-                  <p className="text-white text-[18px] font-bold leading-[1.1]">Upto <br /> 350%</p>
+                  <p className="text-slate-400 text-xs font-bold mb-0.5">Salary Hike</p>
+                  <p className="text-white text-[18px] font-bold leading-[1.1]">Up to <br /> 350%*</p>
                 </div>
               </div>
 
@@ -314,11 +380,15 @@ const AIFullStack = () => {
                   <Landmark className="text-white" size={18} strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-slate-400 text-[10px] font-bold mb-0.5">ROI on Course</p>
-                  <p className="text-white text-[20px] font-bold leading-none">10x to 20X</p>
+                  <p className="text-slate-400 text-xs font-bold mb-0.5">Estimated ROI</p>
+                  <p className="text-white text-[20px] font-bold leading-none">10x to 20x*</p>
                 </div>
               </div>
             </motion.div>
+
+            <p className="text-xs text-slate-400 max-w-xl">
+              *Historical alumni outcomes vary by prior experience, portfolio quality and interview performance. Interview calls are not job guarantees.
+            </p>
           </div>
         </div>
       </section>
@@ -328,36 +398,21 @@ const AIFullStack = () => {
 
       {/* COLLABORATION COMPANY MARQUEE */}
       <AuthorityMarquee theme="dark" />
-      <MncReviews />
-
-      {/* TOP ONE PERCENT (PROGRAM HIGHLIGHTS) */}
-      <TopOnePercent
-        badge="Program Highlights"
-        title="Engineered for"
-        titleHighlight="Full Stack Leaders"
-        subtitle="Gain the technical depth required to build complex scalable architectures, SaaS applications, and integrate cutting edge AI models."
-      />
+      <MncReviews domain="AIFullStack" />
 
       {/* CAREER TRACKS */}
       <section id="paths" className="py-12 md:py-24 px-6 bg-[#0a0a0a] border-t border-slate-900">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-            <div>
-              <span className="inline-block bg-slate-800 text-white border border-slate-700 font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Career Tracks
-              </span>
-              <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight leading-tight">
-                Find the right track for your role
-              </h2>
-              <p className="text-slate-400 text-lg mt-3">
-                A dedicated software engineering track for every stage of your career.
-              </p>
-            </div>
-            <ApplyNowButton
-              courseValue="Full Stack Development + AI"
-              className="!px-6 !py-3 !text-sm !rounded-xl whitespace-nowrap !bg-white hover:!bg-slate-200 !text-black"
-              label="Start Engineering →"
-            />
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-slate-800 text-white border border-slate-700 font-extrabold text-xs uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
+              Career Tracks
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight leading-tight">
+              Find the right track for your role
+            </h2>
+            <p className="text-slate-400 text-lg mt-3">
+              A dedicated software engineering track for every stage of your career.
+            </p>
           </div>
 
           <div
@@ -447,15 +502,13 @@ const AIFullStack = () => {
       {/* PROJECTS */}
       <section id="projects" className="py-12 md:py-24 px-6 bg-[#0a0a0a] border-t border-slate-900">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-            <div>
-              <span className="inline-block bg-slate-800 text-white border border-slate-700 font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-                Projects
-              </span>
-              <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight">
-                Flagship Engineering Portfolios
-              </h2>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="inline-block bg-slate-800 text-white border border-slate-700 font-extrabold text-xs uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
+              Projects
+            </span>
+            <h2 className="text-3xl md:text-[44px] font-black ag-font-outfit text-white tracking-tight">
+              Flagship Engineering Portfolios
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -489,16 +542,11 @@ const AIFullStack = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-                    {project.tools.slice(0, 3).map(t => (
-                      <span key={t} className="text-[10px] font-semibold bg-black border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg">
+                    {project.tools.map((t) => (
+                      <span key={t} className="text-xs font-semibold bg-black border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg">
                         {t}
                       </span>
                     ))}
-                    {project.tools.length > 3 && (
-                      <span className="text-[10px] font-semibold bg-black border border-slate-700 text-slate-400 px-3 py-1.5 rounded-lg">
-                        +{project.tools.length - 3}
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex items-center text-sm font-bold text-white group-hover:translate-x-2 transition-transform duration-300 pt-4 border-t border-slate-800">
@@ -575,30 +623,54 @@ const AIFullStack = () => {
         </div>
       </section>
 
-      {/* SALARY GROWTH */}
-      <SalaryGrowth domain="AIFullStack" />
-
-      {/* CAREER OUTCOMES */}
-      <CareerOutcomes domain="AIFullStack" />
-
-      {/* MARKET LEADERS */}
-      <MarketLeaders />
-
       {/* MEET YOUR MENTORS */}
-      <MeetYourMentors />
+      <MeetYourMentors mentorsData={fullStackMentors} />
+
+      {/* SEO CONTENT SECTIONS */}
+      <AIFullStackSeoContent onOpenModal={() => setShowPopup(true)} />
 
       {/* PRICING */}
       <section className="py-12 md:py-24 px-6 bg-[#0a0a0a] border-t border-white/5" id="pricing">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-block bg-[#10b981]/15 text-[#10b981] font-extrabold text-[11px] uppercase tracking-[1.5px] px-5 py-2 rounded-full mb-5">
-              Pricing & Financing
+              Programme Format, Support and Fee
             </span>
             <h2 className="text-3xl md:text-[44px] font-black text-white tracking-tight mb-3">
               Invest in your future
             </h2>
-            <p className="text-gray-400 text-lg">Transparent pricing. Flexible payment options.</p>
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+              The Full Stack Web Development Course runs for 16 weeks with 100% live interactive classes.
+            </p>
           </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#050505] max-w-4xl mx-auto mb-10">
+            <table className="w-full table-fixed text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03]">
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#10b981]">
+                    Detail
+                  </th>
+                  <th className="w-1/2 py-4 px-6 text-xs font-extrabold uppercase tracking-wider text-[#10b981]">
+                    Information
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {aiFullStackSummaryRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="w-1/2 py-4 px-6 font-bold text-white">{row.label}</td>
+                    <td className="w-1/2 py-4 px-6 text-gray-300">{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-center text-sm text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+            This Full Stack Development Course suits working learners too. Check batch timings, weekly workload and deadlines first. A Full Stack Developer Course Online needs steady time each week. Placement help depends on eligibility and partner availability. Interview calls are not job offers. Confirm payment terms with admissions.
+          </p>
+
           <PaymentPlanWidget basePrice={45999} durationMonths={4} courseName="Full Stack Development + AI" themeColor="#10b981" />
         </div>
       </section>
@@ -609,13 +681,18 @@ const AIFullStack = () => {
           <h2 className="ag-font-outfit" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "var(--text)", letterSpacing: "-0.02em", textAlign: "center", marginBottom: "48px" }}>Common Questions</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {faqData.map((faq, i) => (
-              <div key={i} className="ag-card" style={{ cursor: "pointer", padding: "0" }} onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}>
-                <div style={{ padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "15px", margin: 0 }}>{faq.q}</h4>
-                  <ChevronDown size={18} style={{ color: "#a1a1aa", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s" }} />
-                </div>
+              <div key={i} className="ag-card" style={{ padding: "0" }}>
+                <button
+                  type="button"
+                  aria-expanded={openFaqIdx === i}
+                  onClick={() => setOpenFaqIdx(openFaqIdx === i ? null : i)}
+                  style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}
+                >
+                  <h4 style={{ fontWeight: 700, color: "var(--text)", fontSize: "16px", margin: 0 }}>{faq.q}</h4>
+                  <ChevronDown size={18} style={{ color: "#a1a1aa", transform: openFaqIdx === i ? "rotate(180deg)" : "none", transition: "transform 0.3s", flexShrink: 0 }} />
+                </button>
                 {openFaqIdx === i && (
-                  <div style={{ padding: "0 24px 20px", color: "#a1a1aa", fontSize: "14px", lineHeight: 1.7 }}>{faq.a}</div>
+                  <div style={{ padding: "0 24px 20px", color: "#a1a1aa", fontSize: "15px", lineHeight: 1.7 }}>{faq.a}</div>
                 )}
               </div>
             ))}
@@ -632,14 +709,12 @@ const AIFullStack = () => {
             WHERE THE HUNGRY BUILD WHAT'S NEXT.
           </div>
 
-          <h2 className="text-3xl md:text-[48px] leading-[1.2] font-black text-white tracking-tight mb-6 ag-font-outfit max-w-4xl mx-auto">
-            Your Next Role Won't Come From More Applications.<br />
-            <span className="text-slate-300">It Will Come From Becoming Impossible to Ignore.</span>
+          <h2 className="text-3xl md:text-[46px] leading-[1.2] font-black text-white tracking-tight mb-6 ag-font-outfit max-w-4xl mx-auto">
+            Enrol in the Full Stack Web Development Course Today!
           </h2>
 
-          <p className="text-slate-400 text-lg md:text-xl mb-10 max-w-4xl mx-auto leading-relaxed">
-            Up to 20 Guaranteed Interview Opportunities* &bull; 500+ Hiring Partners &bull; Real Projects &bull; Expert Mentorship<br />
-            <span className="font-semibold mt-3 inline-block text-white">Built for professionals who refuse average.</span>
+          <p className="text-slate-300 text-base md:text-lg mb-10 max-w-4xl mx-auto leading-relaxed">
+            Build web skills and add AI features to your work. Explore the Full Stack Web Development Course and review the 16-week curriculum. A Full Stack Web Development Online Course like this gives you live classes, projects and career support. Join the Full Stack Web Development Course today.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 w-full sm:w-auto">
@@ -649,16 +724,56 @@ const AIFullStack = () => {
               </div>
             </div>
             <button
-              onClick={() => { }}
-              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-slate-700 bg-[#111] text-white hover:bg-slate-800 transition-colors w-full sm:w-auto"
+              onClick={() => setShowPopup(true)}
+              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors w-full sm:w-auto cursor-pointer"
+            >
+              Request a Callback
+            </button>
+            <button
+              onClick={() => setShowPopup(true)}
+              className="px-8 py-4 text-[16px] font-bold rounded-xl border border-slate-700 bg-[#111] text-white hover:bg-slate-800 transition-colors w-full sm:w-auto cursor-pointer"
             >
               Download Brochure
             </button>
           </div>
 
-          <p className="text-[13px] text-slate-500 font-medium">
-            No application fee &bull; Limited to 60 seats per cohort &bull; Results in 48 hours
-          </p>
+          <div className="flex flex-wrap justify-center items-center gap-5 text-sm text-slate-400">
+            <a
+              href="https://api.whatsapp.com/send/?phone=919686398362&text=Hi+Atorax%2C+I+have+questions+regarding+the+program&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 font-bold hover:underline"
+            >
+              WhatsApp Enquiries
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.facebook.com/people/AtoraX/61589077190793/?mibextid=wwXIfr&rdid=tp7oeVDBcZCUJrmk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18zArK79ac%2F%3Fmibextid%3DwwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Facebook
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.instagram.com/atorax_?vrfl=MWVpOG95NXR3NW9iMQ%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              Instagram
+            </a>
+            <span>&bull;</span>
+            <a
+              href="https://www.linkedin.com/company/atorax/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Clock, ArrowRight, Calendar, Search } from "lucide-react";
 import { mockArticles } from "../data/blogArticles";
@@ -85,8 +86,8 @@ const Blog = () => {
       <main className="max-w-7xl mx-auto px-6 pb-24">
         
         {/* Featured Article */}
-        {activeCategory === "All" && searchQuery === "" && featuredArticle && (
-          <a href={featuredArticle.url} target="_blank" rel="noopener noreferrer" className="block mb-16 group cursor-pointer">
+        {activeCategory === "All" && searchQuery === "" && featuredArticle && (() => {
+          const featuredContent = (
             <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-white/[0.02] flex flex-col md:flex-row min-h-[400px] hover:border-white/20 hover:shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-all duration-500">
               <div className="w-full md:w-1/2 relative overflow-hidden bg-[#0a0a12]">
                 <img 
@@ -121,22 +122,25 @@ const Blog = () => {
                 </div>
               </div>
             </div>
-          </a>
-        )}
+          );
+
+          return featuredArticle.slug ? (
+            <Link to={`/blog/${featuredArticle.slug}`} className="block mb-16 group cursor-pointer">
+              {featuredContent}
+            </Link>
+          ) : (
+            <a href={featuredArticle.url} target="_blank" rel="noopener noreferrer" className="block mb-16 group cursor-pointer">
+              {featuredContent}
+            </a>
+          );
+        })()}
 
         {/* Article Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence>
-            {gridArticles.map((article, idx) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                key={article.id}
-              >
-                <a href={article.url} target="_blank" rel="noopener noreferrer" className="block group bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden hover:border-white/20 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+            {gridArticles.map((article, idx) => {
+              const cardInner = (
+                <>
                   <div className="h-48 w-full relative overflow-hidden bg-[#0a0a12]">
                     <img 
                       src={article.image} 
@@ -162,9 +166,30 @@ const Blog = () => {
                       <span className="flex items-center gap-1.5"><Clock size={13} /> {article.readTime}</span>
                     </div>
                   </div>
-                </a>
-              </motion.div>
-            ))}
+                </>
+              );
+
+              return (
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  key={article.id}
+                >
+                  {article.slug ? (
+                    <Link to={`/blog/${article.slug}`} className="block group bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden hover:border-white/20 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                      {cardInner}
+                    </Link>
+                  ) : (
+                    <a href={article.url} target="_blank" rel="noopener noreferrer" className="block group bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden hover:border-white/20 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                      {cardInner}
+                    </a>
+                  )}
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
           {gridArticles.length === 0 && (
             <div className="col-span-full py-20 text-center text-gray-500">

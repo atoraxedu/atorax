@@ -45,6 +45,7 @@ import AIEngineering from "./page/AIEngineering";
 import SoftwareDeveloper from "./page/SoftwareDeveloper";
 import AIFullStack from "./page/AIFullStack";
 import Blog from "./page/Blog";
+import BlogPost from "./page/BlogPost";
 // Admin
 import AdminHeader from "./Admin/AdminHeader";
 import AddCourse from "./Admin/AddCourse";
@@ -478,7 +479,7 @@ const AppContent = () => {
         <HRHeader />
       ) : userheaderPaths.includes(location.pathname.toLowerCase()) ? (
         <UserHeader />
-      ) : (headerPaths.includes(location.pathname.toLowerCase()) || location.pathname.toLowerCase().startsWith('/mentorship/') || location.pathname.toLowerCase().startsWith('/masterclass/')) ? (
+      ) : (headerPaths.includes(location.pathname.toLowerCase()) || location.pathname.toLowerCase().startsWith('/mentorship/') || location.pathname.toLowerCase().startsWith('/masterclass/') || location.pathname.toLowerCase().startsWith('/blog/')) ? (
         <Header />
       ) : null}
 
@@ -500,6 +501,7 @@ const AppContent = () => {
         <Route path="/events" element={<TalentHunt />} />
         <Route path="/EventRegister" element={<EventRegister />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/Advance" element={<Advance />} />
         <Route path="/AgenticAndGenAI" element={<AgenticAndGenAI />} />
         <Route path="/AIEngineering" element={<Navigate to="/Advance" replace />} />

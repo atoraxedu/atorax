@@ -26,7 +26,7 @@ const ReviewCard = ({ review }) => (
     <div className="pt-4 border-t border-white/10 mt-4 flex items-center justify-between z-10">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 group-hover:border-primary transition-colors">
-          <img src={review.image} alt={review.name} className="w-full h-full object-cover" />
+          <img src={review.image} alt={review.name} loading="lazy" className="w-full h-full object-cover" />
         </div>
         <div>
           <h4 className="text-white font-bold text-base leading-tight">{review.name}</h4>
@@ -42,8 +42,29 @@ const ReviewCard = ({ review }) => (
   </div>
 );
 
-const MncReviews = () => {
-  // Split 23 reviews into two rows
+const DOMAIN_REVIEW_IDS = {
+  DataAnalytics: new Set([1, 8, 12, 14, 16, 18]),
+  SoftwareDeveloper: new Set([6, 13, 22, 9, 2, 4]),
+  AIFullStack: new Set([2, 9, 13, 17, 22, 23]),
+};
+
+const DOMAIN_SUBTITLES = {
+  DataAnalytics:
+    "Meet our Data Analytics, BI, and Data Science graduates working across leading analytics teams.",
+  SoftwareDeveloper:
+    "Meet our Software Engineering, Backend, and Full-Stack graduates building production systems at top tech firms.",
+  AIFullStack:
+    "Meet our Full-Stack and AI Integration graduates shipping modern web applications across leading engineering teams.",
+};
+
+const MncReviews = ({ domain }) => {
+  const domainIds = domain ? DOMAIN_REVIEW_IDS[domain] : null;
+  const isFiltered = Boolean(domainIds);
+  const filteredReviews = isFiltered
+    ? reviewsData.filter((r) => domainIds.has(r.id))
+    : [];
+
+  // Split 23 reviews into two rows for default marquee
   const row1 = reviewsData.slice(0, 12);
   const row2 = reviewsData.slice(12, 23);
 
@@ -118,30 +139,42 @@ const MncReviews = () => {
           transition={{ delay: 0.2 }}
           className="text-gray-400 text-lg max-w-2xl mx-auto"
         >
-          Meet our graduates who transformed their careers. We've placed hundreds of candidates from diverse backgrounds into top-tier tech roles.
+          {isFiltered
+            ? DOMAIN_SUBTITLES[domain]
+            : "Meet our graduates who transformed their careers. We've placed hundreds of candidates from diverse backgrounds into top-tier tech roles."}
         </motion.p>
       </div>
 
-      <div className="relative z-10">
-        <div className="mb-6">
-          <Slider {...settingsRow1}>
-            {row1.map((review, idx) => (
-              <ReviewCard key={`row1-${idx}`} review={review} />
-            ))}
-          </Slider>
+      {isFiltered ? (
+        <div className="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredReviews.map((review) => (
+            <div key={review.id} className="[&>div]:mx-0 [&>div]:h-full">
+              <ReviewCard review={review} />
+            </div>
+          ))}
         </div>
-        <div>
-          <Slider {...settingsRow2}>
-            {row2.map((review, idx) => (
-              <ReviewCard key={`row2-${idx}`} review={review} />
-            ))}
-          </Slider>
-        </div>
+      ) : (
+        <div className="relative z-10">
+          <div className="mb-6">
+            <Slider {...settingsRow1}>
+              {row1.map((review, idx) => (
+                <ReviewCard key={`row1-${idx}`} review={review} />
+              ))}
+            </Slider>
+          </div>
+          <div>
+            <Slider {...settingsRow2}>
+              {row2.map((review, idx) => (
+                <ReviewCard key={`row2-${idx}`} review={review} />
+              ))}
+            </Slider>
+          </div>
 
-        {/* Gradient Fades for Smooth Edges */}
-        <div className="absolute top-0 bottom-0 left-0 w-32 bg-gradient-to-r from-[#07090b] to-transparent pointer-events-none z-20" />
-        <div className="absolute top-0 bottom-0 right-0 w-32 bg-gradient-to-l from-[#07090b] to-transparent pointer-events-none z-20" />
-      </div>
+          {/* Gradient Fades for Smooth Edges */}
+          <div className="absolute top-0 bottom-0 left-0 w-32 bg-gradient-to-r from-[#07090b] to-transparent pointer-events-none z-20" />
+          <div className="absolute top-0 bottom-0 right-0 w-32 bg-gradient-to-l from-[#07090b] to-transparent pointer-events-none z-20" />
+        </div>
+      )}
     </section>
   );
 };
