@@ -24,7 +24,7 @@ const heroImages = [cyberTechBg, cyberTechBg2, cyberTechBg3];
 
 const trustStats = [
   { value: "24 Weeks", label: "Duration (8–12 hrs/week)" },
-  { value: "Up to 30 Calls", label: "Curated Interview Opportunities*" },
+  { value: "20 Guaranteed Calls", label: "Interview Call Opportunities" },
   { value: "60 Students", label: "Cohort Batch Size" },
   { value: "5 Capstones", label: "Enterprise AI Projects" },
 ];
@@ -165,7 +165,7 @@ const COMPARE = [
   { f: "Live 1:1 Mentorship from working AI Engineers", a: true, o: false },
   { f: "5 Production-Grade Capstone Projects", a: true, o: false },
   { f: "Anthropic SDE Certification (Industry Recognised)", a: true, o: false },
-  { f: "Dedicated Placement Team + 15+ Interview Opportunities", a: true, o: false },
+  { f: "Dedicated Placement Team + 20 Guaranteed Interview Calls", a: true, o: false },
   { f: "Real Enterprise Use Cases — not toy tutorials", a: true, o: false },
   { f: "LangChain + LangGraph + CrewAI coverage", a: true, o: false },
   { f: "AI Infrastructure, Observability & Cost Engineering", a: true, o: false },

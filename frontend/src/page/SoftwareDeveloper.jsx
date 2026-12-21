@@ -159,7 +159,7 @@ const toolsList = [
 /* ─── Static Data ─── */
 const trustStats = [
   { value: "24 Weeks", label: "Duration" },
-  { value: "30 Interviews", label: "Interview Call Opportunities Guaranteed" },
+  { value: "20 Guaranteed Calls", label: "Interview Call Opportunities" },
   // { value: "20", label: "Interview Opportunities" },
   { value: "120+ Hours", label: "Hands-on Practice" },
   { value: "6 Capstones", label: "Real Projects" },

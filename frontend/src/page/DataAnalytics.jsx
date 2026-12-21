@@ -32,7 +32,7 @@ import careerPath2 from "../assets/career_path_6_10.png";
 /* ─── Static Data ─── */
 const trustStats = [
   { value: "16 Weeks", label: "Duration (8–10 hrs/week)" },
-  { value: "Up to 20 Calls", label: "Curated Interview Opportunities*" },
+  { value: "10 Guaranteed Calls", label: "Interview Call Opportunities" },
   { value: "8+ Projects", label: "Hands-on Portfolio" },
   { value: "AI Analytics", label: "Core Focus" },
 ];
@@ -199,7 +199,7 @@ const faqData = [
   { q: "6. What Is Taught in a Data Analyst Certification Course?", a: "A Data Analyst Certification Course may cover cleaning, databases, statistics, Python and dashboards. Atorax adds Generative AI and projects." },
   { q: "7. How Is Generative AI Used in AI Powered Data Analytics?", a: "It explains code, drafts SQL or Python and suggests questions. In AI Powered Data Analytics, analysts must check every output." },
   { q: "8. Can I Study Through Data Analytics Certification Online While Working?", a: "Yes. Check each Data Analytics Certification Online option for class timings, workload and recordings." },
-  { q: "9. Does the Course Guarantee a Job?", a: "No. Atorax lists placement help and up to 20 interview calls, subject to eligibility and terms." },
+  { q: "9. Does the Course Guarantee a Job?", a: "No. Atorax lists placement help and 10 guaranteed interview calls, subject to eligibility and terms." },
 ];
 
 const DataAnalytics = () => {

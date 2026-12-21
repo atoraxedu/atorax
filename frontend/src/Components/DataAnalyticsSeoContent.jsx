@@ -84,7 +84,7 @@ export const dataAnalyticsSummaryRows = [
   { label: "Duration", value: "16 weeks (8–10 hrs/week)" },
   { label: "Format", value: "100% live interactive classes" },
   { label: "Projects", value: "8+ portfolio projects" },
-  { label: "Interview support", value: "Up to 20 curated interview calls*" },
+  { label: "Interview support", value: "10 Guaranteed interview calls" },
   { label: "Hiring network", value: "500+ hiring partners" },
   { label: "Programme fee", value: "₹45,999 + 18% GST" },
   { label: "Seat reservation", value: "₹10,000 + 18% GST" },

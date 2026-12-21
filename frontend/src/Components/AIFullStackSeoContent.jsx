@@ -100,7 +100,7 @@ const courseBenefits = [
   },
   {
     title: "Interview prep",
-    desc: "Practise in mock interviews. Up to 20 interview calls, not job guarantees.",
+    desc: "Practise in mock interviews. 10 guaranteed interview calls, not job guarantees.",
   },
   {
     title: "Live classes",
@@ -293,7 +293,7 @@ export const aiFullStackSummaryRows = [
   { label: "Duration", value: "16 weeks" },
   { label: "Format", value: "Live interactive classes" },
   { label: "Projects", value: "8+ projects" },
-  { label: "Interview opportunities", value: "Up to 20 interview calls" },
+  { label: "Interview opportunities", value: "10 Guaranteed interview calls" },
   { label: "Hiring network", value: "500+ companies" },
   { label: "Recordings", value: "Lifetime access" },
   { label: "Programme fee", value: "₹45,999 + 18% GST" },

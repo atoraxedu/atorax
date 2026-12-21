@@ -27,7 +27,7 @@ import careerPath2 from "../assets/career_path_6_10.png";
 /* ─── Static Data ─── */
 const trustStats = [
   { value: "16 Weeks", label: "Duration (8–10 hrs/week)" },
-  { value: "Up to 20 Calls", label: "Curated Interview Opportunities*" },
+  { value: "10 Guaranteed Calls", label: "Interview Call Opportunities" },
   { value: "8+ Projects", label: "Hands-on Practice" },
   { value: "AI Integration", label: "Core Focus" },
 ];
@@ -194,7 +194,7 @@ const faqData = [
   { q: "6. What Projects Should a Beginner Build?", a: "Start with a responsive website, task manager or dashboard. Then build a CRM or e-commerce site. Every Full Stack Development Course should include a UI, backend and database project." },
   { q: "7. What Should I Check Before Choosing a Course?", a: "Check the curriculum, mentors, live format, project depth and interview prep. Also check the fee, recordings and placement terms. Compare each Full Stack Web Developer Course on these points." },
   { q: "8. Can I Study While Working?", a: "Yes, if the class timings and workload fit your day. Online learning removes travel. Compare each Full Stack Web Development Online Course by weekly hours and deadlines." },
-  { q: "9. Does Atorax Provide Placement Support?", a: "Yes. Atorax lists placement help, mock interviews and up to 20 interview calls. These depend on eligibility and partner availability. The Full Stack Web Development Course page explains the terms." },
+  { q: "9. Does Atorax Provide Placement Support?", a: "Yes. Atorax lists placement help, mock interviews and 10 guaranteed interview calls. These depend on eligibility and partner availability. The Full Stack Web Development Course page explains the terms." },
 ];
 
 const AIFullStack = () => {

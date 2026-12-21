@@ -337,7 +337,7 @@ export default function SoftwareDeveloperSeoContent({ onOpenModal }) {
 
           <div className="max-w-4xl mx-auto rounded-2xl bg-[#0A0D12] border border-white/10 p-6 text-center text-sm text-gray-300 leading-relaxed space-y-2 mb-16">
             <p className="m-0">
-              Atorax lists one year of interview support, 30 interview calls and 500+ hiring
+              Atorax lists one year of interview support, 20 guaranteed interview calls and 500+ hiring
               companies. These are chances, not a job guarantee. Your result depends on your skills,
               practice, interview performance and open roles.
             </p>

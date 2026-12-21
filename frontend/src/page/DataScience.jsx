@@ -34,7 +34,7 @@ import careerPath2 from "../assets/career_path_6_10.png";
 /* ─── Static Data ─── */
 const trustStats = [
   { value: "16 Weeks", label: "Duration" },
-  { value: "20 Interviews", label: "Interview Call Opportunities Guaranteed" },
+  { value: "10 Guaranteed Calls", label: "Interview Call Opportunities" },
   { value: "10+ Projects", label: "Hands-on Practice" },
   // { value: "1 Capstone", label: "Real Projects" },
   { value: "GenAI", label: "Core Focus" },
@@ -161,7 +161,7 @@ const capstoneProjects = [
 ];
 
 const faqData = [
-  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — up to 20 real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
+  { q: "Is this a job guarantee or an interview guarantee?", a: "An interview guarantee — 10 guaranteed real interview opportunities with vetted hiring partners. Whether you convert depends on your performance, which is exactly why prep is built into the program." },
   { q: "What happens if I don't clear the skill evaluation?", a: "You'll get clear, specific feedback on what to improve, so you know exactly what to work on before you re-attempt it." },
 
   { q: "What is the duration of the program?", a: "The program runs for 16 weeks (4 months), 100% online with live weekend sessions." },
@@ -663,7 +663,7 @@ const DataScience = () => {
           </h2>
 
           <p className="text-gray-400 text-lg md:text-xl mb-10 max-w-4xl mx-auto leading-relaxed">
-            Up to 20 Guaranteed Interview Opportunities* &bull; 500+ Hiring Partners &bull; Real Projects &bull; Expert Mentorship<br />
+            10 Guaranteed Interview Calls* &bull; 500+ Hiring Partners &bull; Real Projects &bull; Expert Mentorship<br />
             <span className="font-semibold mt-3 inline-block text-white">Built for professionals who refuse average.</span>
           </p>
 

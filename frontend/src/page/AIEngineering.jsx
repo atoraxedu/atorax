@@ -30,7 +30,7 @@ const trustStats = [
   { value: "4 Months", label: "Program Duration" },
   { value: "16 Weeks", label: "Live Intensive Training" },
   { value: "5 Capstones", label: "Enterprise Projects" },
-  { value: "15  Calls", label: "Guaranteed Interview Engine" },
+  { value: "10 Calls", label: "Guaranteed Interview Calls" },
   { value: "60 Seats", label: "Strict Cohort Limit" },
 ];
 
@@ -418,7 +418,7 @@ const FAQS = [
   },
   {
     q: "Is placement assistance included?",
-    a: "Yes! Placement preparation runs in parallel with technical training from Week 1 to Week 16. You receive ATS resume engineering, GitHub & LinkedIn reviews, AI system design mock rounds, coding interviews, and up to 30 curated interview call opportunities with 200+ hiring partners."
+    a: "Yes! Placement preparation runs in parallel with technical training from Week 1 to Week 16. You receive ATS resume engineering, GitHub & LinkedIn reviews, AI system design mock rounds, coding interviews, and 10 guaranteed interview calls with 200+ hiring partners."
   },
   {
     q: "Is EMI available?",
@@ -864,7 +864,7 @@ const AIEngineering = () => {
               </span>
               <ChevronRight size={14} className="text-emerald-400 hidden sm:block" />
               <span className="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                W13–16: 30 Interview Calls
+                W13–16: 10 Guaranteed Interview Calls
               </span>
             </div>
           </div>

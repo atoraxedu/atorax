@@ -122,7 +122,7 @@ export const agenticSummaryRows = [
   { label: "Batch size", value: "60 students" },
   { label: "Enterprise capstones", value: "5" },
   { label: "Mock interviews", value: "10+" },
-  { label: "Interview calls", value: "30 listed" },
+  { label: "Interview calls", value: "20 Guaranteed interview calls" },
   { label: "Total fee", value: "₹1,21,999 + 18% GST" },
   { label: "Seat reservation", value: "₹20,000 + 18% GST" },
   { label: "Recordings", value: "Lifetime access" },
@@ -252,7 +252,7 @@ const AgenticGenAISeoContent = ({ onOpenModal }) => {
             </div>
 
             <p className="text-center text-sm text-gray-400 max-w-3xl mx-auto">
-              Atorax lists 30 interview calls and 500+ hiring companies. These are interview chances, not job guarantees. Compare Generative AI Courses by project work, mentor support and deployment practice.
+              Atorax lists 20 guaranteed interview calls and 500+ hiring companies. These are interview chances, not job guarantees. Compare Generative AI Courses by project work, mentor support and deployment practice.
             </p>
           </div>
 
