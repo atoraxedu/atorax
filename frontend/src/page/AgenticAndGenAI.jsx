@@ -244,10 +244,10 @@ const AgenticAndGenAI = () => {
   return (
     <div className="ato-page">
       <Helmet>
-        <title>Agentic AI and Generative AI Certification Course | Atorax 24-Week Program</title>
+        <title>Agentic AI and Generative AI Certification Course Online</title>
         <meta
           name="description"
-          content="Atorax offers a 24-week Generative AI Certification Course covering LLM engineering, RAG, agent workflows, and deployment with five enterprise projects and mentor support."
+          content="Build smart AI workflows with Atorax's Agentic AI and Generative AI Certification Course Online-hands-on projects and career support. Call 9686398362."
         />
         <meta
           name="keywords"

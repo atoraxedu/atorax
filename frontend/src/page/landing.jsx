@@ -406,8 +406,8 @@ const HomePage = () => {
   return (
     <div className="lp-bg min-h-screen selection:bg-[#173D2B]/20">
       <Helmet>
-        <title>Atorax | Premium Advanced Tech Programs & Elite Placements</title>
-        <meta name="description" content="Accelerate your technology career with industry-led advanced software engineering, AI, and data science programs backed by 1:1 expert mentorship." />
+        <title>Atorax - Best Institute for Online Tech and AI Skill Courses</title>
+        <meta name="description" content="Atorax is a leading online institute building job ready tech and AI talent with hands on experience, real mentorship, and placement support. Join us today." />
       </Helmet>
 
       {/* ─── Hero Section ─── */}

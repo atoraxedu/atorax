@@ -219,10 +219,10 @@ const AIFullStack = () => {
   return (
     <div className="sd-bg">
       <Helmet>
-        <title>Full Stack Web Development Course | Atorax 16-Week Online Program</title>
+        <title>Full Stack Web Development Course Online with AI - Atorax</title>
         <meta
           name="description"
-          content="Atorax offers a 16-week Full Stack Web Development Course for learners in India. Learn React, Node.js, Next.js, databases, APIs, and AI tools with live classes and mentor support."
+          content="Master AI and coding with Atorax Full Stack Web Development Course Online, GenAI projects, 1:1 mentorship, and placement help. Call 9686398362 now!"
         />
         <meta
           name="keywords"

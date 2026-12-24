@@ -350,10 +350,10 @@ const SoftwareDeveloper = () => {
   return (
     <div className="sd-bg">
       <Helmet>
-        <title>Software Development Courses Online | Software Developer with AI | Atorax</title>
+        <title>Software Development Courses Online for Beginners - Atorax</title>
         <meta
           name="description"
-          content="Atorax offers a 24-week online Software Developer with AI programme. Learn coding, full-stack skills, cloud tools, and AI with 120+ live hours, 6 capstone projects, and 1-year interview support."
+          content="Enroll in Atorax Software Development Courses Online with AI, system design, 1:1 mentorship & placement support. Call 9686398362 for free counseling."
         />
         <meta
           name="keywords"

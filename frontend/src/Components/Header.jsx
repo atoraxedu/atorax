@@ -1,10 +1,17 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo3 from "../assets/atorax_logo_non_trans.png";
 import AdvancedApplyPopup from "./AdvancedApplyPopup";
 
+const programCourses = [
+  { label: "Data Analytics & Generative AI", duration: "4 Months", to: "/DataAnalytics" },
+  { label: "Full Stack Development + AI", duration: "4 Months", to: "/AIFullStack" },
+  { label: "Software Developer with AI", duration: "6 Months", to: "/SoftwareDeveloper" },
+  { label: "Agentic AI & Generative AI", duration: "6 Months", to: "/AgenticAndGenAI" },
+];
+
 const topNav = [
-  { label: "ALL PROGRAMS", to: "/Advance" },
+  { label: "ALL PROGRAMS", to: "/#programs", isDropdown: true },
   { label: "SOFTWARE DEVELOPER WITH AI", to: "/SoftwareDeveloper" },
   { label: "AGENTIC AND GENAI", to: "/AgenticAndGenAI" },
   { label: "ALUMNI", to: "/Alumni" },
@@ -14,23 +21,43 @@ const topNav = [
 
 const Header = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isProgramsOpen, setIsProgramsOpen] = useState(false);
+  const [isMobileProgramsOpen, setIsMobileProgramsOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
+  const programsRef = useRef(null);
   const location = useLocation();
   const [showPopup, setShowPopup] = useState(false);
+
+  const isOnCoursePage = programCourses.some(
+    (c) => c.to.toLowerCase() === location.pathname.toLowerCase()
+  );
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setIsMobileOpen(false);
+        setIsProgramsOpen(false);
+      } else if (programsRef.current && !programsRef.current.contains(event.target)) {
+        setIsProgramsOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsProgramsOpen(false);
       }
     };
     document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
     setIsMobileOpen(false);
+    setIsProgramsOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -118,6 +145,104 @@ const Header = () => {
         .atx-nav-link.active {
           color: #2DD4BF;
           background: rgba(45, 212, 191, 0.15);
+        }
+        .atx-dropdown-wrap {
+          position: relative;
+        }
+        .atx-dropdown-trigger {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          font-family: inherit;
+        }
+        .atx-dropdown-chevron {
+          transition: transform 0.2s ease;
+        }
+        .atx-dropdown-chevron.open {
+          transform: rotate(180deg);
+        }
+        .atx-dropdown-menu {
+          position: absolute;
+          top: calc(100% + 10px);
+          left: 0;
+          width: 320px;
+          background: #0F172A;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 12px;
+          padding: 8px;
+          box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+          z-index: 150;
+          animation: atxDropIn 0.16s ease-out forwards;
+        }
+        @keyframes atxDropIn {
+          from { opacity: 0; transform: translateY(-6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .atx-dropdown-heading {
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #94A3B8;
+          padding: 6px 10px 8px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          margin-bottom: 4px;
+        }
+        .atx-dropdown-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 10px 12px;
+          border-radius: 8px;
+          text-decoration: none;
+          transition: background 0.16s ease;
+        }
+        .atx-dropdown-item:hover,
+        .atx-dropdown-item.active {
+          background: rgba(45, 212, 191, 0.12);
+        }
+        .atx-dropdown-item-title {
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #F8FAFC;
+          line-height: 1.3;
+          display: block;
+        }
+        .atx-dropdown-item:hover .atx-dropdown-item-title,
+        .atx-dropdown-item.active .atx-dropdown-item-title {
+          color: #2DD4BF;
+        }
+        .atx-dropdown-item-meta {
+          font-size: 11px;
+          color: #94A3B8;
+          display: block;
+          margin-top: 2px;
+        }
+        .atx-drawer-sublist {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          padding: 4px 0 8px 14px;
+          border-left: 1px solid rgba(45, 212, 191, 0.25);
+          margin: 2px 0 6px 14px;
+        }
+        .atx-drawer-sublink {
+          display: flex;
+          flex-direction: column;
+          padding: 9px 12px;
+          border-radius: 8px;
+          text-decoration: none;
+          color: #E2E8F0;
+          transition: background 0.15s ease, color 0.15s ease;
+        }
+        .atx-drawer-sublink:hover,
+        .atx-drawer-sublink.active {
+          background: rgba(45, 212, 191, 0.1);
+          color: #2DD4BF;
         }
         .atx-masterclass-btn {
           display: flex;
@@ -352,6 +477,61 @@ const Header = () => {
 
           <nav className="atx-nav">
             {topNav.map((item) => {
+              if (item.isDropdown) {
+                return (
+                  <div key={item.label} ref={programsRef} className="atx-dropdown-wrap">
+                    <button
+                      type="button"
+                      aria-expanded={isProgramsOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setIsProgramsOpen((prev) => !prev)}
+                      className={`atx-nav-link atx-dropdown-trigger${isProgramsOpen || isOnCoursePage ? " active" : ""}`}
+                    >
+                      {item.label}
+                      <svg
+                        className={`atx-dropdown-chevron${isProgramsOpen ? " open" : ""}`}
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+
+                    {isProgramsOpen && (
+                      <div className="atx-dropdown-menu" role="menu">
+                        <div className="atx-dropdown-heading">Our 4 Tech Programs</div>
+                        {programCourses.map((course) => {
+                          const isCurrent =
+                            location.pathname.toLowerCase() === course.to.toLowerCase();
+                          return (
+                            <Link
+                              key={course.to}
+                              to={course.to}
+                              role="menuitem"
+                              onClick={() => setIsProgramsOpen(false)}
+                              className={`atx-dropdown-item${isCurrent ? " active" : ""}`}
+                            >
+                              <span>
+                                <span className="atx-dropdown-item-title">{course.label}</span>
+                                <span className="atx-dropdown-item-meta">{course.duration} Program</span>
+                              </span>
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M9 18l6-6-6-6" />
+                              </svg>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
               if (item.to === "/MasterClass") {
                 return (
                   <Link key={item.to} to={item.to} className="atx-masterclass-btn">
@@ -410,19 +590,68 @@ const Header = () => {
             </div>
 
             <nav className="atx-drawer-links">
-              {topNav.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setIsMobileOpen(false)}
-                  className={`atx-drawer-link${location.pathname.toLowerCase() === item.to.toLowerCase() ? " active" : ""}`}
-                >
-                  <span>{item.label}</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                  </svg>
-                </Link>
-              ))}
+              {topNav.map((item) => {
+                if (item.isDropdown) {
+                  return (
+                    <div key={item.label}>
+                      <button
+                        type="button"
+                        aria-expanded={isMobileProgramsOpen}
+                        onClick={() => setIsMobileProgramsOpen((prev) => !prev)}
+                        className={`atx-drawer-link${isOnCoursePage ? " active" : ""}`}
+                        style={{ width: "100%", background: "transparent", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+                      >
+                        <span>{item.label}</span>
+                        <svg
+                          className={`atx-dropdown-chevron${isMobileProgramsOpen ? " open" : ""}`}
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </button>
+                      {isMobileProgramsOpen && (
+                        <div className="atx-drawer-sublist">
+                          {programCourses.map((course) => {
+                            const isCurrent =
+                              location.pathname.toLowerCase() === course.to.toLowerCase();
+                            return (
+                              <Link
+                                key={course.to}
+                                to={course.to}
+                                onClick={() => setIsMobileOpen(false)}
+                                className={`atx-drawer-sublink${isCurrent ? " active" : ""}`}
+                              >
+                                <span style={{ fontSize: 13.5, fontWeight: 600 }}>{course.label}</span>
+                                <span style={{ fontSize: 11, color: "#94A3B8" }}>{course.duration} Program</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setIsMobileOpen(false)}
+                    className={`atx-drawer-link${location.pathname.toLowerCase() === item.to.toLowerCase() ? " active" : ""}`}
+                  >
+                    <span>{item.label}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="atx-drawer-footer">

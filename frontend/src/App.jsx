@@ -14,7 +14,7 @@ import Login from "./page/Login";
 import Collabration from "./page/Collabration";
 import Career from "./page/Career";
 import AdvanceCourses from "./page/AdvanceCourses";
-import Advance from "./page/Advance";
+// import Advance from "./page/Advance";
 import FeeStructure from "./page/FeeStructure";
 import TalentHunt from "./page/TalentHunt";
 import Footer from "./Components/Footer";
@@ -496,35 +496,37 @@ const AppContent = () => {
         <Route path="/RefundPolicy" element={<RefundPolicy />} />
         <Route path="/Career" element={<Career />} />
         <Route path="/Collabration" element={<Collabration />} />
-        <Route path="/AdvanceCourses" element={<Advance />} />
+        {/* <Route path="/AdvanceCourses" element={<Advance />} /> */}
+        <Route path="/AdvanceCourses" element={<Navigate to="/#programs" replace />} />
         <Route path="/FeeStructure" element={<FeeStructure />} />
         <Route path="/events" element={<TalentHunt />} />
         <Route path="/EventRegister" element={<EventRegister />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route path="/Advance" element={<Advance />} />
+        {/* <Route path="/Advance" element={<Advance />} /> */}
+        <Route path="/Advance" element={<Navigate to="/#programs" replace />} />
         <Route path="/AgenticAndGenAI" element={<AgenticAndGenAI />} />
-        <Route path="/AIEngineering" element={<Navigate to="/Advance" replace />} />
-        <Route path="/ai-engineering" element={<Navigate to="/Advance" replace />} />
+        <Route path="/AIEngineering" element={<Navigate to="/#programs" replace />} />
+        <Route path="/ai-engineering" element={<Navigate to="/#programs" replace />} />
         <Route path="/SoftwareDeveloper" element={<SoftwareDeveloper />} />
         <Route path="/AIFullStack" element={<AIFullStack />} />
         <Route path="/advance-apply" element={<AdvanceApplyPage />} />
         <Route path="/advanceform" element={<AdvanceForm />} />
-        <Route path="/Mentorship" element={<Navigate to="/Advance" replace />} />
-        <Route path="/mentorship/:courseSlug" element={<Navigate to="/Advance" replace />} />
-        <Route path="/DataScience" element={<Navigate to="/Advance" replace />} />
+        <Route path="/Mentorship" element={<Navigate to="/#programs" replace />} />
+        <Route path="/mentorship/:courseSlug" element={<Navigate to="/#programs" replace />} />
+        <Route path="/DataScience" element={<Navigate to="/#programs" replace />} />
         <Route path="/DataAnalytics" element={<DataAnalytics />} />
-        <Route path="/Cybersecurity" element={<Navigate to="/Advance" replace />} />
-        <Route path="/DigitalMarketing" element={<Navigate to="/Advance" replace />} />
-        <Route path="/MernStack" element={<Navigate to="/Advance" replace />} />
-        <Route path="/UIUX" element={<Navigate to="/Advance" replace />} />
-        <Route path="/UIUXDesign" element={<Navigate to="/Advance" replace />} />
-        <Route path="/ui-ux" element={<Navigate to="/Advance" replace />} />
+        <Route path="/Cybersecurity" element={<Navigate to="/#programs" replace />} />
+        <Route path="/DigitalMarketing" element={<Navigate to="/#programs" replace />} />
+        <Route path="/MernStack" element={<Navigate to="/#programs" replace />} />
+        <Route path="/UIUX" element={<Navigate to="/#programs" replace />} />
+        <Route path="/UIUXDesign" element={<Navigate to="/#programs" replace />} />
+        <Route path="/ui-ux" element={<Navigate to="/#programs" replace />} />
 
-        <Route path="/ProductManagement" element={<Navigate to="/Advance" replace />} />
-        <Route path="/AutomationTesting" element={<Navigate to="/Advance" replace />} />
-        <Route path="/PromptEngineering" element={<Navigate to="/Advance" replace />} />
-        <Route path="/GenerativeAI" element={<Navigate to="/Advance" replace />} />
+        <Route path="/ProductManagement" element={<Navigate to="/#programs" replace />} />
+        <Route path="/AutomationTesting" element={<Navigate to="/#programs" replace />} />
+        <Route path="/PromptEngineering" element={<Navigate to="/#programs" replace />} />
+        <Route path="/GenerativeAI" element={<Navigate to="/#programs" replace />} />
         <Route path="/DashboardAccessForm" element={<DashboardAccessForm />} />
         <Route path="/AdvanceDashboardAccess" element={<AdvanceDashboardAccess />} />
         <Route path="/MasterClass" element={<MasterClass />} />

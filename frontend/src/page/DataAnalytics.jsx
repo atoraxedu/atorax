@@ -233,10 +233,10 @@ const DataAnalytics = () => {
   return (
     <div className="da-bg">
       <Helmet>
-        <title>AI Powered Data Analytics Course Online | Atorax 16-Week Program</title>
+        <title>Ai Powered Data Analytics Certification Course for Beginners</title>
         <meta
           name="description"
-          content="Atorax offers a 16-week online AI Powered Data Analytics programme covering Excel, SQL, Python, Power BI, statistics, machine learning, and Generative AI with live classes and mentor support."
+          content="Launch your data career with Atorax's AI Powered Data Analytics Certification Course. Learn Power BI, SQL and GenAI with job prep. Call 9686398362."
         />
         <meta
           name="keywords"

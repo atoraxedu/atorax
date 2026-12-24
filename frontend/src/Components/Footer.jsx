@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import atoraxFullLogo from "../assets/atorax_full_logo_dark.png";
 import {
@@ -44,7 +44,7 @@ const Footer = () => {
     { label: "Masterclass", to: "/MasterClass" },
     { label: "Alumni Network", to: "/Alumni" },
     { label: "AI Tryouts", to: "/AgenticAndGenAI" },
-    { label: "All Programs", to: "/Advance" },
+    { label: "All Programs", to: "/#programs" },
   ];
 
   const company = [
