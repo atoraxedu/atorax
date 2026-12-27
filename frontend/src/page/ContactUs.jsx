@@ -1,11 +1,17 @@
-import React, { useEffect, useState } from "react";
-import registerguideimg1 from "../assets/Formfill.png";
-import registerguideimg2 from "../assets/Registration.png";
-import registerguideimg3 from "../assets/waitfortheresponse.png";
+import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-
 import AOS from "aos";
 import "aos/dist/aos.css";
+import {
+  Mail,
+  Phone,
+  MessageSquare,
+  Send,
+  Sparkles,
+  CheckCircle2,
+  Clock,
+  FileText,
+} from "lucide-react";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -14,21 +20,21 @@ const ContactUs = () => {
     cno: "",
     message: "",
   });
-
-  const [feedback, setFeedback] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
     try {
-      const response = await fetch(
+      await fetch(
         "https://script.google.com/macros/s/AKfycbzK2IzfOrP43zo2ffORev5hfW3PGlkC76X-9aj63m-lAtmpCJrZpIO8bRzxzA1g8HsSSA/exec",
         {
           method: "POST",
@@ -39,7 +45,7 @@ const ContactUs = () => {
           mode: "no-cors",
         }
       );
-      toast.success("Form submitted successfully!");
+      toast.success("Message sent! Our team will get back to you shortly.");
       setFormData({
         fname: "",
         email: "",
@@ -48,207 +54,241 @@ const ContactUs = () => {
       });
     } catch (error) {
       console.error(error);
-      toast.error("Failed to submit collaboration request");
+      toast.error("Failed to submit your message. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   useEffect(() => {
-    AOS.init({ duration: 1000, once: false });
+    AOS.init({ duration: 800, once: true });
   }, []);
 
+  const steps = [
+    {
+      title: "1. Share Your Query",
+      description:
+        "Fill out the form with your name, contact details, and what you need help with.",
+      icon: <FileText className="w-5 h-5 text-[#79D6A0]" />,
+    },
+    {
+      title: "2. Counselor Review",
+      description:
+        "Our academic or support team reviews your request and matches you with the right advisor.",
+      icon: <CheckCircle2 className="w-5 h-5 text-[#79D6A0]" />,
+    },
+    {
+      title: "3. Quick Response",
+      description:
+        "Expect a response via email, phone, or WhatsApp within 24 business hours.",
+      icon: <Clock className="w-5 h-5 text-[#79D6A0]" />,
+    },
+  ];
+
   return (
-    <div id="contactus">
-       <Toaster position="top-center" reverseOrder={false}/>
-      <main className="flex">
-        <section className="flex-content padding_2x">
-          <article>
-            <h1
-              data-aos="fade-up"
-              data-aos-offset="300"
-              data-aos-duration="600"
-              data-aos-delay="50"
-              data-aos-easing="linear"
-              className="title big"
-            >
-              Contact Us
-            </h1>
-          </article>
-        </section>
-      </main>
-      <div className="section1">
-        <section className="flex-content padding_2x">
-          <h1
-            data-aos="fade-up"
-            data-aos-offset="300"
-            data-aos-duration="500"
-            data-aos-delay="100"
-            data-aos-easing="linear"
-            className="title medium"
-          >
-            We’re here to help you with any queries
+    <div className="min-h-screen bg-[#0B100E] text-zinc-100 pt-24 pb-16">
+      <Toaster position="top-center" reverseOrder={false} />
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[#79D6A0]/10 blur-[120px] rounded-full" />
+        </div>
+
+        <div className="relative max-w-4xl mx-auto text-center" data-aos="fade-up">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#79D6A0]/10 border border-[#79D6A0]/30 text-[#79D6A0] text-xs font-semibold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            Atorax Support
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-5">
+            Get in <span className="text-[#79D6A0]">Touch</span>
           </h1>
-          <p
-            data-aos="fade-up"
-            data-aos-offset="300"
-            data-aos-duration="700"
-            data-aos-delay="200"
-            data-aos-easing="linear"
-          >
-            We’re here to help you with any queries, concerns, or suggestions
-            you may have. Whether you’re looking for information on our courses,
-            want to know more about our services, or need assistance with your
-            enrollment, our team is ready to assist you.
+
+          <p className="text-lg sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+            Have questions about Atorax programs, admissions, or career
+            support? Reach out and our team will be glad to help.
           </p>
-        </section>
-        <section data-aos="fade-up" className="flex-content padding_2x">
-          <form id="form" className="padding_2x" onSubmit={handleSubmit}>
-            <h2 className="text-center font-semibold text-2xl title">
-              Get In Touch
-            </h2>
-            <fieldset>
+        </div>
+      </section>
+
+      {/* Main Content: Contact Info + Form */}
+      <section className="px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+          {/* Left Column: Direct Channels & Process */}
+          <div className="lg:col-span-2 space-y-6" data-aos="fade-up">
+            <div className="rounded-2xl bg-[#101713] border border-white/10 p-7 space-y-5">
+              <h2 className="text-2xl font-bold text-white">
+                Connect With Us
+              </h2>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Whether you are exploring our AI, Full-Stack, or Data Analytics
+                tracks, or need enrollment assistance, we&apos;re just a message
+                away.
+              </p>
+
+              <div className="space-y-4 pt-2">
+                <a
+                  href="mailto:support@atorax.com"
+                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#0B100E] border border-white/10 hover:border-[#79D6A0]/40 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-[#79D6A0]/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-[#79D6A0]" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-zinc-400">Email</div>
+                    <div className="text-sm font-medium text-white">
+                      support@atorax.com
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://wa.me/919686398362?text=Hi%20Atorax%2C%20I%20have%20questions%20regarding%20your%20programs."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#0B100E] border border-white/10 hover:border-[#79D6A0]/40 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-[#79D6A0]/10 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-[#79D6A0]" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-zinc-400">
+                      WhatsApp / Phone
+                    </div>
+                    <div className="text-sm font-medium text-white">
+                      +91 96863 98362
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#101713] border border-white/10 p-7 space-y-4">
+              <h3 className="text-lg font-semibold text-white">
+                How It Works
+              </h3>
+              <div className="space-y-4">
+                {steps.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#79D6A0]/10 border border-[#79D6A0]/20 flex items-center justify-center shrink-0 mt-0.5">
+                      {step.icon}
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-white">
+                        {step.title}
+                      </div>
+                      <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Contact Form */}
+          <form
+            onSubmit={handleSubmit}
+            data-aos="fade-up"
+            className="lg:col-span-3 rounded-2xl bg-[#101713] border border-white/10 p-8 space-y-5"
+          >
+            <div className="flex items-center gap-2.5 mb-2">
+              <MessageSquare className="w-5 h-5 text-[#79D6A0]" />
+              <h2 className="text-2xl font-bold text-white">
+                Send Us a Message
+              </h2>
+            </div>
+
+            <div>
+              <label
+                htmlFor="fname"
+                className="block text-sm font-medium text-zinc-300 mb-1.5"
+              >
+                Full Name *
+              </label>
               <input
                 type="text"
                 name="fname"
                 id="fname"
-                placeholder="Full Name"
-                maxLength="60"
+                placeholder="Enter your full name"
+                maxLength={60}
                 value={formData.fname}
                 onChange={handleChange}
-                className="placeholder:text-black"
                 required
+                className="w-full px-4 py-3 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
               />
-            </fieldset>
-            <fieldset>
-              <input
-                type="tel"
-                name="cno"
-                id="cno"
-                placeholder="Contact Number"
-                maxLength="15"
-                value={formData.cno}
-                onChange={handleChange}
-                className="placeholder:text-black"
-                required
-              />
-            </fieldset>
-            <fieldset>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="Email Id"
-                value={formData.email}
-                onChange={handleChange}
-                className="placeholder:text-black"
-                required
-              />
-            </fieldset>
-            <fieldset>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-zinc-300 mb-1.5"
+                >
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="you@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="cno"
+                  className="block text-sm font-medium text-zinc-300 mb-1.5"
+                >
+                  Phone Number *
+                </label>
+                <input
+                  type="tel"
+                  name="cno"
+                  id="cno"
+                  placeholder="+91 98765 43210"
+                  value={formData.cno}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium text-zinc-300 mb-1.5"
+              >
+                Your Message *
+              </label>
               <textarea
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Message"
-                className="w-full resize-none border h-40 px-2 py-2 bg-[#f7f7f7] rounded-lg placeholder:text-black"
                 name="message"
                 id="message"
+                rows={5}
+                placeholder="Tell us how we can help you..."
+                value={formData.message}
+                onChange={handleChange}
                 required
-              ></textarea>
-            </fieldset>
-            <fieldset>
-              <button type="submit" className="btn2">
-                SUBMIT DETAILS
-              </button>
-            </fieldset>
+                className="w-full px-4 py-3 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#79D6A0] text-[#0B100E] font-semibold hover:bg-[#64c48d] transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              {submitting ? "Sending..." : "Send Message"}
+            </button>
           </form>
-          {feedback && (
-            <p className="text-center text-green-500 mt-4">{feedback}</p>
-          )}
-        </section>
-      </div>
-
-      {/* SECTION 2 form*/}
-      <div className="sections section2 padding_2x">
-        <h1 data-aos="fade-up" className="text-center title">
-          How to connect with us
-        </h1>
-        <article className="cards padding_2x max-w-[1500px] mx-auto">
-          <section
-            data-aos="zoom-in"
-            className="flex-content padding_2x text-white"
-          >
-            <figure>
-              <img src={registerguideimg1} alt="" loading="lazy" />
-            </figure>
-            <h2 className="title small pt-2">
-              Fill the <em>form</em>
-            </h2>
-            <p className="py-2">
-              Fill out the form below to express your interest,
-            </p>
-            <p>
-              Provide your details so our team can connect with you and guide
-              you through your next steps. Start building your future by taking
-              the top-rated industry-driven courses with atorax today!
-            </p>
-          </section>
-          <section
-            data-aos="zoom-in"
-            className="flex-content padding_2x text-white"
-          >
-            <figure>
-              <img src={registerguideimg2} alt="" loading="lazy" />
-              <h2 className="title small pt-2">
-                <em>Register</em> with us
-              </h2>
-              <p className="py-2">Join us today to gain expert guidance,</p>
-              <p>
-                Hands-on projects, and real-world industry insights. Your
-                journey to mastering new skills and advancing your career is
-                just a few clicks away to begin your journey toward success.!
-              </p>
-            </figure>
-          </section>
-          <section
-            data-aos="zoom-in"
-            className="flex-content padding_2x text-white"
-          >
-            <figure>
-              <img src={registerguideimg3} alt="" loading="lazy" />
-              <h2 className="title small pt-2">
-                Wait for the <em>response</em>
-              </h2>
-              <p className="py-2">
-                Once your registration is complete, our team will review your
-                information.
-              </p>
-              <p>
-                Stay tuned as we prepare to provide you with personalized
-                learning opportunities and updates. Get ready to take your
-                skills to the next level!
-              </p>
-            </figure>
-          </section>
-        </article>
-      </div>
-
-      {/* map section */}
-      <section className="mapsection">
-        <div className="mapsectiondiv">
-          <div>
-            <h2 data-aos="zoom-down">Our Locations</h2>
-            <p data-aos="zoom-down">
-              We have locations all over in India. Find one near you!
-            </p>
-          </div>
-          <div>
-            <iframe
-              data-aos="zoom-in"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.653609138051!2d77.65305207507463!3d12.865635287440112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae6d696e67880f%3A0x5b9a53aa71b83daa!2sAtorax%20Solutions!5e0!3m2!1sen!2sin!4v1732343734618!5m2!1sen!2sin"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
         </div>
       </section>
     </div>
