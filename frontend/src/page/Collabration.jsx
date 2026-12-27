@@ -1,13 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import collabrationImage from "../assets/collaborate 04.svg";
-import skills from "../assets/skills.png";
-import training from "../assets/training.png";
-import placement from "../assets/placement.png";
-import colleb from "../assets/COLLAB.png";
-import formimg from "../assets/Collaborateform.svg";
-import toast ,{Toaster} from 'react-hot-toast';
+import toast, { Toaster } from "react-hot-toast";
+import {
+  Handshake,
+  Building2,
+  GraduationCap,
+  Cpu,
+  Briefcase,
+  Users,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+  Send,
+} from "lucide-react";
 
 const Collabration = () => {
   const [formData, setFormData] = useState({
@@ -15,48 +21,42 @@ const Collabration = () => {
     number: "",
     email: "",
     collaborationType: "",
-    entityType: "",
+    entityType: "Organization",
     organizationName: "",
     collegeName: "",
     additionalInfo: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+
+  const formSectionRef = useRef(null);
+
   useEffect(() => {
-    AOS.init({ duration: 1000, once: false });
+    AOS.init({ duration: 800, once: true });
   }, []);
 
-  const stats = [
-    { name: "Years of Collaboration", value: "1.5" },
-    { name: "Joint Research Projects", value: "150" },
-    { name: "Student Internships", value: "10000" },
-    { name: "Industry Partnerships", value: "500+" },
-  ];
-
-  const collebrationSectionRef = useRef(null);
-  const scrollTocollebration = () => {
-    collebrationSectionRef.current?.scrollIntoView({ behavior: "auto" });
+  const scrollToForm = () => {
+    formSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleEntityTypeChange = (entityType) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       entityType,
       organizationName: "",
       collegeName: "",
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
     try {
-      const response = await fetch(
+      await fetch(
         "https://script.google.com/macros/s/AKfycbxFKcggnJ4SuwZjZSqFWjnMYacMtpnNsQ7eLQH-HsshB_NKwYMnZO4Ah1LErZhx7VDqLA/exec",
         {
           method: "POST",
@@ -67,597 +67,353 @@ const Collabration = () => {
           mode: "no-cors",
         }
       );
-      toast.success("Form submitted successfully!");
+      toast.success("Collaboration request submitted! Our team will reach out soon.");
       setFormData({
         fullName: "",
         number: "",
         email: "",
         collaborationType: "",
-        entityType: "",
+        entityType: "Organization",
         organizationName: "",
         collegeName: "",
         additionalInfo: "",
       });
     } catch (error) {
       console.error(error);
-      toast.error("Failed to submit collaboration request");
+      toast.error("Failed to submit collaboration request. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const statRefs = useRef([]);
+  const stats = [
+    { value: "150+", label: "Joint Research & Capstone Projects" },
+    { value: "10,000+", label: "Student Internships & Placements" },
+    { value: "500+", label: "Industry & Academic Partners" },
+    { value: "100%", label: "Outcome-Focused Training" },
+  ];
 
-  // Function to animate the counter from 0 to the target value
-  const animateCounter = (element, targetValue) => {
-    const startValue = 0;
-    const duration = 2500; // 2.5 seconds
-    const steps = 100;
-    const increment = (targetValue - startValue) / steps;
-    let currentValue = startValue;
-    let step = 0;
+  const partnershipModels = [
+    {
+      title: "Campus & University Partnerships",
+      description:
+        "Integrate Atorax's industry-aligned AI, Full-Stack, and Data Analytics bootcamps directly into your campus placement and upskilling ecosystem.",
+      icon: <GraduationCap className="w-6 h-6 text-[#79D6A0]" />,
+    },
+    {
+      title: "Corporate Training & Upskilling",
+      description:
+        "Equip your engineering and product teams with hands-on Agentic AI, Generative AI, and modern cloud-native skills tailored to your stack.",
+      icon: <Building2 className="w-6 h-6 text-[#79D6A0]" />,
+    },
+    {
+      title: "Hiring & Talent Pipelines",
+      description:
+        "Get direct access to pre-vetted, project-ready Atorax graduates who have built and deployed real-world production applications.",
+      icon: <Briefcase className="w-6 h-6 text-[#79D6A0]" />,
+    },
+    {
+      title: "Co-Branded Workshops & Hackathons",
+      description:
+        "Host high-impact technical masterclasses, hackathons, and innovation challenges with Atorax mentors and industry practitioners.",
+      icon: <Cpu className="w-6 h-6 text-[#79D6A0]" />,
+    },
+  ];
 
-    const interval = setInterval(() => {
-      currentValue += increment;
-      step++;
-
-      element.innerText = Math.floor(currentValue);
-
-      if (step === steps) {
-        clearInterval(interval);
-        element.innerText = targetValue;
-      }
-    }, duration / steps);
-  };
-
-  useEffect(() => {
-    const options = {
-      root: null, // observe in the viewport
-      threshold: 0.5, // trigger when 50% of the element is in view
-    };
-
-    const handleIntersection = (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const statElement = entry.target;
-          const value = statElement.dataset.targetValue;
-          animateCounter(statElement, parseFloat(value)); // Start the animation
-          observer.unobserve(statElement); // stop observing after animation starts
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleIntersection, options);
-
-    // Initialize IntersectionObserver for each stat value
-    statRefs.current.forEach((ref) => {
-      observer.observe(ref);
-    });
-
-    return () => {
-      // Clean up the observer when the component is unmounted
-      observer.disconnect();
-    };
-  }, []);
-
+  const benefits = [
+    "Custom curriculum co-designed with Atorax engineering mentors",
+    "Dedicated placement & internship coordination support",
+    "Live project evaluations, mock interviews, and ATS readiness",
+    "Flexible delivery: online cohorts, hybrid labs, or on-campus",
+  ];
 
   return (
-    <div id="collebration">
-       <Toaster position="top-center" reverseOrder={false}/>
-      <section className="hero h-screen relative flex items-center justify-center">
-        <div className="absolute inset-0 overflow-hidden shadow-lg shadow-[#f15b29]">
-          <img
-            src={collabrationImage}
-            alt="Hero background"
-            className="opacity-60 w-full h-full object-cover"
-          />
+    <div className="min-h-screen bg-[#0B100E] text-zinc-100 pt-24 pb-16">
+      <Toaster position="top-center" reverseOrder={false} />
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#79D6A0]/10 blur-[120px] rounded-full" />
         </div>
-        <div className="relative flex items-center justify-center flex-col text-center px-6 sm:px-8">
-          <h1
-            data-aos="fade-up"
-            className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white  "
-          >
-            Where Achievements Meet
-            <span className="before:block m-2 p-1 before:absolute before:-inset-1 before:-skew-y-3 before:bg-[#f15b29] relative inline-block">
-              <i className="relative text-white ">Aspirations</i>
-            </span>
+
+        <div className="relative max-w-5xl mx-auto text-center" data-aos="fade-up">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#79D6A0]/10 border border-[#79D6A0]/30 text-[#79D6A0] text-xs font-semibold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            Partner With Atorax
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
+            Where Ambition Meets{" "}
+            <span className="text-[#79D6A0]">Industry Impact</span>
           </h1>
-          <p data-aos="fade-up" className="mt-6 text-xl text-white">
-            Join us to recognize success, ignite visionary ideas, and
-            collaborate to lead the future of education.
+
+          <p className="text-lg sm:text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-10">
+            Collaborate with Atorax to bridge the gap between education and
+            modern engineering. Whether you represent a university, enterprise,
+            or hiring team, let&apos;s build future-ready talent together.
           </p>
-          <div className="">
-            <button
-              data-aos="fade-up"
-              onClick={scrollTocollebration}
-              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-orange-700 bg-white hover:bg-orange-700 hover:text-white  duration-700 ease-linear"
-            >
-              Explore Partnerships
-              <span className=" fa fa-angle-right ml-2 -mr-1 h-5 w-5"></span>
-            </button>
-          </div>
+
+          <button
+            onClick={scrollToForm}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-[#79D6A0] text-[#0B100E] font-semibold hover:bg-[#64c48d] transition-colors cursor-pointer"
+          >
+            Start a Collaboration
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
 
-      <section className="impact py-12">
-        <div className="px-6 lg:px-8">
-          <div className="flex items-center justify-center flex-col text-center">
-            <h2
-              data-aos="fade-up"
-              className="text-base gradient-text font-semibold tracking-wide uppercase"
-            >
-              Our Impact
-            </h2>
-            <h1
-              data-aos="fade-up"
-              className=" font-extrabold tracking-tight text-white mt-4"
-            >
-              Driving Innovation Together
-            </h1>
-            <p
-              data-aos="fade-up"
-              className="max-w-2xl text-md text-white lg:mx-auto mt-6"
-            >
-              Let's achieve together - Our collaborations have unlocked new
-              opportunities, driving progress, and empowering students and
-              professionals to thrive in a rapidly changing world. we are
-              building dreams, Together
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <dl className="space-y-10 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-2 md:gap-x-8 md:gap-y-10">
-              <div data-aos="fade-up" className="relative">
-                <dt className="flex items-center">
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-black">
-                    <span className="text-2xl">🔬</span>
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-white gradient-text">
-                    Innovation in Learning
-                  </p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-white">
-                  With the help of AI, interactive tools, and immersive
-                  experiences, we’re making complex concepts simple, engaging,
-                  and fun to learn.
-                </dd>
-              </div>
-
-              <div data-aos="fade-up" className="relative">
-                <dt className="flex items-center">
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-black">
-                    <span className="text-2xl">🎓</span>
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-white gradient-text">
-                    Opportunities That Matter
-                  </p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-white">
-                  From internships to real-world projects, we bridge the gap
-                  between knowledge and action, ensuring students are job-ready
-                  from day one.
-                </dd>
-              </div>
-
-              <div data-aos="fade-up" className="relative">
-                <dt className="flex items-center">
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-black">
-                    <span className="text-2xl">💼</span>
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-white gradient-text">
-                    Industry-Aligned Programs
-                  </p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-white">
-                  Our programs are built in collaboration with industry leaders,
-                  ensuring that you’re learning what’s relevant today and
-                  essential for tomorrow
-                </dd>
-              </div>
-
-              <div data-aos="fade-up" className="relative">
-                <dt className="flex items-center">
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-black">
-                    <span className="text-2xl">🏆</span>
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium text-white gradient-text">
-                    Community Building
-                  </p>
-                </dt>
-                <dd className="mt-2 ml-16 text-base text-white">
-                  Collaborating with top institutions and organizations, we’ve
-                  created a platform where learners and educators connect
-                  to grow together
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section className="destinations py-16 px-6 sm:px-8">
-        <h1
-          data-aos="fade-up"
-          className="gradient-text font-extrabold text-center text-white"
-        >
-          Be a Part of Our Growth Story
-        </h1>
-        <p
-          data-aos="fade-up"
-          className="mt-6 max-w-3xl mx-auto text-base sm:text-lg text-white text-center"
-        >
-          Atorax building a future where education knows no bounds. Together,
-          we celebrate progress, spark innovation, and empower learners to reach
-          new heights, as well as we create meaningful change, inspire bold
-          ideas, and craft a legacy of success. Your journey with us begins
-          now—let’s transform learning, together.By working together, we create
-          an environment where innovation thrives, opportunities grow, and
-          students are empowered to reach their fullest potential.
-        </p>
-        <hr data-aos="fade-up" className="my-8 border-gray-300" />
-
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2">
-          <li
-            data-aos="fade-up"
-            className="small image-1 hover:scale-105 duration-300 ease-linear"
-          ></li>
-          <li
-            data-aos="fade-up"
-            className="large image-2 hover:scale-105 duration-300 ease-linear"
-          ></li>
-          <li
-            data-aos="fade-up"
-            className="large image-3 hover:scale-105 duration-300 ease-linear"
-          ></li>
-          <li
-            data-aos="fade-up"
-            className="small image-4 hover:scale-105 duration-300 ease-linear"
-          ></li>
-        </ul>
-      </section>
-
-      <section className="packages">
-        <h1 data-aos="fade-up" className="title gradient-text">
-          What Our Collaborations Bring to You
-        </h1>
-        <p data-aos="fade-up">
-          We are always looking for visionary companies and organizations to
-          join us on our mission to transform education and careers. By
-          partnering with us, you can play a pivotal role in nurturing the next
-          generation of innovators, leaders, and problem-solvers. By working
-          alongside pioneering companies across technology, business, and
-          education sectors, we deliver unparalleled opportunities for learners
-          and professionals alike. Together, we are shaping a future where
-          innovation and skill-building go hand in hand.
-        </p>
-        <p data-aos="fade-up">Ready to Join Us?</p>
-        <hr data-aos="fade-up" />
-
-        <ul className="grid">
-          <li data-aos="fade-up">
-            <div className="inline-block">
-              <img
-                src={skills}
-                alt=""
-                className="h-10 filter invert brightness-100"
-              />
-            </div>
-            {/* <h4 className="text-2xl font-bold">Collaborate with us</h4> */}
-            <p>
-              Atorax bridges knowledge and practice with real-world-focused
-              training, let's step into challenges equipped with
-              actionable expertise.
-            </p>
-          </li>
-          <li data-aos="fade-up">
-            <div className="inline-block">
-              <img
-                src={training}
-                alt=""
-                className="h-10 filter invert brightness-100"
-              />
-            </div>
-            {/* <h4 className="text-2xl font-bold">Join our community</h4> */}
-            <p>
-              Master industry-relevant skills employers crave through Atorax’s
-              Mentor-led programs and achieve personal growth and career
-              leadership with confidence.
-            </p>
-          </li>
-          <li data-aos="fade-up">
-            <div className="inline-block">
-              <img
-                src={placement}
-                alt=""
-                className="h-10 filter invert brightness-100"
-              />
-            </div>
-            {/* <h4 className="text-2xl font-bold">Get involved</h4> */}
-            <p>
-              Atorax connects your talent to the right opportunities. With
-              strong placement support, your path to success is
-              clear and direct.
-            </p>
-          </li>
-          <li data-aos="fade-up">
-            <div className="inline-block">
-              <img
-                src={colleb}
-                alt=""
-                className="h-10 filter invert brightness-100"
-              />
-            </div>
-            {/* <h4 className="text-2xl font-bold">Be a part of our journey</h4> */}
-            <p>
-              Innovate, inspire, and educate with Atorax!, collaborate with us
-              to revolutionize learning experiences. Together, we break barriers
-              and redefine educational possibilities.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      <section className="testimonials">
-        <h1 data-aos="fade-up" className="title text-center mb-2">
-          Shaping Futures Through Collaboration
-        </h1>
-        <hr data-aos="fade-up" />
-        <p data-aos="fade-up" className="quote">
-          Atorax recognize that educators and staff play in shaping
-          their futures. By collaborating with us, your students become part of
-          continuous learning opportunities, we empower our team to stay ahead
-          in an ever-evolving educational landscape.
-        </p>
-        <p data-aos="fade-up" className=" gradient-text">
-          Our Bonding with Partners
-        </p>
-        <p data-aos="fade-up" className="quote">
-          We’re committed to your personal and professional growth. From
-          exclusive workshops to opportunities for recognition and mentorship,
-          we foster an environment where creativity, innovation, and career
-          advancement flourish. With us, you're not just working—you’re
-          evolving.
-        </p>
-        <p data-aos="fade-up" className=" gradient-text">
-          Your Growth Is Our Priority
-        </p>
-        <p data-aos="fade-up" className="quote">
-          When you join hands with us, you become part of a community that
-          values teamwork, respect, and mutual success. We offer flexible work
-          policies, rewarding career paths, and an open platform for your ideas.
-          Let’s inspire students and make a lasting impact on
-          education, together.
-        </p>
-        <p data-aos="fade-up" className=" gradient-text">
-          A Culture Built on Collaboration and Excellence
-        </p>
-      </section>
-
-      <section className="partnerships py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 data-aos="fade-up" className=" font-extrabold">
-              Collaboration by the Numbers
-            </h1>
-            <p
-              data-aos="fade-up"
-              className="mt-3 max-w-2xl mx-auto text-xl sm:mt-4"
-            >
-              Our partnerships have yielded impressive results across various
-              metrics.
-            </p>
-          </div>
-          <dl className="mt-10 text-center sm:max-w-3xl sm:mx-auto sm:grid sm:grid-cols-4 sm:gap-8">
-          {stats.map((stat, index) => (
+      {/* Stats */}
+      <section className="px-4 sm:px-6 lg:px-8 py-8">
         <div
+          className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4"
           data-aos="fade-up"
-          key={stat.name}
-          className="flex flex-col"
         >
-          <dt className="order-2 mt-2 text-lg leading-6 font-medium">
-            {stat.name}
-          </dt>
-          <dd
-            ref={(el) => (statRefs.current[index] = el)} // Save the ref to be used in the IntersectionObserver
-            className="order-1 text-5xl font-extrabold text-[#f15b29]"
-            data-target-value={stat.value}
-          >
-            0 
-          </dd>
-        </div>
-      ))}
-          </dl>
+          {stats.map((stat, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl bg-[#101713] border border-white/10 p-6 text-center"
+            >
+              <div className="text-3xl sm:text-4xl font-bold text-[#79D6A0] mb-1">
+                {stat.value}
+              </div>
+              <div className="text-sm text-zinc-400 font-medium">
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section ref={collebrationSectionRef} className=" bg-white text-black">
-        <div className="collebrationform lg:flex lg:gap-5">
-          {/* First Div (this will come above the form on mobile) */}
-          <div className="w-full lg:w-1/2  order-1 text-center mb-4 lg:mb-0">
-            <h1 data-aos="fade-up" className="text-4xl gradient-text mb-5">
-              Ready to join our network?
-            </h1>
-            <h3 data-aos="fade-up" className="text-3xl mb-5">
-              Let's collaborate and innovate together.
-            </h3>
-            <img
-              data-aos="fade-up"
-              src={formimg}
-              alt="collebration"
-              className="rounded-lg"
-            />
+      {/* Partnership Models */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              How We Collaborate
+            </h2>
+            <p className="text-zinc-400">
+              Flexible partnership models built for colleges, enterprises, and
+              hiring partners.
+            </p>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {partnershipModels.map((item, idx) => (
+              <div
+                key={idx}
+                data-aos="fade-up"
+                className="rounded-2xl bg-[#101713] border border-white/10 p-7 hover:border-[#79D6A0]/40 transition-colors"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#79D6A0]/10 border border-[#79D6A0]/20 flex items-center justify-center mb-4">
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-zinc-400 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Collaboration Form Section */}
+      <section
+        ref={formSectionRef}
+        className="px-4 sm:px-6 lg:px-8 py-16"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+          {/* Left Info */}
           <div
+            className="lg:col-span-2 rounded-2xl bg-[#101713] border border-white/10 p-8"
             data-aos="fade-up"
-            className="w-full lg:w-1/2 border p-6 rounded-lg shadow-lg order-2"
           >
-            <header>
-              <h2 className="text-2xl font-semibold text-center gradient-text">
+            <div className="w-12 h-12 rounded-xl bg-[#79D6A0]/10 border border-[#79D6A0]/25 flex items-center justify-center mb-5">
+              <Handshake className="w-6 h-6 text-[#79D6A0]" />
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-3">
+              Partner With Atorax
+            </h2>
+            <p className="text-zinc-400 leading-relaxed mb-6">
+              Share your goals and our partnerships team will connect with you
+              within 24 hours to design a tailored program.
+            </p>
+
+            <div className="space-y-4">
+              {benefits.map((b, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#79D6A0] shrink-0 mt-0.5" />
+                  <span className="text-sm text-zinc-300">{b}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Form */}
+          <form
+            onSubmit={handleSubmit}
+            data-aos="fade-up"
+            className="lg:col-span-3 rounded-2xl bg-[#101713] border border-white/10 p-8 space-y-5"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <Users className="w-5 h-5 text-[#79D6A0]" />
+              <h3 className="text-xl font-semibold text-white">
                 Collaboration Request
-              </h2>
-              <p className="">
-                Fill out this form to start a collaboration with us.
-              </p>
-            </header>
-            <form onSubmit={handleSubmit} className="space-y-6 mt-4">
-              <div className="space-y-2">
-                <label htmlFor="fullName" className="block font-medium">
-                  Full Name
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  Full Name *
                 </label>
                 <input
-                  id="fullName"
                   type="text"
                   name="fullName"
+                  required
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="Enter your name"
-                  required
-                  className="w-full px-3 py-2 border rounded-md"
+                  placeholder="Enter your full name"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
                 />
               </div>
-               <div className="space-y-2">
-                <label htmlFor="fullName" className="block font-medium">
-                  Phone or WhatsApp Number
+
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  Phone Number *
                 </label>
                 <input
-                  id="number"
-                  type="number"
+                  type="tel"
                   name="number"
+                  required
                   value={formData.number}
                   onChange={handleChange}
-                  placeholder="Enter your phone or WhatsApp number"
-                  required
-                  className="w-full px-3 py-2 border rounded-md"
+                  placeholder="+91 98765 43210"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
                 />
               </div>
-              <div className="space-y-2">
-                <label htmlFor="email" className="block font-medium">
-                  Email
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  Work Email *
                 </label>
                 <input
-                  id="email"
                   type="email"
                   name="email"
+                  required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
-                  required
-                  className="w-full px-3 py-2 border rounded-md"
+                  placeholder="you@company.com"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
                 />
               </div>
-              <div className="space-y-2">
-                <label
-                  htmlFor="collaborationType"
-                  className="block font-medium"
-                >
-                  Type of Collaboration
+
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  Collaboration Type *
                 </label>
                 <select
-                  id="collaborationType"
                   name="collaborationType"
+                  required
                   value={formData.collaborationType}
                   onChange={handleChange}
-                  required
-                  className="w-full px-3 py-2 border rounded-md"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white focus:outline-none focus:border-[#79D6A0]"
                 >
-                  <option value="" disabled>
-                    Select collaboration type
+                  <option value="">Select type</option>
+                  <option value="Campus Partnership">Campus Partnership</option>
+                  <option value="Corporate Training">Corporate Training</option>
+                  <option value="Hiring Partner">Hiring Partner</option>
+                  <option value="Workshop / Hackathon">
+                    Workshop / Hackathon
                   </option>
-                  <option value="research">Research Partnership</option>
-                  <option value="internship">Internship Program</option>
-                  <option value="sponsorship">Sponsorship</option>
-                  <option value="other">Other</option>
                 </select>
               </div>
-              <div className="space-y-2">
-                <label className="block font-medium">Entity Type</label>
-                <div className="flex items-center space-x-4">
-                  <label
-                    htmlFor="company"
-                    className="flex items-center space-x-2"
+            </div>
+
+            {/* Entity Type Toggle */}
+            <div>
+              <label className="block text-sm font-medium text-zinc-300 mb-2">
+                Representing *
+              </label>
+              <div className="flex gap-3">
+                {["Organization", "College"].map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => handleEntityTypeChange(type)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
+                      formData.entityType === type
+                        ? "bg-[#79D6A0]/15 border-[#79D6A0] text-[#79D6A0]"
+                        : "bg-[#0B100E] border-white/15 text-zinc-400 hover:text-white"
+                    }`}
                   >
-                    <input
-                      type="radio"
-                      id="company"
-                      name="entityType"
-                      value="company"
-                      onChange={() => handleEntityTypeChange("company")}
-                      checked={formData.entityType === "company"}
-                    />
-                    <span>Organisation</span>
-                  </label>
-                  <label
-                    htmlFor="college"
-                    className="flex items-center space-x-2"
-                  >
-                    <input
-                      type="radio"
-                      id="college"
-                      name="entityType"
-                      value="college"
-                      onChange={() => handleEntityTypeChange("college")}
-                      checked={formData.entityType === "college"}
-                    />
-                    <span>College/University</span>
-                  </label>
-                </div>
+                    {type}
+                  </button>
+                ))}
               </div>
-              {formData.entityType === "company" && (
-                <div className="space-y-2">
-                  <label
-                    htmlFor="organizationName"
-                    className="block font-medium"
-                  >
-                    Organization Name
-                  </label>
-                  <input
-                    id="organizationName"
-                    type="text"
-                    name="organizationName"
-                    value={formData.organizationName}
-                    onChange={handleChange}
-                    placeholder="Enter your organization name"
-                    required
-                    className="w-full px-3 py-2 border rounded-md"
-                  />
-                </div>
-              )}
-              {formData.entityType === "college" && (
-                <div className="space-y-2">
-                  <label htmlFor="collegeName" className="block font-medium">
-                    College/University Name
-                  </label>
-                  <input
-                    id="collegeName"
-                    type="text"
-                    name="collegeName"
-                    value={formData.collegeName}
-                    onChange={handleChange}
-                    placeholder="Enter your college name"
-                    required
-                    className="w-full px-3 py-2 border rounded-md"
-                  />
-                </div>
-              )}
-              <div className="space-y-2">
-                <label htmlFor="additionalInfo" className="block font-medium">
-                  Additional Information
+            </div>
+
+            {formData.entityType === "Organization" ? (
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  Organization Name *
                 </label>
-                <textarea
-                  id="additionalInfo"
-                  name="additionalInfo"
-                  value={formData.additionalInfo}
+                <input
+                  type="text"
+                  name="organizationName"
+                  required
+                  value={formData.organizationName}
                   onChange={handleChange}
-                  placeholder="Please provide any additional details about your collaboration proposal"
-                  className="w-full resize-none px-3 py-2 border rounded-md min-h-[100px]"
+                  placeholder="Enter your company or organization name"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
                 />
               </div>
-              <button
-                type="submit"
-                className="w-full px-4 py-2 bg-black text-white rounded-md hover:text-[#f15b29]"
-              >
-                Submit Collaboration Request
-              </button>
-            </form>
-          </div>
+            ) : (
+              <div>
+                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                  College / University Name *
+                </label>
+                <input
+                  type="text"
+                  name="collegeName"
+                  required
+                  value={formData.collegeName}
+                  onChange={handleChange}
+                  placeholder="Enter your college or university name"
+                  className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                Additional Details
+              </label>
+              <textarea
+                name="additionalInfo"
+                rows={4}
+                value={formData.additionalInfo}
+                onChange={handleChange}
+                placeholder="Tell us about your requirements, cohort size, or timeline..."
+                className="w-full px-4 py-2.5 rounded-lg bg-[#0B100E] border border-white/15 text-white placeholder-zinc-500 focus:outline-none focus:border-[#79D6A0]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#79D6A0] text-[#0B100E] font-semibold hover:bg-[#64c48d] transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              {submitting ? "Submitting..." : "Submit Collaboration Request"}
+            </button>
+          </form>
         </div>
       </section>
     </div>

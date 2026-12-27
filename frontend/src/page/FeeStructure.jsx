@@ -1,320 +1,281 @@
-import React, { useEffect, useRef } from "react";
-import { FaClock, FaUserFriends, FaGraduationCap } from "react-icons/fa";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import feesimg from "../assets/courses/feesimg.jpeg";
-import { Link } from "react-router-dom";
+import {
+  Clock,
+  Users,
+  GraduationCap,
+  CheckCircle2,
+  XCircle,
+  Sparkles,
+  ArrowRight,
+  ExternalLink,
+} from "lucide-react";
 
-const courses = [
-  { name: "Full Stack Web Development" },
-  { name: "Human Resource" },
-  { name: "Android App Development" },
-  { name: "Artificial Intelligence" },
-  { name: "Machine Learning" },
-  { name: "Data Science" },
-  { name: "Cyber Security" },
-  { name: "Data Analytics" },
-  { name: "UI/UX Design" },
-  { name: "DevOps" },
-  { name: "Bussiness Analytics" },
-  { name: "Finance" },
-  { name: "Digital Marketing" },
-  { name: "Stock Marketing" },
-  // { name: "Supply Chain Management" },
-  { name: "Graphics Design" },
-  // { name: "Fintech" },
-  { name: "Embedded System" },
-  { name: "Cloud Computing" },
-  { name: "IOT & Robotics" },
-  // { name: "Psychology" },
-  { name: "Auto Cad" },
-  // { name: "Automation Testing (Career Advancement)" },
+const programs = [
+  "Agentic & Generative AI",
+  "AI Full-Stack Development",
+  "Software Development",
+  "Data Analytics",
+  "Data Science & ML",
+  "Cloud & DevOps",
+  "Cyber Security",
+  "UI/UX Design",
+  "Digital Marketing",
+  "Business Analytics",
 ];
 
-const features = [
+const plans = [
   {
-    category: "Self-guided",
-    icon: FaClock,
-    price: "₹ 6,999",
+    category: "Self-Guided",
+    icon: Clock,
+    price: "₹6,999",
+    badge: "Flexible Pace",
+    popular: false,
+    description:
+      "Learn at your own pace with structured recorded sessions and hands-on projects.",
     points: [
-      "Record Session",
-      "Hands On Project",
-      "Certification",
-      "No Live Sessions",
-      "No Doubt Clearing Session",
-      "No Mentor Guidance",
-      "No Placement Assistance",
-      "No Mock Interviews",
+      { text: "Recorded Sessions", included: true },
+      { text: "Hands-On Projects", included: true },
+      { text: "Course Certification", included: true },
+      { text: "Live Sessions", included: false },
+      { text: "Doubt Clearing Sessions", included: false },
+      { text: "1:1 Mentor Guidance", included: false },
+      { text: "Placement Assistance", included: false },
+      { text: "Mock Interviews", included: false },
     ],
     registrationLink: "https://rzp.io/rzp/Self_Guided_Slot_Booking",
     paymentLink: "https://pages.razorpay.com/Self-Paced-Full-Payment",
-    description:
-      "Explore and learn at your own pace. Take charge of your journey with tools and resources designed for independent exploration and mastery.",
   },
   {
-    category: "Instructor Led",
-    icon: FaUserFriends,
-    price: "₹ 9,999",
+    category: "Instructor-Led",
+    icon: Users,
+    price: "₹9,999",
+    badge: "Live Mentorship",
+    popular: false,
+    description:
+      "Learn with expert guidance in a structured cohort with live doubt clearing.",
     points: [
-      "Record Session",
-      "Hands On Project",
-      "Certification",
-      "Live Sessions",
-      "Doubt Clearing Session",
-      "Mentor Guidance",
-      "No Placement Assistance",
-      "No Mock Interviews",
+      { text: "Recorded Sessions", included: true },
+      { text: "Hands-On Projects", included: true },
+      { text: "Course Certification", included: true },
+      { text: "Live Sessions", included: true },
+      { text: "Doubt Clearing Sessions", included: true },
+      { text: "1:1 Mentor Guidance", included: true },
+      { text: "Placement Assistance", included: false },
+      { text: "Mock Interviews", included: false },
     ],
     registrationLink: "https://rzp.io/rzp/Instructor_Led_Slot_Booking",
     paymentLink: "https://rzp.io/rzp/Instructor_Led_Full_Enrollment",
-    description:
-      "Learn with expert guidance in a structured environment. Benefit from real-time feedback and collaborative learning opportunities..",
   },
   {
     category: "Career Advancement",
-    icon: FaGraduationCap,
-    price: "₹ 15,999",
+    icon: GraduationCap,
+    price: "₹15,999",
+    badge: "Most Popular",
+    popular: true,
+    description:
+      "Complete career acceleration with live mentorship, mock interviews, and placement support.",
     points: [
-      "Record Session",
-      "Hands On Project",
-      "Certification",
-      "Live Sessions",
-      "Doubt Clearing Session",
-      "Mentor Guidance",
-      "Placement Assistance",
-      "Mock Interviews",
-      "Access to Our Hiring Partners",
-      "ATS-Friendly Resume Building",
-      "Personality Development"
+      { text: "Recorded Sessions", included: true },
+      { text: "Hands-On Projects", included: true },
+      { text: "Course Certification", included: true },
+      { text: "Live Sessions", included: true },
+      { text: "Doubt Clearing Sessions", included: true },
+      { text: "1:1 Mentor Guidance", included: true },
+      { text: "Placement Assistance", included: true },
+      { text: "Mock Interviews & ATS Resume", included: true },
+      { text: "Access to Hiring Partners", included: true },
     ],
     registrationLink: "https://rzp.io/rzp/Career_Advance_Slot_Booking",
     paymentLink: "https://rzp.io/rzp/Career_Advancement_Full_Reg",
-    description:
-      "Elevate your skills and unlock new opportunities. Empower your professional growth with targeted resources and support..",
   },
 ];
 
-
 export default function FeeStructure() {
+  const plansSectionRef = useRef(null);
 
-
-  const LeearningSectionRef = useRef(null);
-  const scrollToCourse = () => {
-    LeearningSectionRef.current?.scrollIntoView({ behavior: "auto" });
+  const scrollToPlans = () => {
+    plansSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   useEffect(() => {
-    AOS.init({ duration: 2000, once: false });
+    AOS.init({ duration: 800, once: true });
   }, []);
 
   return (
-    <div className="bg-black">
+    <div className="min-h-screen bg-[#0B100E] text-zinc-100 pt-24 pb-16">
       {/* Hero Section */}
-      <section className="py-[60px] px-[10px]">
-        <div className="container text-white flex flex-col justify-center lg:py-5 mx-auto lg:flex-row lg:items-center gap-4 lg:justify-between">
-          <div className="text-left lg:text-center lg:w-1/2">
-            <h1 data-aos="fade-up" className="text-5xl font-bold leading-none sm:text-6xl">
-              Fee
-              {" "}
-              <span className="text-[#f15b29]">Structure</span>
-            </h1>
-            <p data-aos="fade-up" className="mt-6 lg:mb-4 mb-2 text-lg">
-              Flexible plans help you learn and grow-pay upfront, split the fee, or use income-share, with internship and placement support included.
-            </p>
-            <div data-aos="fade-up" className="flex flex-col space-y-4 sm:items-center sm:justify-center  sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-center">
-              <Link
-                to="/Mentorship"
-                className="px-8 py-3 text-lg font-semibold border rounded dark:border-gray-800"
-              >
-                Choose a Course
-              </Link>
-            </div>
-          </div>
-          <div data-aos="fade-up" className=" lg:w-1/2">
-            <img src={feesimg} alt="" className="rounded-lg " />
-          </div>
+      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[#79D6A0]/10 blur-[120px] rounded-full" />
+        </div>
+
+        <div className="relative max-w-5xl mx-auto text-center" data-aos="fade-up">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#79D6A0]/10 border border-[#79D6A0]/30 text-[#79D6A0] text-xs font-semibold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            Atorax Programs &amp; Pricing
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            Transparent <span className="text-[#79D6A0]">Fee Structure</span>
+          </h1>
+
+          <p className="text-lg sm:text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-10">
+            Choose the learning format that fits your schedule and career goals.
+            Every Atorax track is built around hands-on projects and real
+            industry outcomes.
+          </p>
+
+          <button
+            onClick={scrollToPlans}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-[#79D6A0] text-[#0B100E] font-semibold hover:bg-[#64c48d] transition-colors cursor-pointer"
+          >
+            View Plans
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
-      <hr className=" opacity-10" />
 
-      {/* Fee Structure Table */}
-      <section className="py-[60px] px-[10px]">
-        <div className="container mx-auto">
-          <h1 data-aos="fade-up" className="text-center font-extrabold  text-[#f15b29] mb-8">
-            | Course Fee Structure
-          </h1>
-          <div data-aos="fade-up" id="fees">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Course Name</th>
-                  <th scope="col">Self-guided</th>
-                  <th scope="col">Instructor Led</th>
-                  <th scope="col">Career Advancement</th>
-                </tr>
-              </thead>
-              <tbody>
-                {courses.map((course, index) => (
-                  <tr key={index}>
-                    <td className=" font-semibold" data-label="Couse Name">
-                      {course.name}
-                    </td>
-                    <td className="text-center" data-label="Self-guided">
-                      {
-                        course.name === "Automation Testing (Career Advancement)" ? (
-                          <button
-                            className="relative line-through  cursor-not-allowed"
-                          >
-                            --------------
-                          </button>
-                        ) : (
-                          <button
-                            onClick={scrollToCourse}
-                            className="relative group bg-[#f15b29] text-white px-4 py-2 rounded hover:bg-[#f15b29] focus:outline-none"
-                          >
-                            Preview
-                          </button>
-                        )
-                      }
-                    </td>
-                    <td className="text-center" data-label="Instructor Led">
-                      {
-                        course.name === "Automation Testing (Career Advancement)" ? (
-                          <button
-                            className="relative line-through  cursor-not-allowed"
-                          >
-                            --------------
-                          </button>
-                        ) : (
-                          <button
-                            onClick={scrollToCourse}
-                            className="relative group bg-[#f15b29] text-white px-4 py-2 rounded hover:bg-[#f15b29] focus:outline-none"
-                          >
-                            Preview
-                          </button>
-                        )
-                      }
-                    </td>
-                    <td className="text-center" data-label="Career Advancement">
-                      <button
-                        onClick={scrollToCourse}
-                        className="relative group bg-[#f15b29] text-white px-4 py-2 rounded hover:bg-[#f15b29] focus:outline-none"
-                      >
-                        Preview
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <hr className=" opacity-10" />
-
-      <section ref={LeearningSectionRef} className="py-[60px] px-[10px]">
-        <div className="container mx-auto">
-          <h1 data-aos="fade-up" className="text-center font-extrabold text-[#f15b29] mb-5">
-            | Learning Categories
-          </h1>
-          <div data-aos="fade-up" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="bg-[#ffffff11] shadow-sm shadow-white drop-shadow-md overflow-hidden rounded-3xl transition duration-300 ease-in-out transform hover:-translate-y-1"
+      {/* Supported Programs */}
+      <section className="px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-6xl mx-auto text-center" data-aos="fade-up">
+          <p className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-4">
+            Available Across Atorax Tracks
+          </p>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {programs.map((program, idx) => (
+              <span
+                key={idx}
+                className="px-4 py-2 rounded-full bg-[#101713] border border-white/10 text-sm text-zinc-300"
               >
-                <div className="px-4 py-5 sm:p-6">
-
-                  <h3 className="text-2xl font-medium text-[#eee] flex gap-2 mb-4">
-                    <feature.icon className="h-8 w-8 text-[#f15b29] border rounded-full p-2 border-[#2e2e2e]" />  {feature.category}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#eee]">
-                    {feature.description}
-                  </p>
-                  <p className="mt-4 text-2xl font-semibold text-white">
-                    {feature.price}/-
-                  </p>
-                  <ul className="mt-4 list-disc pl-5 text-[#eee]">
-                    {feature.points.map((point, idx) => (
-                      <li key={idx}>{point}</li>
-                    ))}
-                    <li>
-                      <a
-                        href={feature.registrationLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#f15b29]"
-                      >
-                        Slot Booking Link
-                      </a>
-                    </li>
-
-                    {
-                      feature.category === "Self-guided" ? null : (
-                        <li>
-                          <a
-                            href={feature.paymentLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[#f15b29]"
-                          >
-                            Full Registration Link
-                          </a>
-                        </li>
-                      )
-                    }
-
-                  </ul>
-                </div>
-              </div>
+                {program}
+              </span>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="text-white">
-        <section className="py-[60px] px-[10px]">
-          <div className="container mx-auto">
-            <h1 data-aos="fade-up" className="text-center font-extrabold text-[#f15b29] mb-8" >  | Flexible Payment Options </h1>
-            <div data-aos="fade-up" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
-              <div className="bg-[#ffffff11] drop-shadow-md overflow-hidden shadow-lg rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-1 hover:shadow-2xl" >
-                <div className="px-4 py-5 sm:p-6">
-                  <h3 className="text-2xl font-bold text-[#eee]">
-                    Installments
-                  </h3>
-                  <p className="mt-2 text-sm text-[#eee]">
-                    Learning is now more accessible than ever. With our flexible EMI options, you can break down the cost of your course into manageable payments. Choose a plan that fits your budget and schedule, and focus on mastering new skills without worrying about the financial burden.
+      {/* Pricing Cards */}
+      <section
+        ref={plansSectionRef}
+        className="px-4 sm:px-6 lg:px-8 py-16"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {plans.map((plan, idx) => {
+            const Icon = plan.icon;
+            return (
+              <div
+                key={idx}
+                data-aos="fade-up"
+                className={`relative rounded-2xl p-8 flex flex-col justify-between border transition-colors ${
+                  plan.popular
+                    ? "bg-gradient-to-b from-[#13221A] to-[#101713] border-[#79D6A0]/50 shadow-lg shadow-[#79D6A0]/10"
+                    : "bg-[#101713] border-white/10 hover:border-white/20"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-11 h-11 rounded-xl bg-[#79D6A0]/10 border border-[#79D6A0]/25 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-[#79D6A0]" />
+                    </div>
+                    <span
+                      className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                        plan.popular
+                          ? "bg-[#79D6A0] text-[#0B100E]"
+                          : "bg-white/5 text-zinc-300 border border-white/10"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+
+                  <h2 className="text-2xl font-bold text-white mb-2">
+                    {plan.category}
+                  </h2>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                    {plan.description}
                   </p>
+
+                  <div className="mb-6 pb-6 border-b border-white/10">
+                    <span className="text-4xl font-bold text-white">
+                      {plan.price}
+                    </span>
+                    <span className="text-sm text-zinc-400 ml-2">
+                      / program
+                    </span>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.points.map((pt, i) => (
+                      <li key={i} className="flex items-center gap-3 text-sm">
+                        {pt.included ? (
+                          <CheckCircle2 className="w-4 h-4 text-[#79D6A0] shrink-0" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
+                        )}
+                        <span
+                          className={
+                            pt.included ? "text-zinc-200" : "text-zinc-500"
+                          }
+                        >
+                          {pt.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-3">
+                  <a
+                    href={plan.paymentLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold transition-colors ${
+                      plan.popular
+                        ? "bg-[#79D6A0] text-[#0B100E] hover:bg-[#64c48d]"
+                        : "bg-white/10 text-white hover:bg-white/15"
+                    }`}
+                  >
+                    Enroll Full Program
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={plan.registrationLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/15 text-sm font-medium text-zinc-300 hover:bg-white/5 transition-colors"
+                  >
+                    Book Your Slot
+                  </a>
                 </div>
               </div>
-              <div className="bg-[#ffffff11] drop-shadow-md overflow-hidden shadow-lg rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-1 hover:shadow-2xl" >
-                <div className="px-4 py-5 sm:p-6">
-                  <h3 className="text-2xl font-bold text-[#eee]">
-                    Full Payment
-                  </h3>
-                  <p className="mt-2 text-sm text-[#eee]">
-                    Invest in your future with a one-time payment that grants you lifetime access to all course materials. No recurring fees or hidden costs—just seamless, uninterrupted learning. Plus, enjoy additional savings with this all-inclusive option, ensuring you get the most value for your education.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+            );
+          })}
+        </div>
       </section>
 
-
-      <section className="py-[60px] px-[10px] bg-white">
-        <div data-aos="fade-up" className="container mx-auto text-center">
-          <h2 data-aos="fade-up" className="text-3xl font-extrabold text-[#f15b29]  mb-4">
-            | Ready to launch your career with us?
-          </h2>
-          <p data-aos="fade-up" className="text-xl  mb-8">
-            Your dream career is just a step away. Enroll today and begin your
-            transformation
+      {/* Help CTA */}
+      <section className="px-4 sm:px-6 lg:px-8 pt-4">
+        <div
+          className="max-w-4xl mx-auto rounded-2xl bg-[#101713] border border-white/10 p-8 text-center"
+          data-aos="fade-up"
+        >
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+            Not sure which plan is right for you?
+          </h3>
+          <p className="text-zinc-400 mb-6">
+            Talk to an Atorax academic advisor for personalized program and
+            scholarship guidance.
           </p>
-          <button className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-[#f15b29] hover:bg-[#f15b29] transition duration-300 ease-in-out transform hover:-translate-y-1 hover:shadow-lg">
-            <Link to="/Contactus">Contact Us</Link>
-          </button>
+          <Link
+            to="/ContactUs"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#79D6A0] text-[#0B100E] font-semibold hover:bg-[#64c48d] transition-colors"
+          >
+            Contact Admissions
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>
