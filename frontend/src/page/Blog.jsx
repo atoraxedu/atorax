@@ -30,7 +30,7 @@ const Blog = () => {
   });
 
   const featuredArticle = mockArticles.find(a => a.featured);
-  const gridArticles = filteredArticles.filter(a => !a.featured || activeCategory !== "All" || searchQuery !== "");
+  const gridArticles = filteredArticles.filter(a => a.id !== featuredArticle?.id || activeCategory !== "All" || searchQuery !== "");
 
   return (
     <div className="bg-[#05050A] min-h-screen text-white font-sans selection:bg-blue-500/30">
